@@ -1,5 +1,0 @@
-bin/ 
-doc/ 
-*.log 
-*.pdf
-!relazione.pdf
