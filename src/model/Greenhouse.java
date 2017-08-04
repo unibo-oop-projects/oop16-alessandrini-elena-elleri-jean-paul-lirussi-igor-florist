@@ -3,10 +3,10 @@ package model;
 /**
  * plants store.
  */
-public interface Greeenhouse {
+public interface Greenhouse {
 
     /**
-     * @return the number of flowers
+     * @return the total number of flowers
      */
     int getNumFlowers();
 
@@ -17,4 +17,9 @@ public interface Greeenhouse {
      */ 
     void setNumFlowers(int numFlowers);
 
+    /**
+     * @return the free space
+     * (the flowers available)
+     */
+    int getNumFreeSpaces();
 }

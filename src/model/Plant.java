@@ -53,8 +53,17 @@ public interface Plant extends Serializable {
     LocalDate getDate();
 
     /**
+     * @param data the date of the sowing.
+     */
+    void setDate(LocalDate data);
+
+    /**
      * @return the "age" of the flower.
      */
     Period getAge();
 
+    /**
+     * @return the time to blossom
+     */
+    Period getBloomigTime();
 }
