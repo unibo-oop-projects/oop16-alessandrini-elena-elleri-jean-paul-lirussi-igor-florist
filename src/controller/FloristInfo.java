@@ -3,40 +3,74 @@ package controller;
 import java.util.function.Predicate;
 
 /**
- * enum that contains all the florist possible field
+ * Enumeration that contains all the {@link Florist} possible field.
  *
  */
 public enum FloristInfo {
-	NAME("Name: ", n->!n.isEmpty() && !n.matches(".*\\d+.*"), "error: wrong name"),
-	SURNAME("Surname: ", s->!s.isEmpty() && !s.matches(".*\\d+.*"), "error: wrong surname"),
-	FISCALCODE("Fiscal code: ", fc->fc.matches(".*\\d+.*[0-9]*") && fc.length()==16, "error: wrong fiscal codess"),
-	ADDRESS("Address: ", a->!a.isEmpty(), "error: wrong address"),
-	PHONENUM("Phone number: ", pn->{ 
-		return pn.isEmpty() ? true : pn.chars().allMatch(c->Character.isDigit(c));
-	}, "error: wrong phone number"),
-	MAIL("E-Mail: ",em->{
-		return em.isEmpty() ? true : em.contains("@");
-	},"error: wrong E-Mail");
-	
-	private final String info;
-	private final Predicate<String> validity;
-	private final String errorMsg;
-	
-	private FloristInfo(String info, Predicate<String> validity, final String errorMsg) {
-		this.info = info;
-		this.validity = validity;
-		this.errorMsg = errorMsg;
-	}
+    /**
+     * Field that contain the Name of the {@link Florist}.
+     */
+    NAME("Name: ", n->!n.isEmpty() && !n.matches(".*\\d+.*"), "error: wrong name"),
+    /**
+     * Field that contain the Surname of the {@link Florist}.
+     */
+    SURNAME("Surname: ", s->!s.isEmpty() && !s.matches(".*\\d+.*"), "error: wrong surname"),
+    /**
+     * Field that contain the Fiscal code of the {@link Florist}.
+     */
+    FISCALCODE("Fiscal code: ", fc->fc.matches(".*\\d+.*[0-9]*") && fc.length() == 16, "error: wrong fiscal codess"),
+    /**
+     * Field that contain the Address of the {@link Florist}.
+     */
+    ADDRESS("Address: ", a->!a.isEmpty(), "error: wrong address"),
+    /**
+     * Field that contain the Phone number of the {@link Florist}.
+     */
+    PHONENUM("Phone number: ", pn-> { 
+        return pn.isEmpty() ? true : pn.chars().allMatch(c->Character.isDigit(c));
+    }, "error: wrong phone number"),
+    /**
+     * Field that contain the email of the {@link Florist}.
+     */
+    MAIL("E-Mail: ", em-> {
+        return em.isEmpty() ? true : em.contains("@");
+    }, "error: wrong E-Mail");
 
-	public String getInfo() {
-		return this.info;
-	}
-	
-	 public Predicate<String> getValidity() {
-		return this.validity;
-	 }
+    private final String info;
+    private final Predicate<String> validity;
+    private final String errorMsg;
 
-	public String getErrorMsg() {
-		return this.errorMsg;
-	}
+    FloristInfo(final String info, final Predicate<String> validity, 
+            final String errorMsg) {
+        this.info = info;
+        this.validity = validity;
+        this.errorMsg = errorMsg;
+    }
+
+    /**
+     * This getter return {@link Florist} info.
+     * 
+     * @return String 
+     */
+    public String getInfo() {
+        return this.info;
+    }
+
+    /**
+     * This getter return the validity of {@link Florist} input.
+     * 
+     * @return Predicate<String> 
+     */
+     public Predicate<String> getValidity() {
+        return this.validity;
+     }
+
+     /**
+      * This getter return a error message.
+      * 
+      * @return String
+      */
+     public String getErrorMsg() {
+         return this.errorMsg;
+     }
 }
