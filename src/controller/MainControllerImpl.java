@@ -1,0 +1,125 @@
+package controller;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
+import javax.swing.Icon;
+import javax.swing.JPanel;
+import org.apache.commons.io.IOUtils;
+
+import com.google.common.base.FinalizablePhantomReference;
+
+import view.ImagesConfiguration;
+import view.MainTabbedPane;
+import view.SettingsView;
+import view.View;
+
+/**
+ * 
+ * This class implements {@link MainController}.
+ *
+ */
+public final class MainControllerImpl implements MainController {
+
+    private static final  MainController SINGLETON = new MainControllerImpl();
+    private MainTabbedPane frame;
+
+    private static final  String MAIN_DIRECTORY = System.getProperty("user.home") + System.getProperty("file.separator")
+            + ".thebloomingflorist";
+    private static final  List<String> CONF_FILES = Arrays.asList("planting.dat", "employee.dat", "config.yml");
+
+    /**
+     * A builder that loads all the {@link Icon}
+     */
+    private MainControllerImpl() {
+        try {
+            this.install();
+        } catch (IOException e) {
+            System.out.println("installation failed");
+        }
+
+        this.frame = new MainTabbedPaneImpl();
+        final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
+        final Icon greenhouseIcon = ImagesConfiguration.getConfig().getGenericPlantIcon().get();
+        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseViewIcon);
+
+        final Icon settingsIcon = ImagesConfiguration.getConfig().getSettingsIcon().get();
+        SettingsControllerImpl.getSingleton().setView(new SettingsView());
+        SettingsControllerImpl.getSingleton().getView().init();
+        this.frame.addTab(SettingsControllerImpl.getSingleton().getView(), "Settings", settingsIcon);
+
+        final Icon employeeIcon = ImagesConfiguration.getConfig().getEmployeeIcon().get();
+        this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
+
+        final Icon imgInfo = ImagesConfiguration.getConfig().getInfoIcon().get();
+        this.frame.addTab(InfoControllerImpl.getInstance().getInfoView(), "Info", imgInfo);
+    }
+
+    /**
+     * This method create the main application folder if absent.
+     * 
+     */
+    private static void createMainFolder() {
+        File directory = new File(MAIN_DIRECTORY);
+        if (directory.exists()) {
+            System.out.println("Directory already exists ...");
+        } else {
+            System.out.println("Directory not exists, creating ...");
+            if (directory.mkdir()) {
+                System.out.println("Successfully created new directory");
+            } else {
+                System.out.println("Error creating new directory");
+            }
+        }
+    }
+
+    /**
+     * This method installs the application load all the configuration file in
+     * the main folder.
+     * 
+     * @throws IOException
+     */
+    private void install() {
+        createMainFolder();
+        for (String s : CONF_FILES) {
+            final String path = MAIN_DIRECTORY + System.getProperty("file.separator") + s;
+            if (!Files.exists(Paths.get(path))) {
+                try {
+                    IOUtils.copy(this.getClass().getResourceAsStream("/" + s), new FileOutputStream(path));
+                } catch (final NullPointerException | IOException exc) {
+                    System.out.println(s + "not found");
+                }
+            }
+        }
+    }
+
+    @Override
+    public void startApp() {
+        this.frame.init();
+
+    }
+
+    @Override
+    public void show(final View view) {
+        this.frame.goToTab(view);
+    }
+
+    @Override
+    public void updateView(final View newView, final View oldView) {
+        this.frame.replaceTab(newView, oldView);
+    }
+
+    /**
+     * This method return the SINGLETON.
+     * 
+     * @return SINGLETON
+     */
+    public static MainController getSingleton() {
+        return SINGLETON;
+    }
+
+}
