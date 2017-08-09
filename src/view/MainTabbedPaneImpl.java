@@ -57,8 +57,6 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
         titleLabel.setHorizontalAlignment(JLabel.CENTER); //sets position of the title
         button.add(titleLabel, BorderLayout.LINE_START); //adds the title to the panel
         button.add(icn, BorderLayout.LINE_END); //sets position of the icon
-        //button.setAlignmentX(JPanel.CENTER_ALIGNMENT); //aligns the JPanel on the x-axis
-        //button.setAlignmentY(JPanel.CENTER_ALIGNMENT); //aligns the JPanel on the y-axis
         return button;
     }
     //method that adds the tab to the tabbed pane
