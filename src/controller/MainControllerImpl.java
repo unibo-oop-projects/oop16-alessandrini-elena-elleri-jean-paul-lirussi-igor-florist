@@ -10,12 +10,9 @@ import java.util.List;
 import javax.swing.Icon;
 import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
-
 import com.google.common.base.FinalizablePhantomReference;
-
 import view.IconsConfiguration;
 import view.MainTabbedPane;
-import view.SettingsView;
 import view.View;
 
 /**

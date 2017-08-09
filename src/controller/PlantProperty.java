@@ -6,8 +6,7 @@ import model.Lily;
 import model.Plant;
 import model.Rose;
 import model.Tulip;
-import view.ImagesConfiguration;
-import view.SettingsView;
+import view.IconsConfiguration;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,7 +15,7 @@ import java.util.function.Function;
 import javax.swing.Icon;
 
 /**
- * 
+ * A public interface that contains all the {@link Plants} properties.
  *
  */
 public interface PlantProperty {
@@ -39,7 +38,7 @@ public interface PlantProperty {
 
         private final String name;
         private final Optional<Icon> iconPath;
-        private final int startValue, maxSelectable;
+        private final int startValue, maxValue;
         private final Function<Plant, Plant> decoration;
 
         /**
@@ -47,15 +46,18 @@ public interface PlantProperty {
          * @param name
          * @param icon
          * @param startValue
-         * @param maxSelectable
+         * @param maxValue
          * @param decoration
          */
-        PlantType(final String name, final Optional<Icon> icon, final int startValue, final int maxSelectable,
-                final Function<Plant, Plant> decoration) {
+        PlantType(final String name, 
+                  final Optional<Icon> icon, 
+                  final int startValue, 
+                  final int maxValue,
+                  final Function<Plant, Plant> decoration) {
             this.name = name;
             this.iconPath = icon;
             this.startValue = startValue;
-            this.maxSelectable = maxSelectable;
+            this.maxValue = maxValue;
             this.decoration = decoration;
         }
 
@@ -67,8 +69,8 @@ public interface PlantProperty {
             return this.iconPath;
         }
 
-        public int getMaxSelectable() {
-            return this.maxSelectable;
+        public int getMaxValue() {
+            return this.maxValue;
         }
 
         public Function<Plant, Plant> getDecoration() {
