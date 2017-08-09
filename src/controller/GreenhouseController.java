@@ -78,12 +78,6 @@ public interface GreenhouseController {
     GreenhouseView getGreenhouseView();
 
     /**
-     * This method loads the actual settings on the {@link GreenhouseView} and
-     * do a {@link GreenhouseView #init()}.
-     */
-    void loadFromSettings();
-
-    /**
      * This method return the {@link GreenhouseManager}.
      * 
      * @return {@link GreenhouseManager}
