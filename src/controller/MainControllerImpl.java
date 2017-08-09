@@ -28,9 +28,12 @@ public final class MainControllerImpl implements MainController {
     private static final  MainController SINGLETON = new MainControllerImpl();
     private MainTabbedPane frame;
 
-    private static final  String MAIN_DIRECTORY = System.getProperty("user.home") + System.getProperty("file.separator")
-            + ".thebloomingflorist";
-    private static final  List<String> CONF_FILES = Arrays.asList("planting.dat", "employee.dat", "config.yml");
+    private static final  String MAIN_DIRECTORY = System.getProperty("user.home") 
+                                                + System.getProperty("file.separator")
+                                                + ".thebloomingflorist";
+    private static final  List<String> CONF_FILES = Arrays.asList("planting.dat", 
+                                                                  "employee.dat", 
+                                                                  "config.yml");
 
     /**
      * A builder that loads all the {@link Icon}
@@ -46,11 +49,6 @@ public final class MainControllerImpl implements MainController {
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
         final Icon greenhouseIcon = IconsConfiguration.getConfig().getGenericPlantIcon().get();
         this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseViewIcon);
-
-        final Icon settingsIcon = IconsConfiguration.getConfig().getSettingsIcon().get();
-        SettingsControllerImpl.getSingleton().setView(new SettingsView());
-        SettingsControllerImpl.getSingleton().getView().init();
-        this.frame.addTab(SettingsControllerImpl.getSingleton().getView(), "Settings", settingsIcon);
 
         final Icon employeeIcon = IconsConfiguration.getConfig().getEmployeeIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
