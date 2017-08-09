@@ -13,7 +13,7 @@ import org.apache.commons.io.IOUtils;
 
 import com.google.common.base.FinalizablePhantomReference;
 
-import view.ImagesConfiguration;
+import view.IconsConfiguration;
 import view.MainTabbedPane;
 import view.SettingsView;
 import view.View;
@@ -44,18 +44,18 @@ public final class MainControllerImpl implements MainController {
 
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
-        final Icon greenhouseIcon = ImagesConfiguration.getConfig().getGenericPlantIcon().get();
+        final Icon greenhouseIcon = IconsConfiguration.getConfig().getGenericPlantIcon().get();
         this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseViewIcon);
 
-        final Icon settingsIcon = ImagesConfiguration.getConfig().getSettingsIcon().get();
+        final Icon settingsIcon = IconsConfiguration.getConfig().getSettingsIcon().get();
         SettingsControllerImpl.getSingleton().setView(new SettingsView());
         SettingsControllerImpl.getSingleton().getView().init();
         this.frame.addTab(SettingsControllerImpl.getSingleton().getView(), "Settings", settingsIcon);
 
-        final Icon employeeIcon = ImagesConfiguration.getConfig().getEmployeeIcon().get();
+        final Icon employeeIcon = IconsConfiguration.getConfig().getEmployeeIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
 
-        final Icon imgInfo = ImagesConfiguration.getConfig().getInfoIcon().get();
+        final Icon imgInfo = IconsConfiguration.getConfig().getInfoIcon().get();
         this.frame.addTab(InfoControllerImpl.getInstance().getInfoView(), "Info", imgInfo);
     }
 
