@@ -6,7 +6,7 @@ package model;
 public class GreenhouseImp implements Greenhouse {
 
     private int numFlowers;
-    private static final int SPACEAVAIABLE = 40;
+    private static final int SPACEAVAILABLE = 40; //lots available in the greenhouse
 
     @Override
     public int getNumFlowers() {
@@ -20,7 +20,7 @@ public class GreenhouseImp implements Greenhouse {
 
     @Override
     public int getNumFreeSpaces() {
-        return SPACEAVAIABLE - numFlowers;
+        return SPACEAVAILABLE - numFlowers;
     }
 
 }

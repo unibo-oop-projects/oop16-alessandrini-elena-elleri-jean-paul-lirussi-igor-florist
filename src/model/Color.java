@@ -7,7 +7,7 @@ package model;
 public enum Color {
 
     /**
-     * red of rose.
+     * red of rose and tulip.
      */
     RED,
 
@@ -15,6 +15,11 @@ public enum Color {
      * pink of garofano.
      */
     PINK,
+
+    /**
+     * orange of giglio.
+     */
+    ORANGE,
 
     /**
      * blue of genziana.

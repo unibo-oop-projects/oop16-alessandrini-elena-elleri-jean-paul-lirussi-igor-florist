@@ -1,5 +1,9 @@
 package model;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Period;
 
@@ -36,13 +40,13 @@ public abstract class PlantImp implements Plant {
      * 
      * @param name name of the flower
      * @param colore color of the flower
-     * @param description description of the flower
+     * @param path path of the description of the flower
      * @param bTime blooming time of the flower
      */
-    public PlantImp(final String name, final Color colore, final String description, final Period bTime) {
+    public PlantImp(final String name, final Color colore, final String path, final Period bTime) {
         this.name = name;
         this.colore = colore;
-        this.description = description;
+        this.description = PlantImp.leggiDes(path);
         this.bTime = bTime;
     }
 
@@ -107,6 +111,30 @@ public abstract class PlantImp implements Plant {
     }
 
 
+    /**
+     *  metodo privato per leggere stringhe da file 
+     * @param path il percorso del file con la descrizione
+     * @return la stringa con la descrizione
+     */
+    private static String leggiDes(final String path) {
+        final File name = new File(path); //crea il file
+        if (name.isFile()) { //se c'è
+            try {
+                final BufferedReader bufread = new BufferedReader(new FileReader(name));
+                final StringBuffer buffer = new StringBuffer();
+                String text = bufread.readLine(); //alla stringa aggiunge la prima linea letta
+                while (text != null) { //fino che non finisce il testo
+                    buffer.append(text);
+                    text = bufread.readLine(); //aggiunge linea
+                }
+                bufread.close(); //chiude il buffer reader
+                return buffer.toString(); //ritorna il buffer con tutto
+            } catch (IOException ioException) {
+                System.out.println("IOExeption");
+            }
+        }
+        return null;
+    }
 
 
 

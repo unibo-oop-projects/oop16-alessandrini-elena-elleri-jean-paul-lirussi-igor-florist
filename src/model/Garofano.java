@@ -5,14 +5,21 @@ import java.time.Period;
 /**
  * implements plant garofano.
  */
-public class Garofano extends PlantImp {
+public class Garofano extends PlantImp  {
 
+    /*
+    private static FileReader filedes = new FileReader(new File("res/des-gar.txt"));
+    BufferedReader reader = new BufferedReader(new FileReader("prova.txt"));
+*/
+
+    //private static FileReader filedes = new FileReader(new File("res/des-gar.txt"));
+    //getClass().getResourceAsStream("/res"+File.separator+"Des-Gar.txt");
 
     private static final int FIORITURA = 22; //giorni di fioritura
 
     private static final String NAME = "Garofano";
     private static final Color COLORE = Color.PINK;
-    private static final String DESCRIPTION = "garofanorosa"; //aggiungere descrizione da file
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -23,10 +30,11 @@ public class Garofano extends PlantImp {
 
 
 
+
     /**
      * costruttore.
      */
     public Garofano() {
-        super(NAME, COLORE, DESCRIPTION, BTIME);
+        super(NAME, COLORE, PATHDESCRIPTION, BTIME);
     }
 }

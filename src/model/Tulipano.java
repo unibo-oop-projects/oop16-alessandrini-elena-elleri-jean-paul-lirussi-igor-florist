@@ -1,0 +1,32 @@
+package model;
+
+import java.time.Period;
+
+/**
+ * implements plant tulipano.
+ */
+public class Tulipano extends PlantImp {
+
+
+    private static final int FIORITURA = 21; //giorni di fioritura
+
+    private static final String NAME = "Tulipano";
+    private static final Color COLORE = Color.RED;
+    private static final String DESCRIPTION = "tulipanorosso"; //aggiungere descrizione da file
+    private static final Period BTIME = Period.ofDays(FIORITURA);
+
+
+    /**
+     * serial number.
+     */
+    private static final long serialVersionUID = -7621827224672334219L;
+
+
+
+    /**
+     * costruttore.
+     */
+    public Tulipano() {
+        super(NAME, COLORE, DESCRIPTION, BTIME);
+    }
+}
