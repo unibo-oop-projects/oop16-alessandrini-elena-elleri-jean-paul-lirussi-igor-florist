@@ -18,7 +18,7 @@ public interface GreenhouseController {
      * 
      * @return List of {@link Plant}
      */
-    List<Plant> getPlant();
+    List<Plant> getAllPlant();
 
     /**
      * This method sets selected dates.
@@ -83,11 +83,6 @@ public interface GreenhouseController {
      * @return {@link GreenhouseManager}
      */
     PlantingManager getPlantingManager();
-
-    /**
-     * This method open new frame with a calendar of all the {@link Plant}.
-     */
-    void greenhousePlan();
 
     /**
      * This method open new frame with all the {@link Plant} that have to pick
