@@ -51,7 +51,7 @@ public final class MainControllerImpl implements MainController {
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
 
         final Icon imgInfo = IconsConfiguration.getConfig().getInfoIcon().get();
-        this.frame.addTab(InfoControllerImpl.getInstance().getInfoView(), "Info", imgInfo);
+        this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", imgInfo);
     }
 
     /**
