@@ -11,10 +11,13 @@ import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TooManyListenersException;
+
 import java.util.Optional;
+import java.util.Set;
 
 import model.Greenhouse;
 import model.GreenhouseImp;
@@ -164,7 +167,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      */
 
     @Override
-    public void addAPlanting(final Planting p) {
+    public void addAPlant(final Planting p) {
         try {
             this.plantingM.addPlanting(select.get(), p);
             store(this.plantingM);
@@ -179,7 +182,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public void removePlanting(final Planting p) {
+    public void removePlant(final Planting p) {
         try {
             this.plantingM.removePlanting(select.get(), p);
             store(this.plantingM);
@@ -245,12 +248,34 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     
     
     
+    @Override
+    public void update() {
+        //TODO
+    }
+
+    //sbagliato, da correggere
+    @Override
+    public List<String> getAllPlantAsString() {
+        final Map<Plant, Planting> map = 
+                new PlantsToPickTodayTable(this.plantingM.getSummary()
+                .getOrDefault(this.select.get(), Collections.emptySet())
+                .stream()
+                .collect(toList()));
+        final List<String> out = new ArrayList<>();
+
+        for (HashMap<Plant, Planting> e : map) {
+
+        }
+    }
+
     
     
     
     
     
     
+    
+
     @Override
     public GreenhouseView getGreenhouseView() {
         return this.view;

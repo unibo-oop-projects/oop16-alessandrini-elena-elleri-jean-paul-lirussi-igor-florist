@@ -59,7 +59,7 @@ public interface GreenhouseController {
      *          {@link Planting} to add
      * 
      */
-    void addAPlanting(Planting p);
+    void addAPlant(Planting p);
 
     /**
      * This method remove a {@link Planting} from model.
@@ -68,7 +68,15 @@ public interface GreenhouseController {
      *             {@link Planting} to remove 
      * 
      */
-    void removePlanting(Planting p);
+    void removePlant(Planting p);
+
+    /**
+     * This getter return a List of all planted {@link Plant} informations.
+     * 
+     * @return List<String>
+     *          that represents a list of {@link Plant} informations
+     */
+    List<String> getAllPlantAsString();
 
     /**
      * This method returns the {@link GreenhouseView}.
@@ -76,6 +84,11 @@ public interface GreenhouseController {
      * @return {@link GreenhouseView}
      */
     GreenhouseView getGreenhouseView();
+
+    /**
+     * This method updates {@link Greenhouse} and {@link GreenhouseView}.
+     */
+    void update();
 
     /**
      * This method return the {@link GreenhouseManager}.
