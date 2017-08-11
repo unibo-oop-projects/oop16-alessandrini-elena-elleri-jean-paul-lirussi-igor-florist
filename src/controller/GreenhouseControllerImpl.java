@@ -9,6 +9,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TooManyListenersException;
@@ -96,8 +98,10 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         this.to = DateUtility.convert(to);
     }
 
+    //può essere fatto diversamente? ha senso?
+    //
     @Override
-    public void selectFlower(final int pos) {
+    public void selectPlant(final int pos) {
         this.select = Optional.of(this.greenhouse.getGreenhouse().get(pos));
         if (this.lastGreenhouseStatus.get(pos)) {
             this.view.setPlantable(true);
@@ -216,10 +220,37 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public void plantToPickToday() {
-        // TODO
+    public void plantsToPickToday() {
+        this.checkIfSelection();
+        if (this.select.isPresent()) {
+            new PlantsToPickTodayTable(this.plantingM.getSummary()
+                    .getOrDefault(this.select.get(), Collections.emptySet())
+                    .stream()
+                    .collect(toList()));
+        }
     }
 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     @Override
     public GreenhouseView getGreenhouseView() {
         return this.view;

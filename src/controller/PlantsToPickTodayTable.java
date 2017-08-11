@@ -2,11 +2,11 @@ package controller;
 
 /**
  * 
- * This interface allows {@link GreenhouseSummaryView}
- * to view all the plants and their respective information.
+ * This interface allows {@link GreenhouseController #plantsToPickToday()}
+ * to show all the plants that needs to be picked today.
  *
  */
-public interface GreenhouseSummaryController {
+public interface PlantsToPickTodayTable {
 
     /**
      * This method select a {@link planting} from it's position.

@@ -38,7 +38,7 @@ public interface GreenhouseController {
      * @param pos
      *          int that represent the position
      */
-    void selectFlower(int pos);
+    void selectPlant(int pos);
 
     /**
      * This method updates {@link GreenhouseView}.
@@ -88,5 +88,5 @@ public interface GreenhouseController {
      * This method open new frame with all the {@link Plant} that have to pick
      * today.
      */
-    void plantToPickToday();
+    void plantsToPickToday();
 }
