@@ -5,13 +5,13 @@ package view;
  */
 public interface PlantButton {
     /**
-     * allows to set the state of a plant.
-     * @param state
-     *              state of a plant (free or planted)
+     * sets the status color of a plant.
+     * @param status
+     *              status of a plant (free or planted)
      */
-    void setStatus(boolean state);
+    void setStatus(boolean status);
     /**
      * gets the type of plant associated with the button.
      */
-    String getType(String type);
+    String getType();
 }
