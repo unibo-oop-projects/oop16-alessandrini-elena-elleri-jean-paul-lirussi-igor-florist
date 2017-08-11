@@ -12,9 +12,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.TooManyListenersException;
-
-import controller.SettingsController.ConfigParam;
-
 import java.util.Optional;
 
 import model.Greenhouse;
@@ -22,239 +19,214 @@ import model.GreenhouseImp;
 import model.Plant;
 import model.Planting;
 import model.PlantingManager;
+import view.GreenhouseView;
 
 /**
  * This class implements {@link GreenhouseController}.
  *
  */
-public class GreenhouseControllerImpl implements GreenhouseController {
+public final class GreenhouseControllerImpl implements GreenhouseController {
 
-    private final static String PATH_TO_FILE = System.getProperty("user.home")
-            +System.getProperty("file.separator")
-            +".thebloomingflorist"
+    private static final String PATH_TO_FILE = System.getProperty("user.home")
+            + System.getProperty("file.separator")
+            + ".thebloomingflorist"
             + System.getProperty("file.separator")
             + "planting.dat";
-	private final static GreenhouseController SINGLETON = new GreenhouseControllerImpl();
-	
-	private GreenhouseView view;
-	private final PlantingManager plantingM;
-	private Greenhouse greenhouse;
-	final Optional<Plant> select;
-	private LocalDate from;
-	private LocalDate to;
-	private final List<Boolean> lastGreenhouseStatus;
-	
-	private GreenhouseControllerImpl() {
-		PlantingManager mod;
-		try {
-			mod = load();
-			System.out.println("planting.dat was loaded");
-		} catch (final IOException | ClassNotFoundException e) {
-			System.out.println("planting.dat can't be loaded");
-		}
-	}
-	
-	/**
-	 * This method load planting.dat
-	 * 
-	 * @return {@link PlantingManager}
-	 * @throws IOException, ClassNotFoundException
-	 */
-	private static PlantingManager load() throws IOException, ClassNotFoundException{
-		try (final ObjectInputStream input = new ObjectInputStream(
-				new BufferedInputStream(new FileInputStream(PATH_TO_FILE)))
-		) {
-			return (PlantingManager) input.readObject();
-		}
-	}
-	
-	/**
-	 * This method store the {@link PlantingManager} passed on planting.dat file
-	 * 
-	 * @param toWrite
-	 * 			{@link PlantingManager} stored
-	 * @throws IOException
-	 */
-	private static void store( final PlantingManager toWrite) throws IOException{
-		try (final ObjectOutputStream out = new ObjectOutputStream(
-				new BufferedOutputStream(new FileOutputStream(PATH_TO_FILE)))
-		) {
-			out.writeObject(toWrite);
-		}
-	}
+    private static final GreenhouseController SINGLETON = new GreenhouseControllerImpl();
 
-	@Override
-	public List<Plant> getAllPlant() {
-		return this.greenhouse.getGreenhouse().stream()
-									.collect(toList());
-	}
+    private GreenhouseView view;
+    private final PlantingManager plantingM;
+    private Greenhouse greenhouse;
+    private final Optional<Plant> select;
+    private LocalDate from;
+    private LocalDate to;
+    private final List<Boolean> lastGreenhouseStatus;
 
-	@Override
-	public void selectDates(Date from, Date to) {
-		this.from = DateUtility.convert(from);
+    /**
+     * 
+     */
+    private GreenhouseControllerImpl() {
+        PlantingManager mod;
+        try {
+            mod = load();
+            System.out.println("planting.dat was loaded");
+        } catch (final IOException | ClassNotFoundException e) {
+            System.out.println("planting.dat can't be loaded");
+        }
+    }
+
+    /**
+     * This method load planting.dat
+     * 
+     * @return {@link PlantingManager}
+     * @throws IOException,
+     *             ClassNotFoundException
+     */
+    private static PlantingManager load() throws IOException, ClassNotFoundException {
+        try (ObjectInputStream input = new ObjectInputStream(
+                new BufferedInputStream(new FileInputStream(PATH_TO_FILE)))) {
+            return (PlantingManager) input.readObject();
+        }
+    }
+
+    /**
+     * This method store the {@link PlantingManager} passed on planting.dat file
+     * 
+     * @param toWrite
+     *            {@link PlantingManager} stored
+     * @throws IOException
+     */
+    private static void store(final PlantingManager toWrite) throws IOException {
+        try (ObjectOutputStream out = new ObjectOutputStream(
+                new BufferedOutputStream(new FileOutputStream(PATH_TO_FILE)))) {
+            out.writeObject(toWrite);
+        }
+    }
+
+/********************************************************************************************/
+
+    @Override
+    public List<Plant> getAllPlant() {
+        return this.greenhouse.getGreenhouse().stream().collect(toList());
+    }
+
+    @Override
+    public void selectDates(final Date from, final Date to) {
+        this.from = DateUtility.convert(from);
         this.to = DateUtility.convert(to);
-	}	
-	
-	@Override
-	public void selectFlower(int pos) {
-		this.select = Optional.of(this.greenhouse.getGreenhouse().get(pos));
-		if(this.lastGreenhouseStatus.get(pos)) {
-			this.view.setPlantable(true);
-		} else {
-			this.view.setPlantable(false);
-		}
-	}
+    }
 
-	//non voglio far vedere tutti i posti compresi quelli liberi
-	//ma solo quelli in cui c'è una pianta (una Planting)
-	//questo metodo serve solo per aggiornare, la view
-	//deve gestire i posti vuoi e non farli vedere
-	@Override
-	public void computeGreenhouse() {
-		this.lastGreenhouseStatus.clear();
-		final List<Plant> slots = this.greenhouse.getGreenhouse();
-		for (Plant b : slots) {
-			final boolean state = this.plantingM.isFree(b,this.from,this.to);
-			this.view.repaintPosition(slots.indexOf(b),state);
-			this.lastGreenhouseStatus.add(state);
-		}
-	}
+    @Override
+    public void selectFlower(final int pos) {
+        this.select = Optional.of(this.greenhouse.getGreenhouse().get(pos));
+        if (this.lastGreenhouseStatus.get(pos)) {
+            this.view.setPlantable(true);
+        } else {
+            this.view.setPlantable(false);
+        }
+    }
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	@Override
-	public void addAPlanting(Planting p) {
-		try {
-			this.plantingM.addPlanting(select.get(), p);
-			store(this.plantingM);
-			this.computeGreenhouse();
-			this.view.showMessage("Plant added succesfully", this.view);
-			this.view.setPlantable(false);
-		} catch (IOException e) {
-			this.view.showError("File planting.dat not found", this.view);
-		} catch (IllegalStateException e) {
-			this.view.showError("Illegal state exception", this.view);
-		}
-	}	
-	
-	@Override
-	public void removePlanting(Planting p) {
-		try {
-			this.plantingM.removePlanting(select.get(), p);
-			store(this.plantingM);
-			this.computeGreenhouse();
-			this.view.showMessage("Plant added succesfully", this.view);
-			this.view.setPlantable(false);
-		} catch (IOException e) {
-			this.view.showError("File planting.dat not found", this.view);
-		} catch (IllegalStateException e) {
-			this.view.showError("Illegal state exception", this.view);
-		}
-	}
-	
-	/**
-	 * 
-	 */
-	private void checkIfSelection() {
-		try {
-			this.select.orElseThrow(IllegalStateException::new);			
-		} catch (IllegalStateException e) {
-			this.view.showMessage("Nothing selected",this.view);
-		}
-	}
+    // non voglio far vedere tutti i posti compresi quelli liberi
+    // ma solo quelli in cui c'è una pianta (una Planting)
+    // questo metodo serve solo per aggiornare, la view
+    // deve gestire i posti vuoi e non farli vedere
+    @Override
+    public void computeGreenhouse() {
+        this.lastGreenhouseStatus.clear();
+        final List<Plant> slots = this.greenhouse.getGreenhouse();
+        for (Plant b : slots) {
+            final boolean state = this.plantingM.isFree(b, this.from, this.to);
+            this.view.repaintPosition(slots.indexOf(b), state);
+            this.lastGreenhouseStatus.add(state);
+        }
+    }
 
-	@Override
-	public void tryToPlant() {
-		this.checkIfSelection();
-		this.select.ifPresent(p-> new PlantingManagerController(from,to,p));
-	}
+    /*
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * controlla se i prossimi metodi scritti sono ripetitivi
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     * 
+     */
 
-	@Override
-	public GreenhouseView getGreenhouseView() {
+    @Override
+    public void addAPlanting(final Planting p) {
+        try {
+            this.plantingM.addPlanting(select.get(), p);
+            store(this.plantingM);
+            this.computeGreenhouse();
+            this.view.showMessage("Plant added succesfully", this.view);
+            this.view.setPlantable(false);
+        } catch (IOException e) {
+            this.view.showError("File planting.dat not found", this.view);
+        } catch (IllegalStateException e) {
+            this.view.showError("Illegal state exception", this.view);
+        }
+    }
+
+    @Override
+    public void removePlanting(final Planting p) {
+        try {
+            this.plantingM.removePlanting(select.get(), p);
+            store(this.plantingM);
+            this.computeGreenhouse();
+            this.view.showMessage("Plant added succesfully", this.view);
+            this.view.setPlantable(false);
+        } catch (IOException e) {
+            this.view.showError("File planting.dat not found", this.view);
+        } catch (IllegalStateException e) {
+            this.view.showError("Illegal state exception", this.view);
+        }
+    }
+
+    /**
+     * 
+     */
+    private void checkIfSelection() {
+        try {
+            this.select.orElseThrow(IllegalStateException::new);
+        } catch (IllegalStateException e) {
+            this.view.showMessage("Nothing selected", this.view);
+        }
+    }
+
+    @Override
+    public void tryToPlant() {
+        this.checkIfSelection();
+        this.select.ifPresent(p -> new PlantingManagerController(from, to, p));
+    }
+
+    /**
+     * This method return SINGLETON.
+     * 
+     * @return SINGLETON
+     */
+    public static GreenhouseController getInstance() {
+        return SINGLETON;
+    }
+
+    @Override
+    public void plantToPickToday() {
+        // TODO
+    }
+
+    @Override
+    public GreenhouseView getGreenhouseView() {
         return this.view;
-	}
-	
-	 /**
-	  * This method return SINGLETON
-	  * 
-	  * @return SINGLETON
-	  */
-	public static GreenhouseController getInstance() {
-		return SINGLETON;
-	}
+    }
 
-	@Override
-	public PlantingManager getPlantingManager() {
-		return this.plantingM;
-	}	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-
-	@Override
-	public void plantToPickToday() {
-		//TODO
-	}
+    @Override
+    public PlantingManager getPlantingManager() {
+        return this.plantingM;
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
