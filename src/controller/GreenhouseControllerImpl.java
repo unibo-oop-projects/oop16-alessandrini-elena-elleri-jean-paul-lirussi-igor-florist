@@ -123,7 +123,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         final List<Plant> slots = this.greenhouse.getGreenhouse();
         for (Plant b : slots) {
             final boolean state = this.plantingM.isFree(b, this.from, this.to);
-            this.view.repaintPosition(slots.indexOf(b), state);
+            this.view.changeStatusColor(slots.indexOf(b), state);
             this.lastGreenhouseStatus.add(state);
         }
     }
@@ -174,6 +174,8 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             this.computeGreenhouse();
             this.view.showMessage("Plant added succesfully", this.view);
             this.view.setPlantable(false);
+            //TODO
+            //da dare un occhiata in view
         } catch (IOException e) {
             this.view.showError("File planting.dat not found", this.view);
         } catch (IllegalStateException e) {
@@ -230,6 +232,8 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
                     .collect(toList()));
+            //TODO aggiungi il controllo su oggi
+            //TODO aggiungi anhe metodo update
         }
     }
 
@@ -256,16 +260,18 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     //sbagliato, da correggere
     @Override
     public List<String> getAllPlantAsString() {
-        final Map<Plant, Planting> map = 
-                new PlantsToPickTodayTable(this.plantingM.getSummary()
-                .getOrDefault(this.select.get(), Collections.emptySet())
+        final List<Planting> list = new ArrayList<>(this.plantingM
+                .getSummary()
+                .getOrDefault(this.select.get(),Collections.emptySet()
                 .stream()
                 .collect(toList()));
+        
         final List<String> out = new ArrayList<>();
 
-        for (HashMap<Plant, Planting> e : map) {
-
+        for (Planting e : list) {
+            out.add();
         }
+        return out;
     }
 
     
