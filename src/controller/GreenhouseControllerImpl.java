@@ -7,15 +7,17 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+
 import java.sql.Date;
+import java.text.DateFormatSymbols;
 import java.time.LocalDate;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TooManyListenersException;
-
 import java.util.Optional;
 import java.util.Set;
 
@@ -24,6 +26,8 @@ import model.GreenhouseImp;
 import model.Plant;
 import model.Planting;
 import model.PlantingManager;
+import model.Pair;
+
 import view.GreenhouseView;
 
 /**
@@ -32,6 +36,7 @@ import view.GreenhouseView;
  */
 public final class GreenhouseControllerImpl implements GreenhouseController {
 
+    private static final int MAXNUMPLANT = 40;
     private static final String PATH_TO_FILE = System.getProperty("user.home")
             + System.getProperty("file.separator")
             + ".thebloomingflorist"
@@ -118,7 +123,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     // questo metodo serve solo per aggiornare, la view
     // deve gestire i posti vuoi e non farli vedere
     @Override
-    public void computeGreenhouse() {
+    public void update() {
         this.lastGreenhouseStatus.clear();
         final List<Plant> slots = this.greenhouse.getGreenhouse();
         for (Plant b : slots) {
@@ -128,54 +133,29 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
-    /*
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * controlla se i prossimi metodi scritti sono ripetitivi
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     * 
-     */
-
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     @Override
     public void addAPlant(final Planting p) {
         try {
             this.plantingM.addPlanting(select.get(), p);
             store(this.plantingM);
-            this.computeGreenhouse();
+            this.update();
             this.view.showMessage("Plant added succesfully", this.view);
             this.view.setPlantable(false);
-            //TODO
-            //da dare un occhiata in view
         } catch (IOException e) {
             this.view.showError("File planting.dat not found", this.view);
         } catch (IllegalStateException e) {
@@ -188,9 +168,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         try {
             this.plantingM.removePlanting(select.get(), p);
             store(this.plantingM);
-            this.computeGreenhouse();
-            this.view.showMessage("Plant added succesfully", this.view);
-            this.view.setPlantable(false);
+            this.update();
+            this.view.showMessage("Plant removed succesfully", this.view);
+            this.view.setPlantable(true);
         } catch (IOException e) {
             this.view.showError("File planting.dat not found", this.view);
         } catch (IllegalStateException e) {
@@ -199,6 +179,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     /**
+     * This method shows a message if nothing has been selected.
      * 
      */
     private void checkIfSelection() {
@@ -228,36 +209,41 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     public void plantsToPickToday() {
         this.checkIfSelection();
         if (this.select.isPresent()) {
-            new PlantsToPickTodayTable(this.plantingM.getSummary()
+            new PlantsToPickTodayTable(this.plantingM.getSummaryToPickToday()
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
                     .collect(toList()));
-            //TODO aggiungi il controllo su oggi
-            //TODO aggiungi anhe metodo update
+            //TODO aggiungi il controllo su oggi nel model
+            //ci vorrebbe un metodo getSummaryToPickToday()
+            //che restituisce ua lista di Planting da pick oggi
+            //TODO aggiungi anche metodo update in table 
         }
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     @Override
-    public void update() {
-        //TODO
-    }
+    public void clearAll() {
+        final List<Planting> list = new ArrayList<>(this.plantingM
+                .getSummary()
+                .getOrDefault(this.select.get(),Collections.emptySet()
+                .stream()
+                .collect(toList()));
+        
+        for (Planting p : list) {
+            this.plantingM.removePlanting(p);
+        }
 
-    //sbagliato, da correggere
+        try {
+            store(this.plantingM);
+            this.update();
+            this.view.showMessage("Plants removed succesfully", this.view);
+            this.view.setPlantable(false);
+        } catch (IOException e) {
+            this.view.showError("File planting.dat not found", this.view);
+        } catch (IllegalStateException e) {
+            this.view.showError("Illegal state exception", this.view);
+        }
+    }
+  
     @Override
     public List<String> getAllPlantAsString() {
         final List<Planting> list = new ArrayList<>(this.plantingM
@@ -267,20 +253,21 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
                 .collect(toList()));
         
         final List<String> out = new ArrayList<>();
+        final Plant plant;
+        final Pair<LocalDate,LocalDate> dates;
 
         for (Planting e : list) {
-            out.add();
+            plant = e.getPlant();
+            from = dates.getLeft();
+            to = dates.getRight();
+            out.add("" + plant.getName() + ", planted: " + from 
+                    + ", to pick: " + to);
+        }
+        for (int i = out.size(); i <= MAXNUMPLANT; i++) {
+            out.add("Empty space ");
         }
         return out;
     }
-
-    
-    
-    
-    
-    
-    
-    
 
     @Override
     public GreenhouseView getGreenhouseView() {

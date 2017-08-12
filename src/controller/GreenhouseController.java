@@ -44,7 +44,7 @@ public interface GreenhouseController {
      * This method updates {@link GreenhouseView}.
      * 
      */
-    void computeGreenhouse();
+    void update();
 
     /**
      * This method is used when trying to plant a {@link Plant}.
@@ -89,6 +89,12 @@ public interface GreenhouseController {
      * This method updates {@link Greenhouse} and {@link GreenhouseView}.
      */
     void update();
+
+    /**
+     * This method delete all {@link Planting}.
+     * 
+     */
+    void clearAll();
 
     /**
      * This method return the {@link GreenhouseManager}.
