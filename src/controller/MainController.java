@@ -3,7 +3,7 @@ package controller;
 import view.View;
 
 /**
- * This class rappresents the main controller that starts the application,
+ * This class represent the main controller that starts the application,
  * shows a {@link View} and updates a {@link View}.
  *
  */
