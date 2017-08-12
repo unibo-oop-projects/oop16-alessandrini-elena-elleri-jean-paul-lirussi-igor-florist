@@ -41,7 +41,7 @@ public interface GreenhouseController {
     void selectPlant(int pos);
 
     /**
-     * This method updates {@link GreenhouseView}.
+     * This method updates {@link Greenhouse} and {@link GreenhouseView}.
      * 
      */
     void update();
@@ -84,11 +84,6 @@ public interface GreenhouseController {
      * @return {@link GreenhouseView}
      */
     GreenhouseView getGreenhouseView();
-
-    /**
-     * This method updates {@link Greenhouse} and {@link GreenhouseView}.
-     */
-    void update();
 
     /**
      * This method delete all {@link Planting}.

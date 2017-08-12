@@ -53,6 +53,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     private final List<Boolean> lastGreenhouseStatus;
 
     /**
+     * Builder without parama.
      * 
      */
     private GreenhouseControllerImpl() {
@@ -118,10 +119,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
-    // non voglio far vedere tutti i posti compresi quelli liberi
-    // ma solo quelli in cui c'è una pianta (una Planting)
-    // questo metodo serve solo per aggiornare, la view
-    // deve gestire i posti vuoi e non farli vedere
     @Override
     public void update() {
         this.lastGreenhouseStatus.clear();
@@ -133,20 +130,11 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    @Override
+    public void tryToPlant() {
+        this.checkIfSelection();
+        this.select.ifPresent(p -> new PlantingManagerController(from, to, p));
+    }
     
     @Override
     public void addAPlant(final Planting p) {
@@ -178,6 +166,31 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
+    @Override
+    public List<String> getAllPlantAsString() {
+        final List<Planting> list = new ArrayList<>(this.plantingM
+                .getSummary()
+                .getOrDefault(this.select.get(),Collections.emptySet()
+                .stream()
+                .collect(toList()));
+        
+        final List<String> out = new ArrayList<>();
+        final Plant plant;
+        final Pair<LocalDate,LocalDate> dates;
+
+        for (Planting e : list) {
+            plant = e.getPlant();
+            from = dates.getDates().getX();
+            to = dates.getDates().getY();
+            out.add("" + plant.getName() + ", planted: " + from 
+                    + ", to pick: " + to);
+        }
+        for (int i = out.size(); i <= MAXNUMPLANT; i++) {
+            out.add("Empty space ");
+        }
+        return out;
+    }
+    
     /**
      * This method shows a message if nothing has been selected.
      * 
@@ -190,12 +203,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
-    @Override
-    public void tryToPlant() {
-        this.checkIfSelection();
-        this.select.ifPresent(p -> new PlantingManagerController(from, to, p));
-    }
-
     /**
      * This method return SINGLETON.
      * 
@@ -204,20 +211,10 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     public static GreenhouseController getInstance() {
         return SINGLETON;
     }
-
+    
     @Override
-    public void plantsToPickToday() {
-        this.checkIfSelection();
-        if (this.select.isPresent()) {
-            new PlantsToPickTodayTable(this.plantingM.getSummaryToPickToday()
-                    .getOrDefault(this.select.get(), Collections.emptySet())
-                    .stream()
-                    .collect(toList()));
-            //TODO aggiungi il controllo su oggi nel model
-            //ci vorrebbe un metodo getSummaryToPickToday()
-            //che restituisce ua lista di Planting da pick oggi
-            //TODO aggiungi anche metodo update in table 
-        }
+    public GreenhouseView getGreenhouseView() {
+        return this.view;
     }
 
     @Override
@@ -243,39 +240,26 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             this.view.showError("Illegal state exception", this.view);
         }
     }
-  
-    @Override
-    public List<String> getAllPlantAsString() {
-        final List<Planting> list = new ArrayList<>(this.plantingM
-                .getSummary()
-                .getOrDefault(this.select.get(),Collections.emptySet()
-                .stream()
-                .collect(toList()));
-        
-        final List<String> out = new ArrayList<>();
-        final Plant plant;
-        final Pair<LocalDate,LocalDate> dates;
-
-        for (Planting e : list) {
-            plant = e.getPlant();
-            from = dates.getLeft();
-            to = dates.getRight();
-            out.add("" + plant.getName() + ", planted: " + from 
-                    + ", to pick: " + to);
-        }
-        for (int i = out.size(); i <= MAXNUMPLANT; i++) {
-            out.add("Empty space ");
-        }
-        return out;
-    }
-
-    @Override
-    public GreenhouseView getGreenhouseView() {
-        return this.view;
-    }
-
+    
     @Override
     public PlantingManager getPlantingManager() {
         return this.plantingM;
     }
+
+    @Override
+    public void plantsToPickToday() {
+        this.checkIfSelection();
+        if (this.select.isPresent()) {
+            new PlantsToPickTodayTable(this.plantingM.getSummaryToPickToday()
+                    .getOrDefault(this.select.get(), Collections.emptySet())
+                    .stream()
+                    .collect(toList()));
+            //TODO aggiungi il controllo su oggi nel model
+            //ci vorrebbe un metodo getSummaryToPickToday()
+            //che restituisce ua lista di Planting da pick oggi
+            //TODO aggiungi anche metodo update in table 
+        }
+    }
+
+    
 }
