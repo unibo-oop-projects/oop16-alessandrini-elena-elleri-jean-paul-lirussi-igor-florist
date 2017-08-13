@@ -1,0 +1,33 @@
+package model;
+
+import java.time.Period;
+
+/**
+ * implements plant sunflower.
+ */
+public class Sunflower extends PlantImpl {
+
+
+    private static final int FIORITURA = 23; //giorni di fioritura
+
+    private static final String NAME = "Sunflower";
+    private static final Color COLORE = Color.YELLOW;
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/Fiore-Rosa.jpg"; // immagine da file
+    private static final Period BTIME = Period.ofDays(FIORITURA);
+
+
+    /**
+     * serial number.
+     */
+    private static final long serialVersionUID = -7621827224672334219L;
+
+
+
+    /**
+     * costruttore.
+     */
+    public Sunflower() {
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
+    }
+}

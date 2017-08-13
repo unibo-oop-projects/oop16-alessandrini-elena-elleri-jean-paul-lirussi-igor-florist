@@ -1,5 +1,6 @@
 package model;
 
+import java.awt.Image;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
@@ -66,4 +67,9 @@ public interface Plant extends Serializable {
      * @return the time to blossom
      */
     Period getBloomigTime();
+
+    /**
+     * @return the image of the flower.
+     */
+    Image getImage();
 }

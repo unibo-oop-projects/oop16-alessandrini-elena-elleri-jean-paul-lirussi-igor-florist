@@ -5,14 +5,15 @@ import java.time.Period;
 /**
  * implements plant Margherita.
  */
-public class Margherita extends PlantImp {
+public class Daisy extends PlantImpl {
 
 
     private static final int FIORITURA = 8; //giorni di fioritura
 
     private static final String NAME = "Margherita";
     private static final Color COLORE = Color.WHITE;
-    private static final String DESCRIPTION = "Margheritabianca"; //aggiungere descrizione da file
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -26,7 +27,7 @@ public class Margherita extends PlantImp {
     /**
      * costruttore.
      */
-    public Margherita() {
-        super(NAME, COLORE, DESCRIPTION, BTIME);
+    public Daisy() {
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }

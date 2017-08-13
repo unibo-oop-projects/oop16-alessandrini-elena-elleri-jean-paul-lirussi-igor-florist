@@ -5,14 +5,15 @@ import java.time.Period;
 /**
  * implements plant Genziana.
  */
-public class Genziana extends PlantImp {
+public class Gentian extends PlantImpl {
 
 
     private static final int FIORITURA = 5; //giorni di fioritura
 
     private static final String NAME = "Genziana";
     private static final Color COLORE = Color.BLUE;
-    private static final String DESCRIPTION = "genzianablu"; //aggiungere descrizione da file
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -26,7 +27,7 @@ public class Genziana extends PlantImp {
     /**
      * costruttore.
      */
-    public Genziana() {
-        super(NAME, COLORE, DESCRIPTION, BTIME);
+    public Gentian() {
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }

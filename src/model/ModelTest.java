@@ -9,6 +9,8 @@ import static org.junit.Assert.assertFalse;
 
 import org.junit.Test;
 
+import model.Employee.Duty;
+
 import java.io.File;
 import java.time.LocalDate;
 import java.time.Period;
@@ -20,8 +22,10 @@ import java.time.Period;
 public class ModelTest {
 
     private static final int INTERO = 5; //meglio non superi i 27 (aumenterebbe il mese e non i giorni)
-    private static final int INTERO2 = 9;
+    private static final int INTERO2 = 9; //4 in più di intero
 
+    private static final int ANNO = 1990; //meglio non superi i 27 (aumenterebbe il mese e non i giorni)
+    private static final int ANNO2 = 1985;
     /**
      * Test 1.
      * test periodi trascorsi e colori
@@ -54,13 +58,18 @@ public class ModelTest {
 
     /**
      * Test 2.
-     * test aggiunta giorni a periodi.
+     * test aggiunta e sottrazione giorni a periodi.
      */
     @Test
     public void test2() {
+        //somma
         Period periodo2 = Period.ofDays(2);
         periodo2 = periodo2.plusDays(2);
         assertEquals(periodo2.plusDays(INTERO).getDays(), INTERO2);
+        //sottrazione
+        Period periodo3 = Period.ofDays(8);
+        periodo3 = periodo3.minusDays(4);
+        assertEquals(periodo3.getDays(), INTERO2 - INTERO);
     }
 
     /**
@@ -69,9 +78,9 @@ public class ModelTest {
      */
     @Test
     public void test3() {
-        final Rosa r1 = new Rosa();
-        final Narciso n1 = new Narciso();
-        final Garofano g1 = new Garofano();
+        final Rose r1 = new Rose();
+        final Narcissus n1 = new Narcissus();
+        final Carnation g1 = new Carnation();
         //controllo colori
         assertEquals(r1.getColor(), Color.RED); //rosa rossa
         assertEquals(n1.getColor(), Color.YELLOW); //narciso giallo
@@ -96,13 +105,26 @@ public class ModelTest {
 
     /**
      * Test 4.
-     * controllo descrizioni fiori.
+     * controllo persone dipendenti e guest.
      */
     @Test
     public void test4() {
         //final Narciso n1 = new Narciso();
         //stampe narciso
         //assertNotNull(n1.getDescription());
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", LocalDate.of(ANNO, INTERO, INTERO2));
+        emp1.setEmpCode(ANNO);
+        emp1.setDuty(Duty.SELLER);
+        final Employee emp2 = emp1;
+        assertEquals(emp1, emp2);
+        emp2.setEmpCode(ANNO2);
+        assertEquals(emp1.getCf(), emp2.getCf());
+
+        //stampe 
+        System.out.println("\n Codice primo imp: " + emp1.getEmpCode());
+        System.out.println(" Impiego primo imp: " + emp1.getDuty());
+        System.out.println(" Codice secondo imp: " + emp2.getEmpCode());
+        //final Employee emp3 = new Employee.Builder()
     }
 
 }
