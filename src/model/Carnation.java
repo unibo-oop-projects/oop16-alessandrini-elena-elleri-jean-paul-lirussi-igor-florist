@@ -5,7 +5,7 @@ import java.time.Period;
 /**
  * implements plant garofano.
  */
-public class Garofano extends PlantImp  {
+public class Carnation extends PlantImpl  {
 
     /*
     private static FileReader filedes = new FileReader(new File("res/des-gar.txt"));
@@ -35,7 +35,7 @@ public class Garofano extends PlantImp  {
     /**
      * costruttore.
      */
-    public Garofano() {
+    public Carnation() {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }

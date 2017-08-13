@@ -5,7 +5,7 @@ import java.time.LocalDate;
 /**
  * class for people, is abstract.
  */
-public abstract class PersonaImp implements Persona {
+public abstract class PersonaImpl implements Persona {
 
     private final String name;
     private final String surname;
@@ -19,7 +19,7 @@ public abstract class PersonaImp implements Persona {
      * @param cf fiscal code of person
      * @param date birth date of person
      */
-    public PersonaImp(final String name, final String surname, final String cf, final LocalDate date) {
+    public PersonaImpl(final String name, final String surname, final String cf, final LocalDate date) {
         super();
         this.name = name;
         this.surname = surname;

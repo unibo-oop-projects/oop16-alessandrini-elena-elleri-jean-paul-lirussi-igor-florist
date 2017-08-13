@@ -12,32 +12,37 @@ public enum Color {
     RED,
 
     /**
-     * pink of garofano.
+     * pink of carnation.
      */
     PINK,
 
     /**
-     * orange of giglio.
+     * green of generic plant.
+     */
+    GREEN,
+
+    /**
+     * orange of lily.
      */
     ORANGE,
 
     /**
-     * blue of genziana.
+     * blue of gentian.
      */
     BLUE,
 
     /**
-     * white of margherita.
+     * white of daisy.
      */
     WHITE,
 
     /**
-     * yellow of narciso.
+     * yellow of narcissus and sunflower.
      */
     YELLOW,
 
     /**
-     * purple of orchidea.
+     * purple of orchid.
      */
     PURPLE;
 
