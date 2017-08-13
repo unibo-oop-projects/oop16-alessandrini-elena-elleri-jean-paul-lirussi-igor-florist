@@ -3,17 +3,17 @@ package model;
 import java.time.Period;
 
 /**
- * implements plant tulipano.
+ * implements plant sunflower.
  */
-public class Tulipano extends PlantImp {
+public class Sunflower extends PlantImpl {
 
 
-    private static final int FIORITURA = 21; //giorni di fioritura
+    private static final int FIORITURA = 23; //giorni di fioritura
 
-    private static final String NAME = "Tulipano";
-    private static final Color COLORE = Color.RED;
+    private static final String NAME = "Sunflower";
+    private static final Color COLORE = Color.YELLOW;
     private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
+    private static final String IMAGEDESCRIPTION = "res/Fiore-Rosa.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -27,7 +27,7 @@ public class Tulipano extends PlantImp {
     /**
      * costruttore.
      */
-    public Tulipano() {
+    public Sunflower() {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }

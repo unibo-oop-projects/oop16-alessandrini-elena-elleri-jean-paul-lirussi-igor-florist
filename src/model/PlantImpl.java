@@ -16,7 +16,7 @@ import javax.imageio.ImageIO;
 /**
  * implements the plant.
  */
-public abstract class PlantImp implements Plant {
+public abstract class PlantImpl implements Plant {
 
     private static final long serialVersionUID = -675058626311300658L;
 
@@ -50,10 +50,10 @@ public abstract class PlantImp implements Plant {
      * @param imgpath path of the image of the flower
      * @param bTime blooming time of the flower
      */
-    public PlantImp(final String name, final Color colore, final String despath, final String imgpath, final Period bTime) {
+    public PlantImpl(final String name, final Color colore, final String despath, final String imgpath, final Period bTime) {
         this.name = name;
         this.colore = colore;
-        this.description = PlantImp.leggiDes(despath);
+        this.description = PlantImpl.leggiDes(despath);
         this.bTime = bTime;
         this.image = this.getFlowerImage(imgpath); 
     }

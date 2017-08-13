@@ -1,5 +1,7 @@
 package model;
 
+import java.util.List;
+
 /**
  * plants store.
  */
@@ -35,7 +37,7 @@ public interface Greenhouse {
      * 
      * @return list of plant
      */
-    int getGreenHouse(); //deve ritornare lista di plant
+    List<PlantImpl> getGreenHouse(); //deve ritornare lista di plant
 
     /**
      * 

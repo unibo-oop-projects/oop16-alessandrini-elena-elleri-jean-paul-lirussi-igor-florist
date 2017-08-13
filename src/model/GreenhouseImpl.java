@@ -1,11 +1,15 @@
 package model;
 
+import java.util.Collections;
+import java.util.List;
+
 /**
  * implementation of greenhouse.
  */
-public class GreenhouseImp implements Greenhouse {
+public class GreenhouseImpl implements Greenhouse {
 
     private int numFlowers;
+    private List<PlantImpl> listapiante;
     private static final int ROWS = 5; //rows available in the greenhouse
     private static final int COLUMNS = 8; //columns available in the greenhouse
 
@@ -36,9 +40,9 @@ public class GreenhouseImp implements Greenhouse {
     }
 
     @Override
-    public int getGreenHouse() {
+    public List<PlantImpl> getGreenHouse() {
         // ritorna list of plant
-        return 0;
+        return this.listapiante; //errore finchè non lo inizializzo
     }
 
     @Override
