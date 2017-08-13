@@ -1,53 +1,39 @@
 package controller;
 
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
-
-import model.Employee;
 import model.Plant;
-import view.PlantingGeneratorView;
-import model.PlantImpl;
-import model.Planting;
 
 /**
- * This class represents the {@link Planting} generator controller used for 
+ * This interface represents the {@link Planting} generator controller used for 
  * create a new {@link Planting} and add it to {@link PlantingManager}.
  * 
  */
-public class PlantingGeneratorController {
-
-    private final PlantingGeneratorView view;
-
-    private final PlantImpl plantPosition;
-    private PlantImpl selectedPlant;
-
-    private final List<Employee> empl;
-    private Optional<Employee> selectedEmployee;
-
-    private Planting planting;
-    private final LocalDate from;
-    private final LocalDate to;
+public interface PlantingGeneratorController {
 
     /**
+     * This method update the last selected {@link Plant}.
      * 
-     * @param from
-     * @param to
-     * @param plant
+     * @param pl
+     *      {@link Plant} selected.
      */
-    public PlantingGeneratorController(final LocalDate from, 
-                                       final LocalDate to,
-                                       final Plant plant) {
-        this.from = from;
-        this.to = to;
-        this.plantPosition = plant;
-        this.selectedEmployee = Optional.empty();
-        this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
-        
-    }
+    void updatePlant(Plant pl);
+
+    /**
+     * This method update {@link Planting}.
+     * 
+     */
+    void updatePlanting();
     
+    /**
+     * This method update the last selected {@link Employee}.
+     * 
+     * @param pos
+     *      of the {@link Employee}
+     */
+    void updateEmployee(int pos);
     
-    
-    
-    
+    /**
+     * This method confirm all, create a new {@link Planting} and exit.
+     * 
+     */
+    void confirm();
 }
