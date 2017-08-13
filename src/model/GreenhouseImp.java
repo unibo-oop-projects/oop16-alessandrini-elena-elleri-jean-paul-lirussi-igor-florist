@@ -6,7 +6,10 @@ package model;
 public class GreenhouseImp implements Greenhouse {
 
     private int numFlowers;
-    private static final int SPACEAVAILABLE = 40; //lots available in the greenhouse
+    private static final int ROWS = 5; //rows available in the greenhouse
+    private static final int COLUMNS = 8; //columns available in the greenhouse
+
+    private static final int SPACEAVAILABLE = COLUMNS * ROWS; //lots available in the greenhouse
 
     @Override
     public int getNumFlowers() {
@@ -21,6 +24,27 @@ public class GreenhouseImp implements Greenhouse {
     @Override
     public int getNumFreeSpaces() {
         return SPACEAVAILABLE - numFlowers;
+    }
+
+    @Override
+    public boolean isFree(final int column, final int row) {
+        if (column > COLUMNS || row > ROWS) {
+            throw new IllegalArgumentException();
+        }
+        //controllo se spazio vuoto o fiore
+        return true;
+    }
+
+    @Override
+    public int getGreenHouse() {
+        // ritorna list of plant
+        return 0;
+    }
+
+    @Override
+    public void setAllFlowerNum(final int roseNum, final int tulipNum, final int daisyNum, final int lilyNum, final int genericPTNum) {
+        // setta dentro Planting Manager i fiori presenti
+
     }
 
 }

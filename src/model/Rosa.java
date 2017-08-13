@@ -12,7 +12,8 @@ public class Rosa extends PlantImp {
 
     private static final String NAME = "Rosa";
     private static final Color COLORE = Color.RED;
-    private static final String DESCRIPTION = "rosarossa"; //aggiungere descrizione da file
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/Fiore-Rosa.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -27,6 +28,6 @@ public class Rosa extends PlantImp {
      * costruttore.
      */
     public Rosa() {
-        super(NAME, COLORE, DESCRIPTION, BTIME);
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }

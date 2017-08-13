@@ -20,6 +20,7 @@ public class Garofano extends PlantImp  {
     private static final String NAME = "Garofano";
     private static final Color COLORE = Color.PINK;
     private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -35,6 +36,6 @@ public class Garofano extends PlantImp  {
      * costruttore.
      */
     public Garofano() {
-        super(NAME, COLORE, PATHDESCRIPTION, BTIME);
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }
