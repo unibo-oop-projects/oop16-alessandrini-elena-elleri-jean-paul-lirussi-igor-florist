@@ -1,11 +1,17 @@
 package model;
 
+import java.awt.Image;
+import java.awt.image.BufferedImage;
+//import java.io.BufferedInputStream;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+//import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.Period;
+
+import javax.imageio.ImageIO;
 
 /**
  * implements the plant.
@@ -34,20 +40,22 @@ public abstract class PlantImp implements Plant {
     private LocalDate sowing; //differenza tra Date e LocalDate?
 
 
-
+    private final Image image; //è di tipo Image?
 
     /**
      * 
      * @param name name of the flower
      * @param colore color of the flower
-     * @param path path of the description of the flower
+     * @param despath path of the description of the flower
+     * @param imgpath path of the image of the flower
      * @param bTime blooming time of the flower
      */
-    public PlantImp(final String name, final Color colore, final String path, final Period bTime) {
+    public PlantImp(final String name, final Color colore, final String despath, final String imgpath, final Period bTime) {
         this.name = name;
         this.colore = colore;
-        this.description = PlantImp.leggiDes(path);
+        this.description = PlantImp.leggiDes(despath);
         this.bTime = bTime;
+        this.image = this.getFlowerImage(imgpath); 
     }
 
 
@@ -110,6 +118,11 @@ public abstract class PlantImp implements Plant {
         return Period.between(sowing, LocalDate.now());
     }
 
+    @Override
+    public Image getImage() {
+        return image;
+    }
+
 
     /**
      *  metodo privato per leggere stringhe da file 
@@ -137,5 +150,28 @@ public abstract class PlantImp implements Plant {
     }
 
 
+    /**
+     *  metodo privato per leggere immagini da file 
+     * @param path il percorso del file con immagine
+     * @return l'immagine
+     */
+    private BufferedImage getFlowerImage(final String path) {
+        try {
+            return ImageIO.read(new File(path));
+            } catch (IOException e) {
+            return null;
+            }
 
+    }
+
+/*
+    private static Object readFromFile(final String path) {
+        try {
+        return new Image(PlantImp.class.getResourceAsStream("/" + path));
+        } catch (Exception exception) {
+            System.out.println("no image");
+        }
+        return null;
+    }
+*/
 }

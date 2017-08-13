@@ -12,7 +12,8 @@ public class Orchidea extends PlantImp {
 
     private static final String NAME = "Orchidea";
     private static final Color COLORE = Color.PURPLE;
-    private static final String DESCRIPTION = "Orchideaviola"; //aggiungere descrizione da file
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -27,6 +28,6 @@ public class Orchidea extends PlantImp {
      * costruttore.
      */
     public Orchidea() {
-        super(NAME, COLORE, DESCRIPTION, BTIME);
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }

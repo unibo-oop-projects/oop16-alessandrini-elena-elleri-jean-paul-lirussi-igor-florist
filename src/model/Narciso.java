@@ -12,7 +12,8 @@ public class Narciso extends PlantImp {
 
     private static final String NAME = "Narciso";
     private static final Color COLORE = Color.YELLOW;
-    private static final String DESCRIPTION = "Narcisogiallo"; //aggiungere descrizione da file
+    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
@@ -27,6 +28,6 @@ public class Narciso extends PlantImp {
      * costruttore.
      */
     public Narciso() {
-        super(NAME, COLORE, DESCRIPTION, BTIME);
+        super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
     }
 }
