@@ -48,4 +48,43 @@ public interface Greenhouse {
      * @param genericPTNum number of genericPlants.
      */
     void setAllFlowerNum(int roseNum, int tulipNum, int daisyNum, int lilyNum, int genericPTNum);
+
+    /**
+     * 
+     * @param roseNum the number of tulips in the greenhouse
+     */
+    void setRoseNum(int roseNum);
+
+    /**
+     * 
+     * @param tulipNum the number of tulips in the greenhouse
+     */
+    void setTulipNum(int tulipNum);
+
+    /**
+     * 
+     * @param daisyNum the number of daisies in the greenhouse
+     */
+    void setDaisyNum(int daisyNum);
+
+    /**
+     * 
+     * @param lilyNum the number of lilies in the greenhouse
+     */
+    void setLilyNum(int lilyNum);
+
+    /**
+     * 
+     * @param genericPTNum the number of generic plants in the greenhouse
+     */
+    void setGenericPTNum(int genericPTNum);
+
+
+
+    /**
+     * 
+     * @return number of total flowers
+     */
+    int updateTotalFlowersNum();
+
 }

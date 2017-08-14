@@ -19,13 +19,13 @@ public interface Persona {
     /**
      * @return the Cf. 
      */
-    String getCf(); 
+    String getFc(); 
 
 
     /**
-     * @return the born date. 
+     * @return the birth date. 
      */
-    LocalDate getBornDate();
+    LocalDate getBirthDate();
 
     /**
      * @return the age. 

@@ -118,13 +118,60 @@ public class ModelTest {
         final Employee emp2 = emp1;
         assertEquals(emp1, emp2);
         emp2.setEmpCode(ANNO2);
-        assertEquals(emp1.getCf(), emp2.getCf());
+        assertEquals(emp1.getFc(), emp2.getFc());
 
         //stampe 
         System.out.println("\n Codice primo imp: " + emp1.getEmpCode());
         System.out.println(" Impiego primo imp: " + emp1.getDuty());
         System.out.println(" Codice secondo imp: " + emp2.getEmpCode());
-        //final Employee emp3 = new Employee.Builder()
+    }
+
+    /**
+     * Test 5.
+     * controllo builder.
+     */
+    @Test
+    public void test5() {
+        //con builder
+        //cast necessary
+        final Guest guest1 = (Guest) new GuestBuilder().name("marco")
+                                        .surname("rossi")
+                                        .cf("MP993")
+                                        .date(LocalDate.of(ANNO, INTERO2, INTERO))
+                                        .build();
+
+        final Employee employee1 = new EmployeeBuilder().name("maria")
+                                                            .surname("rossi")
+                                                            .cf("MR234")
+                                                            .date(LocalDate.of(ANNO, INTERO, INTERO))
+                                                            .build();
+        assertEquals(guest1.getSurname(), employee1.getSurname());
+        //Stamp
+        System.out.println("\n nome primo guest: " + guest1.getName());
+        System.out.println(" Fisc code primo guest: " + guest1.getFc());
+        System.out.println(" Nome primo imp: " + employee1.getName());
+        System.out.println(" Età primo imp: " + employee1.getAge());
+
+        employee1.setDuty(Duty.MANAGER);
+        employee1.setEmpCode(0);
+
+        final Employee employee2 = new EmployeeBuilder().name("franca")
+                .surname("coni")
+                .cf("FRC34")
+                .date(LocalDate.of(ANNO, INTERO, INTERO))
+                .build();
+
+        employee2.setEmpCode(INTERO2);
+        employee2.setDuty(Duty.MANAGER);
+
+        assertEquals(employee1.getDuty(), employee2.getDuty());
+        assertEquals(employee1.getSurname(), guest1.getSurname());
+
+        //Stamp
+        System.out.println("\n mansione primo imp: " + employee1.getDuty());
+        System.out.println(" mansione secondo imp: " + employee2.getDuty());
+        System.out.println(" codice primo imp: " + employee1.getEmpCode());
+        System.out.println(" codice secondo imp: " + employee2.getEmpCode());
     }
 
 }
