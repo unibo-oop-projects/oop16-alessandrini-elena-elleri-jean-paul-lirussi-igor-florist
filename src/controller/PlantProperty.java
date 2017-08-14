@@ -29,8 +29,8 @@ public interface PlantProperty {
                 getRoseIcon(), 0, 40, pt -> new Rose(pt)), 
         TULIP("tulip", IconsConfiguration.getConfig().
                 getTulipIcon(), 0, 40, pt -> new Tulip(pt)), 
-        DAISY("daisy", IconsConfiguration.getConfig().
-                getDaisyIcon(), 0, 40, pt -> new Daisy(pt)), 
+        SUNFLOWER("daisy", IconsConfiguration.getConfig().
+                getSunflowerIcon(), 0, 40, pt -> new Sunflower(pt)), 
         LILY("lily", IconsConfiguration.getConfig().
                 getLilyIcon(), 0, 40, pt -> new Lily(pt)), 
         GENERIC("generic plant type", IconsConfiguration.getConfig().

@@ -35,7 +35,7 @@ import view.GreenhouseView;
 public class GreenhouseControllerImpl implements GreenhouseController {
 
     private static final int MAXNUMPLANT = 40;
-    private static final String PATH_TO_FILE = System.getProperty("user.home")
+    private static final String PATH = System.getProperty("user.home")
             + System.getProperty("file.separator")
             + ".thebloomingflorist"
             + System.getProperty("file.separator")
@@ -73,7 +73,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
      */
     private static PlantingManager load() throws IOException, ClassNotFoundException {
         try (ObjectInputStream input = new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(PATH_TO_FILE)))) {
+                new BufferedInputStream(new FileInputStream(PATH)))) {
             return (PlantingManager) input.readObject();
         }
     }
@@ -87,7 +87,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
      */
     private static void store(final PlantingManager toWrite) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(PATH_TO_FILE)))) {
+                new BufferedOutputStream(new FileOutputStream(PATH)))) {
             out.writeObject(toWrite);
         }
     }
