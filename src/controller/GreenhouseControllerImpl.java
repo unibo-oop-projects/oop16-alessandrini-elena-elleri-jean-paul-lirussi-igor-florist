@@ -32,7 +32,7 @@ import view.GreenhouseView;
  * This class implements {@link GreenhouseController}.
  *
  */
-public final class GreenhouseControllerImpl implements GreenhouseController {
+public class GreenhouseControllerImpl implements GreenhouseController {
 
     private static final int MAXNUMPLANT = 40;
     private static final String PATH_TO_FILE = System.getProperty("user.home")
