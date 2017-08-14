@@ -10,9 +10,9 @@ public interface Planting {
 
     /**
      * 
-     * @return the Guest who buys the plant
+     * @return the Employee who plants the plant
      */
-    Guest getGuest();
+    Employee getEmployee();
 
     /**
      * 

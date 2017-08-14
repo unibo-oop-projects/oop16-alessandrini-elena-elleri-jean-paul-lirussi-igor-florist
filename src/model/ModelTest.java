@@ -112,7 +112,7 @@ public class ModelTest {
         //final Narciso n1 = new Narciso();
         //stampe narciso
         //assertNotNull(n1.getDescription());
-        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", LocalDate.of(ANNO, INTERO, INTERO2));
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via call", INTERO, "gigi@gmial.ccc");
         emp1.setEmpCode(ANNO);
         emp1.setDuty(Duty.SELLER);
         final Employee emp2 = emp1;
@@ -128,7 +128,7 @@ public class ModelTest {
 
     /**
      * Test 5.
-     * controllo builder.
+     * controllo builder per le perone clienti e impiegati.
      */
     @Test
     public void test5() {
@@ -137,13 +137,11 @@ public class ModelTest {
         final Guest guest1 = (Guest) new GuestBuilder().name("marco")
                                         .surname("rossi")
                                         .cf("MP993")
-                                        .date(LocalDate.of(ANNO, INTERO2, INTERO))
                                         .build();
 
         final Employee employee1 = new EmployeeBuilder().name("maria")
                                                             .surname("rossi")
                                                             .cf("MR234")
-                                                            .date(LocalDate.of(ANNO, INTERO, INTERO))
                                                             .build();
         assertEquals(guest1.getSurname(), employee1.getSurname());
         //Stamp
@@ -158,7 +156,6 @@ public class ModelTest {
         final Employee employee2 = new EmployeeBuilder().name("franca")
                 .surname("coni")
                 .cf("FRC34")
-                .date(LocalDate.of(ANNO, INTERO, INTERO))
                 .build();
 
         employee2.setEmpCode(INTERO2);
@@ -176,6 +173,7 @@ public class ModelTest {
 
     /**
      * Test 6.
+     * GreenHouse.
      * test aggiunta e sottrazione fiori a Greenhouse.
      * metodi getter e setter
      */
@@ -208,4 +206,16 @@ public class ModelTest {
         assertEquals(greenH.getRoseNum(), greenH.getTulipNum());
         assertEquals(greenH.getLilyNum(), INTERO2);
     }
+
+    /**
+     * Test 7.
+     * Planting.
+     * creazione piantata: Planting
+     * ottenimento pianta cliente e date della planting
+     */
+    @Test
+    public void test7() {
+        //nuova pianta
+    }
+
 }

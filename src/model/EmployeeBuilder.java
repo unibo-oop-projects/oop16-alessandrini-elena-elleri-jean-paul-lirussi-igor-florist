@@ -1,6 +1,5 @@
 package model;
 
-import java.time.LocalDate;
 
 /**
  * builder for employee.
@@ -10,8 +9,10 @@ public class EmployeeBuilder {
     private String newname;
     private String newsurname;
     private String newcf;
-    private LocalDate newdate;
-
+    private String newcity;
+    private String newaddress;
+    private int newphonenumber;
+    private String newmail;
 
 
     /**
@@ -46,11 +47,43 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param date the born date of the person.
+     * @param city the city of the person.
      * @return this
      */
-    public EmployeeBuilder date(final LocalDate date) {
-        this.newdate = date;
+    public EmployeeBuilder city(final String city) {
+        this.newcity = city;
+        return this;
+    }
+
+    /**
+     * 
+     * @param address the address of the person.
+     * @return this
+     */
+    public EmployeeBuilder address(final String address) {
+        this.newaddress = address;
+        return this;
+    }
+
+
+    /**
+     * 
+     * @param phonenumber the phonenumber of the person.
+     * @return this
+     */
+    public EmployeeBuilder phonenumber(final int phonenumber) {
+        this.newphonenumber = phonenumber;
+        return this;
+    }
+
+
+    /**
+     * 
+     * @param mail the mail of the person.
+     * @return this
+     */
+    public EmployeeBuilder mail(final String mail) {
+        this.newmail = mail;
         return this;
     }
 
@@ -59,7 +92,8 @@ public class EmployeeBuilder {
      * @return person
      */
     public Employee build() {
-        return new Employee(this.newname, this.newsurname, this.newcf, this.newdate);
+        return new Employee(this.newname, this.newsurname, this.newcf, this.newcity,
+                this.newaddress, this.newphonenumber, this.newmail);
     }
 
 }

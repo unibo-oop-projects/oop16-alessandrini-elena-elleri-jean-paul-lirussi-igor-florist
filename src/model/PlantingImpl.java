@@ -9,26 +9,26 @@ import java.time.Period;
 public class PlantingImpl implements Planting {
 
     private final Plant plant;
-    private final Guest client;
+    private final Employee emp;
     private final LocalDate start;
     private final LocalDate end;
 
     /**
      * @param plant the plant which is planted
-     * @param client the client who buys the plant in the planting
+     * @param emp the employee who plants the plant in the planting
      * @param start the start date of the planting
      * @param end the end date of the planting
      */
-    public PlantingImpl(final Plant plant, final Guest client, final LocalDate start, final LocalDate end) {
+    public PlantingImpl(final Plant plant, final Employee emp, final LocalDate start, final LocalDate end) {
         this.plant = plant;
-        this.client = client;
+        this.emp = emp;
         this.start = start;
         this.end = end;
     }
 
     @Override
-    public Guest getGuest() {
-        return this.client;
+    public Employee getEmployee() {
+        return this.emp;
     }
 
     @Override
