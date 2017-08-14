@@ -27,7 +27,7 @@ import view.EmployeesViewImpl;
  * This class implements {@link EmployeeController} interface. 
  *
  */
-public class EmployeeControllerImpl implements EmployeeController {
+public final class EmployeeControllerImpl implements EmployeeController {
 
     private final static int NUMCOL = 7;
     private final static String PATH = System.getProperty("user.home")
@@ -52,7 +52,7 @@ public class EmployeeControllerImpl implements EmployeeController {
         this.view = EmployeesViewImpl(this, this.getEmployeeTable());
         this.select = Optional.empty();
     }
-    
+
     /**
      * This method check if all {@link EmployeeInfo} are 
      * correctly inserted.
@@ -77,29 +77,30 @@ public class EmployeeControllerImpl implements EmployeeController {
      * 
      */
     private void checkIfSelection() {
-        if(this.select.isPresent() == false) {
+        if (!this.select.isPresent()) {
             this.view.showMessage("Nothing selected", this.view);
         }
     }
-    
+
     /**
      * This method saves to file all the {@link Employee}.
      * 
      */
     private void store() {
-        try (final ObjectOutputStream out = new ObjectOutputStream(
+        try (ObjectOutputStream out = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(PATH)))) {
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
             this.view.showError("employee.dat not found", this.view);
         }
     }
-    
+
     /**
      * This method load from file all the {@link Employee} stored.
      * 
      * @return Set<{@link Employee}>
      */
+    @SuppressWarnings("unchecked")
     private Set<Employee> load() {
         try (ObjectInputStream in = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(PATH)))) {
@@ -113,7 +114,7 @@ public class EmployeeControllerImpl implements EmployeeController {
 
     /**************************************************************************/
     @Override
-    public void addEmployee(Map<EmployeeInfo, String> empl) {
+    public void addEmployee(final Map<EmployeeInfo, final String> empl) {
         try {
             this.employeeM.add(EmployeeBuilder.build(
                     empl.get(NAME),
@@ -122,7 +123,7 @@ public class EmployeeControllerImpl implements EmployeeController {
                     empl.get(CITY),
                     empl.get(ADDRESS),
                     Optional.ofNullable(empl.get(PHONENUM)),
-                    Optional.ofNullable(empl.get(MAIL)));
+                    Optional.ofNullable(empl.get(MAIL))));
             this.view.clearAll(Optional.empty());
             this.store();
             this.view.updateTable(this.getEmployeeTable());
