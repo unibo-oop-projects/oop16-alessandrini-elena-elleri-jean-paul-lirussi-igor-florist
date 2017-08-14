@@ -17,7 +17,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TooManyListenersException;
 import java.util.Optional;
 import java.util.Set;
 
@@ -26,7 +25,6 @@ import model.GreenhouseImp;
 import model.Plant;
 import model.Planting;
 import model.PlantingManager;
-import model.Pair;
 
 import view.GreenhouseView;
 
@@ -247,7 +245,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public void plantsToPickToday() {
+    public void getPlantsToPickToday() {
         this.checkIfSelection();
         if (this.select.isPresent()) {
             new PlantsToPickTodayTable(this.plantingM.getSummaryToPickToday()

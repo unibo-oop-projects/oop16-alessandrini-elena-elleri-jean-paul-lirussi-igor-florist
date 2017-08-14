@@ -102,5 +102,5 @@ public interface GreenhouseController {
      * This method open new frame with all the {@link Plant} that have to pick
      * today.
      */
-    void plantsToPickToday();
+    void getPlantsToPickToday();
 }
