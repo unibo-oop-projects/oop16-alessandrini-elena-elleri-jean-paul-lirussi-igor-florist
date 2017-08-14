@@ -1,6 +1,8 @@
 package controller;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * This interface is used for add, remove and modify a {@link Employee}
@@ -14,17 +16,15 @@ public interface EmployeeController {
      * This method add a {@link Employee}.
      * 
      * @param empl
-     *      {@link Employee} to add
+     *      Set {@link Employee} to add
      */
-    void addEmployee(Employee empl);
+    void addEmployee(Map<EmployeeInfo, String> empl);
 
     /**
      * This method is used for remove a selected {@link Employee}.
-     * 
-     * @param empl
-     *      {@link Employee} to remove
+     *
      */
-    void removeEmployee(Employee empl);
+    void removeEmployee();
 
     /**
      * This method is used for select a {@link Employee}.
@@ -35,10 +35,12 @@ public interface EmployeeController {
     void selectEmployee(int pos);
 
     /**
-     * This method is used for confirm all the changes.
+     * This method is used for confirm the add of a new {@link Employee}.
      * 
+     * @param empl
+     *      {@link Employee} to confirm.
      */
-    void confirm();
+    void confirm(Map<EmployeeInfo, String> empl);
 
     /**
      * This method is used for get all the {@link Employee}.

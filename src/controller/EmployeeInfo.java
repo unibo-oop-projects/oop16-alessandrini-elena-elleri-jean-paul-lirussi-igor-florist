@@ -16,13 +16,13 @@ public enum EmployeeInfo {
      */
     SURNAME("Surname", s->!s.isEmpty() && !s.matches(".*\\d+.*"), "error: wrong surname"),
     /**
-     * Field that contains the City of residence of the {@link Employee}.
-     */
-    CITY("City", c->!c.isEmpty(), "error: wrong city"),
-    /**
      * Field that contains the Fiscal code of the {@link Employee}.
      */
     FISCALCODE("Fiscal code", fc->fc.matches(".*\\d+.*[0-9]*") && fc.length() == 16, "error: wrong fiscal codess"),
+    /**
+     * Field that contains the City of residence of the {@link Employee}.
+     */
+    CITY("City", c->!c.isEmpty(), "error: wrong city"),
     /**
      * Field that contains the Address of the {@link Employee}.
      */
