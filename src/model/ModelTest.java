@@ -174,4 +174,38 @@ public class ModelTest {
         System.out.println(" codice secondo imp: " + employee2.getEmpCode());
     }
 
+    /**
+     * Test 6.
+     * test aggiunta e sottrazione fiori a Greenhouse.
+     * metodi getter e setter
+     */
+    @Test
+    public void test6() {
+        final GreenhouseImpl greenH = new GreenhouseImpl();
+        greenH.setDaisyNum(INTERO);
+        greenH.setRoseNum(INTERO2);
+        greenH.setTulipNum(INTERO);
+        assertEquals(greenH.getTulipNum(), greenH.getDaisyNum());
+        assertEquals(greenH.getDaisyNum() - greenH.getRoseNum(), INTERO - INTERO2);
+
+        System.out.println("\n  green house daisy flowers : " + greenH.getDaisyNum());
+        System.out.println(" green house rose flowers : " + greenH.getRoseNum());
+        System.out.println(" green house Tulip flowers : " + greenH.getTulipNum());
+        System.out.println(" green house generic flowers : " + greenH.getGenericPTNum());
+
+        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
+        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
+
+        greenH.setAllFlowerNum(INTERO, INTERO, INTERO2, INTERO2, INTERO2);
+
+        System.out.println("\n >green house flowers : " + greenH.getDaisyNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
+                                                        + greenH.getRoseNum() + " " + greenH.getTulipNum());
+
+        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
+        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
+
+        assertEquals(greenH.getDaisyNum(), greenH.getGenericPTNum());
+        assertEquals(greenH.getRoseNum(), greenH.getTulipNum());
+        assertEquals(greenH.getLilyNum(), INTERO2);
+    }
 }

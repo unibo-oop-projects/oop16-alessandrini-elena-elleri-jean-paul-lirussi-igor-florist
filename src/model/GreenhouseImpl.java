@@ -1,6 +1,5 @@
 package model;
 
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -16,6 +15,7 @@ public class GreenhouseImpl implements Greenhouse {
     private int numGenericPT;
 
     private List<PlantImpl> listapiante;
+
     private static final int ROWS = 5; //rows available in the greenhouse
     private static final int COLUMNS = 8; //columns available in the greenhouse
 
@@ -23,6 +23,7 @@ public class GreenhouseImpl implements Greenhouse {
 
     @Override
     public int getNumFlowers() {
+        this.updateTotalFlowersNum();
         return numFlowers;
     }
 
@@ -33,17 +34,24 @@ public class GreenhouseImpl implements Greenhouse {
 
     @Override
     public int getNumFreeSpaces() {
+        this.updateTotalFlowersNum();
         return SPACEAVAILABLE - numFlowers;
     }
 
+    /**
+     * utilizzabile per sapere se non ci son piante .
+     * o per controllo che non vadano sotto zero
+     */
     @Override
-    public boolean isFree(final int column, final int row) {
-        if (column > COLUMNS || row > ROWS) {
+    public boolean isEmpty() {
+        this.updateTotalFlowersNum();
+        if (this.getNumFlowers() < 0) {
             throw new IllegalArgumentException();
         }
-        //controllo se spazio vuoto o fiore
-        return true;
+            return this.getNumFlowers() == 0; //
     }
+
+
 
     @Override
     public List<PlantImpl> getGreenHouse() {
@@ -65,7 +73,7 @@ public class GreenhouseImpl implements Greenhouse {
 
     @Override
     public int updateTotalFlowersNum() {
-        numFlowers += (numRose + numTulip + numDaisy + numLily + numGenericPT);
+        numFlowers = (numRose + numTulip + numDaisy + numLily + numGenericPT);
         return numFlowers;
     }
 
@@ -107,6 +115,31 @@ public class GreenhouseImpl implements Greenhouse {
             throw new IllegalArgumentException();
         }
         this.numGenericPT = genericPTNum;
+    }
+
+    @Override
+    public int getRoseNum() {
+        return this.numRose;
+    }
+
+    @Override
+    public int getTulipNum() {
+        return this.numTulip;
+    }
+
+    @Override
+    public int getDaisyNum() {
+        return this.numDaisy;
+    }
+
+    @Override
+    public int getLilyNum() {
+        return this.numLily;
+    }
+
+    @Override
+    public int getGenericPTNum() {
+        return this.numGenericPT;
     }
 
 

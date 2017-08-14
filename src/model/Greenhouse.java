@@ -8,6 +8,7 @@ import java.util.List;
 public interface Greenhouse {
 
     /**
+     * fa la update da solo del numero dei fiori non serve inserirla prima.
      * @return the total number of flowers
      */
     int getNumFlowers();
@@ -15,6 +16,9 @@ public interface Greenhouse {
 
     /**
      * sets the number of flowers.
+     * ATTENZIONE a usarlo!!!
+     * preferibile settare i signoli fiori con setAllFlowerNum
+     * e poi fare la update!
      * @param numFlowers number of flowers
      */ 
     void setNumFlowers(int numFlowers);
@@ -27,18 +31,17 @@ public interface Greenhouse {
 
     /**
      * 
-     * @param column the column of the position
-     * @param line the line of the position
-     * @return true if the position is free
+     * @return true if the greenhouse is empty
      */
-    boolean isFree(int column, int line);
+    boolean isEmpty(); 
 
     /**
      * 
      * @return list of plant
      */
-    List<PlantImpl> getGreenHouse(); //deve ritornare lista di plant
+    List<PlantImpl> getGreenHouse(); //ritornare lista di plant
 
+    //setter fiori
     /**
      * 
      * @param roseNum number of roses.
@@ -47,7 +50,7 @@ public interface Greenhouse {
      * @param lilyNum number of lily.
      * @param genericPTNum number of genericPlants.
      */
-    void setAllFlowerNum(int roseNum, int tulipNum, int daisyNum, int lilyNum, int genericPTNum);
+    void setAllFlowerNum(int roseNum, int tulipNum, int daisyNum, int lilyNum, int genericPTNum); //sunfloewr?
 
     /**
      * 
@@ -80,11 +83,45 @@ public interface Greenhouse {
     void setGenericPTNum(int genericPTNum);
 
 
-
+    //update
     /**
      * 
      * @return number of total flowers
      */
     int updateTotalFlowersNum();
+
+    //getter fiori
+
+    /**
+     * 
+     * @return the number of roses in the greenhouse
+     */
+    int getRoseNum();
+
+
+    /**
+     * 
+     * @return the number of tulips in the greenhouse
+     */
+    int getTulipNum();
+
+    /**
+     * 
+     * @return the number of Daisies in the greenhouse
+     */
+    int getDaisyNum();
+
+    /**
+     * 
+     * @return the number of lilies in the greenhouse
+     */
+    int getLilyNum();
+
+    /**
+     * 
+     * @return the number of generic plants in the greenhouse
+     */
+    int getGenericPTNum();
+
 
 }
