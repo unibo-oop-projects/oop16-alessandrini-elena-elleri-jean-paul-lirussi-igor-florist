@@ -1,0 +1,53 @@
+package model;
+
+import java.time.LocalDate;
+import java.time.Period;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * the interface of the class which manages the plantings.
+ */
+public interface PlantingManager {
+
+    /**
+     * gets the whole condition of the program.
+     * @return the map where every Plant is connected to a "list" of his plantings never repeated
+     */
+    Map<PlantImpl, Set<PlantingImpl>> getAll();
+
+    /**
+     * add a planting.
+     * @param plant the plant which subs the plantings
+     * @param planting the new planting
+     * @return if it's OK the operation
+     */
+    boolean addPlantig(PlantImpl plant, PlantingImpl planting);
+
+    /**
+     * remove a planting.
+     * @param plant the plant in which delete the planting
+     * @param planting the planting to delete
+     * @return if it's OK the operation
+     */
+    boolean removePlantig(PlantImpl plant, PlantingImpl planting);
+
+    /**
+     * checks if a planting can be made in a period.
+     * @param plant the plant chosen
+     * @param from the date the planting starts
+     * @param to the date the planting ends
+     * @return true if a planting can be done in that period
+     */
+   boolean isPlantingAvaiable(PlantingImpl plant, LocalDate from, LocalDate to);
+
+   /**
+    * checks if a planting can be made in a period.
+    * @param plant the plant chosen
+    * @param from the date the planting starts
+    * @param period the period the planting exists 
+    * @return true if a planting can be done in that period
+    */
+  boolean isPlantingAvaiablePeriod(PlantingImpl plant, LocalDate from, Period period);
+
+}
