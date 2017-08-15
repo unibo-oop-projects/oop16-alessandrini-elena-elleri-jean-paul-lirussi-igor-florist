@@ -30,6 +30,7 @@ public class ToBePickedView extends JFrame {
     private static final long serialVersionUID = 7529931410458800694L;
     private static final int DIMENSION = 70;
     private JScrollPane scrollPane;
+    private JPanel scrollPnl;
     private JPanel plants;
     private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
     private ArrayList<JToggleButton> plantsBtns;
@@ -45,11 +46,12 @@ public class ToBePickedView extends JFrame {
         JLabel text = new JLabel("These are the plants that have to be picked today");
         text.setBackground(Colors.getBackgroundColor());
         JButton pickAll = new JButton("Pick All");
+        scrollPnl = new JPanel();
         content.add(text);
-        content.add(plants);
+        content.add(scrollPnl);
         content.add(pickAll);
         pickAll.addActionListener(l -> this.controller.clearAll());
-
+        
         this.scrollPane = new JScrollPane(this.plants);
         this.plants = new JPanel();
         this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
@@ -69,7 +71,7 @@ public class ToBePickedView extends JFrame {
         for (final JToggleButton btn : plantsBtns) {
             this.plants.add(btn);
         }
-        this.plants.add(scrollPane, BorderLayout.NORTH);
+        this.scrollPnl.add(scrollPane);
         this.setBackground(Colors.getGreenhouseColor());
 
         this.setContentPane(content);
