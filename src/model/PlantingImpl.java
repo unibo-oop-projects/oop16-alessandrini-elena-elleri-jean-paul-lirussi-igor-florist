@@ -10,8 +10,8 @@ public class PlantingImpl implements Planting {
 
     private final Plant plant;
     private final Employee emp;
-    private final LocalDate start;
-    private final LocalDate end;
+    private final LocalDate start; //periodo in cui pianti la pianta
+    private final LocalDate end;    //periodo fino a cui lasci la pianta
 
     /**
      * @param plant the plant which is planted

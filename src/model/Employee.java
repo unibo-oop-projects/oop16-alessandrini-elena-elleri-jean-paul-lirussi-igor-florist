@@ -24,7 +24,7 @@ public class Employee extends PersonaImpl {
          */
         SELLER;
     }
-    //default birthday
+    //default birthday, essendo stata tolta dal costruttore è presente una di default
     private static final int BIRTHDAY = 5;
     private static final int BIRTHMONTH = 9;
     private static final int BIRTHYEAR = 1995; 
