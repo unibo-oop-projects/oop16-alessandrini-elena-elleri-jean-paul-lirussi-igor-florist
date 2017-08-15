@@ -1,5 +1,6 @@
 package controller;
 
+import java.awt.Component;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -11,8 +12,11 @@ import javax.swing.Icon;
 import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
 import com.google.common.base.FinalizablePhantomReference;
+
+import view.GreenhouseView;
 import view.IconsConfiguration;
 import view.MainTabbedPane;
+import view.MainTabbedPaneImpl;
 import view.View;
 
 /**
@@ -23,7 +27,7 @@ import view.View;
 public final class MainControllerImpl implements MainController {
 
     private static final  MainController SINGLETON = new MainControllerImpl();
-    private MainTabbedPane frame;
+    private MainTabbedPaneImpl frame;
 
     private static final  String MAIN_DIRECTORY = System.getProperty("user.home") 
                                                 + System.getProperty("file.separator")
@@ -45,7 +49,7 @@ public final class MainControllerImpl implements MainController {
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
         final Icon greenhouseIcon = IconsConfiguration.getConfig().getGenericPlantIcon().get();
-        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseViewIcon);
+        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", getGreenhouseIcon());
 
         final Icon employeeIcon = IconsConfiguration.getConfig().getEmployeeIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);

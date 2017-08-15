@@ -1,7 +1,7 @@
 package controller;
 
-import model.Daisy;
-import model.GenericPlant;
+import model.Sunflower;
+import model.GenericPT;
 import model.Lily;
 import model.Plant;
 import model.Rose;

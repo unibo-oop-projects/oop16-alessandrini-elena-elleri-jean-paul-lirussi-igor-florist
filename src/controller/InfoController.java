@@ -9,7 +9,7 @@ import view.InfoView
  *
  */
 public final class InfoController {
-    private final IconView view;
+    private final InfoView view;
     private static final InfoController SINGLETON = new InfoController();
 
     private InfoController() {
