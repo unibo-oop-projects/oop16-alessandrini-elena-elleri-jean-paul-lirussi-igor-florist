@@ -112,19 +112,110 @@ public class ModelTest {
         //final Narciso n1 = new Narciso();
         //stampe narciso
         //assertNotNull(n1.getDescription());
-        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", LocalDate.of(ANNO, INTERO, INTERO2));
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via call", INTERO, "gigi@gmial.ccc");
         emp1.setEmpCode(ANNO);
         emp1.setDuty(Duty.SELLER);
         final Employee emp2 = emp1;
         assertEquals(emp1, emp2);
         emp2.setEmpCode(ANNO2);
-        assertEquals(emp1.getCf(), emp2.getCf());
+        assertEquals(emp1.getFc(), emp2.getFc());
 
         //stampe 
         System.out.println("\n Codice primo imp: " + emp1.getEmpCode());
         System.out.println(" Impiego primo imp: " + emp1.getDuty());
         System.out.println(" Codice secondo imp: " + emp2.getEmpCode());
-        //final Employee emp3 = new Employee.Builder()
+    }
+
+    /**
+     * Test 5.
+     * controllo builder per le perone clienti e impiegati.
+     */
+    @Test
+    public void test5() {
+        //con builder
+        //cast necessary
+        final Guest guest1 = (Guest) new GuestBuilder().name("marco")
+                                        .surname("rossi")
+                                        .cf("MP993")
+                                        .build();
+
+        final Employee employee1 = new EmployeeBuilder().name("maria")
+                                                            .surname("rossi")
+                                                            .cf("MR234")
+                                                            .build();
+        assertEquals(guest1.getSurname(), employee1.getSurname());
+        //Stamp
+        System.out.println("\n nome primo guest: " + guest1.getName());
+        System.out.println(" Fisc code primo guest: " + guest1.getFc());
+        System.out.println(" Nome primo imp: " + employee1.getName());
+        System.out.println(" Età primo imp: " + employee1.getAge());
+
+        employee1.setDuty(Duty.MANAGER);
+        employee1.setEmpCode(0);
+
+        final Employee employee2 = new EmployeeBuilder().name("franca")
+                .surname("coni")
+                .cf("FRC34")
+                .build();
+
+        employee2.setEmpCode(INTERO2);
+        employee2.setDuty(Duty.MANAGER);
+
+        assertEquals(employee1.getDuty(), employee2.getDuty());
+        assertEquals(employee1.getSurname(), guest1.getSurname());
+
+        //Stamp
+        System.out.println("\n mansione primo imp: " + employee1.getDuty());
+        System.out.println(" mansione secondo imp: " + employee2.getDuty());
+        System.out.println(" codice primo imp: " + employee1.getEmpCode());
+        System.out.println(" codice secondo imp: " + employee2.getEmpCode());
+    }
+
+    /**
+     * Test 6.
+     * GreenHouse.
+     * test aggiunta e sottrazione fiori a Greenhouse.
+     * metodi getter e setter
+     */
+    @Test
+    public void test6() {
+        final GreenhouseImpl greenH = new GreenhouseImpl();
+        greenH.setDaisyNum(INTERO);
+        greenH.setRoseNum(INTERO2);
+        greenH.setTulipNum(INTERO);
+        assertEquals(greenH.getTulipNum(), greenH.getDaisyNum());
+        assertEquals(greenH.getDaisyNum() - greenH.getRoseNum(), INTERO - INTERO2);
+
+        System.out.println("\n  green house daisy flowers : " + greenH.getDaisyNum());
+        System.out.println(" green house rose flowers : " + greenH.getRoseNum());
+        System.out.println(" green house Tulip flowers : " + greenH.getTulipNum());
+        System.out.println(" green house generic flowers : " + greenH.getGenericPTNum());
+
+        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
+        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
+
+        greenH.setAllFlowerNum(INTERO, INTERO, INTERO2, INTERO2, INTERO2);
+
+        System.out.println("\n >green house flowers : " + greenH.getDaisyNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
+                                                        + greenH.getRoseNum() + " " + greenH.getTulipNum());
+
+        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
+        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
+
+        assertEquals(greenH.getDaisyNum(), greenH.getGenericPTNum());
+        assertEquals(greenH.getRoseNum(), greenH.getTulipNum());
+        assertEquals(greenH.getLilyNum(), INTERO2);
+    }
+
+    /**
+     * Test 7.
+     * Planting.
+     * creazione piantata: Planting
+     * ottenimento pianta cliente e date della planting
+     */
+    @Test
+    public void test7() {
+        //nuova pianta
     }
 
 }

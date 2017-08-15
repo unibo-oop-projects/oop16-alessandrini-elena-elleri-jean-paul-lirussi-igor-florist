@@ -9,7 +9,7 @@ public abstract class PersonaImpl implements Persona {
 
     private final String name;
     private final String surname;
-    private final String cf;
+    private final String fc;
     private final LocalDate date;
 
     /**
@@ -23,7 +23,7 @@ public abstract class PersonaImpl implements Persona {
         super();
         this.name = name;
         this.surname = surname;
-        this.cf = cf;
+        this.fc = cf;
         this.date = date;
     }
 
@@ -40,13 +40,13 @@ public abstract class PersonaImpl implements Persona {
 
 
     @Override
-    public String getCf() {
-        return this.cf;
+    public String getFc() {
+        return this.fc;
     }
 
 
     @Override
-    public LocalDate getBornDate() {
+    public LocalDate getBirthDate() {
         return this.date;
     }
 

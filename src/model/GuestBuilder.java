@@ -3,9 +3,9 @@ package model;
 import java.time.LocalDate;
 
 /**
- * builder for person.
+ * builder for guest.
  */
-public class PersonBuilder {
+public class GuestBuilder {
 
     private String newname;
     private String newsurname;
@@ -19,7 +19,7 @@ public class PersonBuilder {
      * @param n the name of the person
      * @return this
      */
-    public PersonBuilder name(final String n) {
+    public GuestBuilder name(final String n) {
         this.newname = n;
         return this;
     }
@@ -29,7 +29,7 @@ public class PersonBuilder {
      * @param sn the surname of the person.
      * @return this
      */
-    public PersonBuilder surname(final String sn) {
+    public GuestBuilder surname(final String sn) {
         this.newsurname = sn;
         return this;
     }
@@ -39,7 +39,7 @@ public class PersonBuilder {
      * @param cf the fiscal code of the person.
      * @return this
      */
-    public PersonBuilder cf(final String cf) {
+    public GuestBuilder cf(final String cf) {
         this.newcf = cf;
         return this;
     }
@@ -49,9 +49,17 @@ public class PersonBuilder {
      * @param date the born date of the person.
      * @return this
      */
-    public PersonBuilder date(final LocalDate date) {
+    public GuestBuilder date(final LocalDate date) {
         this.newdate = date;
         return this;
+    }
+
+    /**
+     *  build for guest.
+     * @return person
+     */
+    public Guest build() {
+        return new Guest(this.newname, this.newsurname, this.newcf, this.newdate);
     }
 
 }
