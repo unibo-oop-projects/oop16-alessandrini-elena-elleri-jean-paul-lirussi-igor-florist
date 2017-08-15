@@ -26,13 +26,13 @@ public class PlantingManagerImpl implements PlantingManager {
     }
 
     @Override
-    public boolean addPlantig(final PlantImpl plant, final PlantingImpl planting) {
+    public boolean addPlanting(final PlantImpl plant, final PlantingImpl planting) {
         // TODO add planting with check
         return false;
     }
 
     @Override
-    public boolean removePlantig(final PlantImpl plant, final PlantingImpl planting) {
+    public boolean removePlanting(final PlantImpl plant, final PlantingImpl planting) {
         return this.map.get(plant).remove(planting);
     }
 
@@ -45,6 +45,12 @@ public class PlantingManagerImpl implements PlantingManager {
     @Override
     public boolean isPlantingAvaiablePeriod(final PlantingImpl plant, final LocalDate from, final Period period) {
         return this.isPlantingAvaiable(plant, from, from.plus(period));
+    }
+
+    @Override
+    public Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickToday() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }

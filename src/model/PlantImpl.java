@@ -21,7 +21,9 @@ public abstract class PlantImpl implements Plant {
     private static final long serialVersionUID = -675058626311300658L;
 
     private final String name;
+
     private final Color colore;
+
     /**
      * time for the blooming
      */
@@ -33,14 +35,16 @@ public abstract class PlantImpl implements Plant {
      * the condition : seed bud flower withered
      */
     private boolean watered;
+
     private Condition condizione;
+
     /**
      * the date the flower is planted
      */
     private LocalDate sowing; //differenza tra Date e LocalDate?
 
+    private final Image image; //immagine pianta
 
-    private final Image image; //è di tipo Image?
 
     /**
      * 
