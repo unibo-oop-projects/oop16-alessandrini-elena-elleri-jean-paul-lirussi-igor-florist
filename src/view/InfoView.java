@@ -14,7 +14,7 @@ import javax.swing.JPanel;
  * info view.
  *
  */
-public class InfoView extends JPanel implements View{
+public class InfoView extends JPanel implements View {
 
     /**
      * 
