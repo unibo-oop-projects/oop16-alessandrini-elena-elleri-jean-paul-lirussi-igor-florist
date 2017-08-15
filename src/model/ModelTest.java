@@ -26,12 +26,15 @@ public class ModelTest {
 
     private static final int ANNO = 1990; //meglio non superi i 27 (aumenterebbe il mese e non i giorni)
     private static final int ANNO2 = 1985;
+    private static final int ANNO3 = 2017;
+    private static final int ANNO4 = 2018;
     /**
      * Test 1.
      * test periodi trascorsi e colori
      */
     @Test
     public void test() {
+        System.out.println("\n>>Test1");
         //test funzionamento date
         final LocalDate primasemina = LocalDate.of(2017, 05, 20);
         System.out.println("Data semina: " + primasemina);
@@ -52,6 +55,8 @@ public class ModelTest {
         if (periodo.isNegative()) {
             fail("negative period");
         }
+        System.out.println("\nmese attuale : " + now.getMonthValue());
+        System.out.println("totale mesi trascorsi : " + periodo.toTotalMonths());
     }
 
 
@@ -62,6 +67,7 @@ public class ModelTest {
      */
     @Test
     public void test2() {
+        System.out.println("\n>>Test2");
         //somma
         Period periodo2 = Period.ofDays(2);
         periodo2 = periodo2.plusDays(2);
@@ -70,6 +76,9 @@ public class ModelTest {
         Period periodo3 = Period.ofDays(8);
         periodo3 = periodo3.minusDays(4);
         assertEquals(periodo3.getDays(), INTERO2 - INTERO);
+        //stampe
+        System.out.println("periodo2 di giorni: " + periodo2.getDays());
+        System.out.println("periodo3 di giorni: " + periodo3.getDays());
     }
 
     /**
@@ -78,6 +87,7 @@ public class ModelTest {
      */
     @Test
     public void test3() {
+        System.out.println("\n>>Test3");
         final Rose r1 = new Rose();
         final Narcissus n1 = new Narcissus();
         final Carnation g1 = new Carnation();
@@ -109,10 +119,11 @@ public class ModelTest {
      */
     @Test
     public void test4() {
+        System.out.println("\n>>Test4");
         //final Narciso n1 = new Narciso();
         //stampe narciso
         //assertNotNull(n1.getDescription());
-        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via call", INTERO, "gigi@gmial.ccc");
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via mont", INTERO, "gigi@gmial.ccc");
         emp1.setEmpCode(ANNO);
         emp1.setDuty(Duty.SELLER);
         final Employee emp2 = emp1;
@@ -132,11 +143,12 @@ public class ModelTest {
      */
     @Test
     public void test5() {
+        System.out.println("\n>>Test5");
         //con builder
-        //cast necessary
-        final Guest guest1 = (Guest) new GuestBuilder().name("marco")
+        final Guest guest1 = new GuestBuilder().name("marco")
                                         .surname("rossi")
                                         .cf("MP993")
+                                        .date(LocalDate.of(ANNO2, INTERO, INTERO2))
                                         .build();
 
         final Employee employee1 = new EmployeeBuilder().name("maria")
@@ -147,6 +159,7 @@ public class ModelTest {
         //Stamp
         System.out.println("\n nome primo guest: " + guest1.getName());
         System.out.println(" Fisc code primo guest: " + guest1.getFc());
+        System.out.println(" Età primo guest: " + guest1.getAge());
         System.out.println(" Nome primo imp: " + employee1.getName());
         System.out.println(" Età primo imp: " + employee1.getAge());
 
@@ -179,28 +192,31 @@ public class ModelTest {
      */
     @Test
     public void test6() {
+        System.out.println("\n>>Test6");
         final GreenhouseImpl greenH = new GreenhouseImpl();
         greenH.setDaisyNum(INTERO);
         greenH.setRoseNum(INTERO2);
         greenH.setTulipNum(INTERO);
+
         assertEquals(greenH.getTulipNum(), greenH.getDaisyNum());
         assertEquals(greenH.getDaisyNum() - greenH.getRoseNum(), INTERO - INTERO2);
 
-        System.out.println("\n  green house daisy flowers : " + greenH.getDaisyNum());
+        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
+        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
+
+        System.out.println("\n green house daisy flowers : " + greenH.getDaisyNum());
         System.out.println(" green house rose flowers : " + greenH.getRoseNum());
         System.out.println(" green house Tulip flowers : " + greenH.getTulipNum());
         System.out.println(" green house generic flowers : " + greenH.getGenericPTNum());
 
-        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
-        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
 
         greenH.setAllFlowerNum(INTERO, INTERO, INTERO2, INTERO2, INTERO2);
 
-        System.out.println("\n >green house flowers : " + greenH.getDaisyNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
+        System.out.println("\nGreen house flowers : " + greenH.getDaisyNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
                                                         + greenH.getRoseNum() + " " + greenH.getTulipNum());
 
-        System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
-        System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
+        System.out.println(" green house flowers : " + greenH.getNumFlowers());
+        System.out.println(" green house free spaces : " + greenH.getNumFreeSpaces());
 
         assertEquals(greenH.getDaisyNum(), greenH.getGenericPTNum());
         assertEquals(greenH.getRoseNum(), greenH.getTulipNum());
@@ -211,11 +227,64 @@ public class ModelTest {
      * Test 7.
      * Planting.
      * creazione piantata: Planting
-     * ottenimento pianta cliente e date della planting
+     * ottenimento pianta, chi l'ha piantata e date dalla planting
      */
     @Test
     public void test7() {
-        //nuova pianta
+        System.out.println("\n>>Test7");
+        //nuova piante
+        final Rose r1 = new Rose();
+        final Narcissus n1 = new Narcissus();
+        n1.setCondition(Condition.BUD);
+        n1.setWatered(true);
+        n1.setDate(LocalDate.now().minusDays(INTERO)); //semina 5 giorni fa
+        r1.setCondition(Condition.FLOWER);
+        r1.setWatered(false);
+        r1.setDate(LocalDate.now().minusDays(INTERO2)); //semina 9 giorni fa
+        //nuovi piantatori
+        final Employee emp1 = new EmployeeBuilder().name("fabrizio")
+                .surname("verdi")
+                .cf("FBVR234")
+                .address("via gennaio")
+                .city("rome")
+                .phonenumber(INTERO2)
+                .mail("fverdi@yahoo.it")
+                .build();
+        emp1.setDuty(Duty.FLORIST);
+        final Employee emp2 = new EmployeeBuilder().name("fabia")
+                .surname("bianchi")
+                .cf("FBBNCH4")
+                .address("via febbbraio")
+                .city("rome")
+                .phonenumber(INTERO)
+                .mail("fabianchi@yahoo.it")
+                .build();
+        emp2.setDuty(Duty.FLORIST);
+        //nuove planting.
+        final PlantingImpl pl1 = new PlantingImpl(n1, emp1, LocalDate.of(ANNO, INTERO, INTERO), LocalDate.of(ANNO4, INTERO, INTERO2));
+        final PlantingImpl pl2 = new PlantingImpl(n1, emp2, LocalDate.of(ANNO2, INTERO, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO2));
+        final PlantingImpl pl3 = new PlantingImpl(r1, emp2, LocalDate.of(ANNO3, INTERO, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO));
+
+
+        assertEquals(pl1.getPlant().getName(), pl2.getPlant().getName());
+        assertEquals(pl2.getEmployee(), pl3.getEmployee());
+        assertEquals(pl1.getPlant().getColor(), pl2.getPlant().getColor());
+        assertEquals(pl1.getPlant().getName(), pl2.getPlant().getName());
+        assertEquals(pl3.getEmployee().getDuty(), pl2.getEmployee().getDuty());
+
+        //stampe
+        System.out.println("\nPiantata 1: pianta: " + pl1.getPlant().getName());
+        System.out.println("nome del fioraio: " + pl1.getEmployee().getName());
+        System.out.println("mesi durata pianta: " + pl1.getPeriod().toTotalMonths());
+        System.out.println("mesi pianta a ora: " + pl1.getTime().toTotalMonths());
+        System.out.println("\nPiantata 2: pianta: " + pl2.getPlant().getName());
+        System.out.println("nome del fioraio: " + pl2.getEmployee().getName());
+        System.out.println("mesi durata pianta: " + pl2.getPeriod().toTotalMonths());
+        System.out.println("mesi pianta a ora: " + pl2.getTime().toTotalMonths());
+        System.out.println("\nPiantata 3: pianta: " + pl3.getPlant().getName());
+        System.out.println("nome del fioraio: " + pl3.getEmployee().getName());
+        System.out.println("mesi durata pianta: " + pl3.getPeriod().toTotalMonths());
+        System.out.println("mesi pianta a ora: " + pl3.getTime().toTotalMonths());
     }
 
 }
