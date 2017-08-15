@@ -12,4 +12,10 @@ public interface GreenhouseView {
      *          status of the plant
      */
     void changeStatusColor(int pos, boolean status);
+
+    /**
+     * sets the visibility of the option to plant a flower.
+     * @param status
+     */
+    void setPlantable(boolean status);
 }

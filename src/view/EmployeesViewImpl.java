@@ -27,9 +27,11 @@ import com.google.common.base.FinalizablePhantomReference;
 
 import controller.EmployeeController;
 import controller.EmployeeInfo;
+/**
+ *employee view.
+ */
 
-
-public class EmployeesViewImpl extends JPanel implements EmployeesView, View{
+public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
     /**
      * 
      */
@@ -130,7 +132,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View{
 
     }
 
-    private static JPanel layoutPanel(final JComponent component, final int orientation){
+    private static JPanel layoutPanel(final JComponent component, final int orientation) {
         final JPanel panel = new JPanel(new FlowLayout(orientation));
         panel.add(component);
         panel.setBackground(Colors.getBackgroundColor());
@@ -178,7 +180,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View{
     }
 
     @Override
-    public void resetTextFields(Optional<Map<controller.EmployeeInfo, String>> einfo) {
+    public void resetTextFields(final Optional<Map<controller.EmployeeInfo, String>> einfo) {
         this.map.forEach((ei, data) -> data.setText(""));
     }
 

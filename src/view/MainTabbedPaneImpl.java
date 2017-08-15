@@ -20,11 +20,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 /**
- * main tabbed view of the program.
- *
+ * 
+ *main tabbed frame.
  */
-public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
-
+public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View{
     /**
      * 
      */
@@ -32,7 +31,7 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
     private final JTabbedPane tabbedPane; //main tabbed pane
     private final List<JPanel> tabs; //list of the tabs of the tabbed pane, each one can be accessed by pushing associated button
     /**
-     * constructor.
+     * 
      */
     public MainTabbedPaneImpl() {
 
@@ -42,23 +41,12 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
         this.setSize(Toolkit.getDefaultToolkit().getScreenSize()); //sets the size according to the screen size
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setTitle("The Blooming Florist");
-        //sets the icon of the program
-        try {
-            this.setIconImage(ImageIO.read(new File("res/the_blooming_florist.png")));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        //set icon
+        ImageIcon genericIcn = new ImageIcon("res/the_blooming_florist.png");
+        this.setIconImage(genericIcn.getImage());
     }
 
-    private static JPanel setTab(final String title, final Icon icon) {
-        JPanel button = new JPanel(new GridLayout()); //main JPanel
-        JLabel titleLabel = new JLabel(title); //title of the panel
-        JLabel icn = new JLabel(icon); //icon of the panel
-        titleLabel.setHorizontalAlignment(JLabel.CENTER); //sets position of the title
-        button.add(titleLabel, BorderLayout.LINE_START); //adds the title to the panel
-        button.add(icn, BorderLayout.LINE_END); //sets position of the icon
-        return button;
-    }
+
     //method that adds the tab to the tabbed pane
     @Override
     public void addTab(final JPanel tab, final String title, final Icon icon) {
@@ -67,24 +55,42 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
         this.tabbedPane.setComponentAt(this.tabbedPane.getTabCount() - 1, setTab(title, icon)); //sets the tabs as components of the tabbed pane
         this.validate();
     }
-    @Override
-    public void goToTab(final Component selectedTab) {
-        this.tabbedPane.setSelectedComponent(selectedTab);
+
+
+    private static JPanel setTab(final String title, final Icon icon) {
+        JPanel button = new JPanel(new GridLayout()); //main JPanel
+        JLabel titleLabel = new JLabel(title); //title of the panel
+        JLabel icn = new JLabel(icon); //icon of the panel
+        titleLabel.setHorizontalAlignment(JLabel.CENTER); //sets position of the title
+        button.add(titleLabel, BorderLayout.LINE_START); //adds the title to the panel
+        button.add(icn, BorderLayout.LINE_END); //sets position of the icon
+        //button.setAlignmentX(JPanel.CENTER_ALIGNMENT); //aligns the JPanel on the x-axis
+        //button.setAlignmentY(JPanel.CENTER_ALIGNMENT); //aligns the JPanel on the y-axis
+        return button;
     }
-    @Override
-    public void replaceTab(final Component nextTab, final Component previousTab) {
-        final int index = tabbedPane.indexOfComponent(previousTab);
-        final Component prevoiusTabContent = this.tabbedPane.getComponentAt(index);
-        this.tabs.set(index, (JPanel) nextTab);
-        this.tabbedPane.remove(previousTab);
-        this.tabbedPane.add(nextTab, index);
-        this.tabbedPane.setTabComponentAt(index, prevoiusTabContent);
-        this.validate();
-    }
+
 
     @Override
     public void init() {
-        // TODO Auto-generated method stub
+        this.setVisible(true);
+    }
+
+
+    @Override
+    public void goToTab(final Component selectedTab) {
+        this.tabbedPane.setSelectedComponent((Component) selectedTab);
+    }
+
+
+    @Override
+    public void replaceTab(final Component nextTab, final Component previousTab) {
+        final int index = tabbedPane.indexOfComponent((Component) previousTab);
+        final Component prevoiusTabContent = this.tabbedPane.getComponentAt(index);
+        this.tabs.set(index, (JPanel) nextTab);
+        this.tabbedPane.remove((Component) previousTab);
+        this.tabbedPane.add((Component) nextTab, index);
+        this.tabbedPane.setTabComponentAt(index, prevoiusTabContent);
+        this.validate();
     }
 
 }

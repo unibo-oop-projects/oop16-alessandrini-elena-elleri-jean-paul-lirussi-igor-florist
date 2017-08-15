@@ -23,5 +23,5 @@ public interface EmployeesView {
      * @param einfo
      *             strings that may be present in a jtextfield
      */
-    void resetTextFields(Optional<Map<EmployeeInfo, String>> einfo);
+    void resetTextFields(Optional<Map<controller.EmployeeInfo, String>> einfo);
 }
