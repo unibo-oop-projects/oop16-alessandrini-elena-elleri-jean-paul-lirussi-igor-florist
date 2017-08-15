@@ -22,7 +22,7 @@ public interface PlantingManager {
      * @param planting the new planting
      * @return if it's OK the operation
      */
-    boolean addPlantig(PlantImpl plant, PlantingImpl planting);
+    boolean addPlanting(PlantImpl plant, PlantingImpl planting);
 
     /**
      * remove a planting.
@@ -30,7 +30,7 @@ public interface PlantingManager {
      * @param planting the planting to delete
      * @return if it's OK the operation
      */
-    boolean removePlantig(PlantImpl plant, PlantingImpl planting);
+    boolean removePlanting(PlantImpl plant, PlantingImpl planting);
 
     /**
      * checks if a planting can be made in a period.
@@ -49,5 +49,11 @@ public interface PlantingManager {
     * @return true if a planting can be done in that period
     */
   boolean isPlantingAvaiablePeriod(PlantingImpl plant, LocalDate from, Period period);
+
+  /**
+   * the map of the plants to pick today, the final date is today.
+   * @return plants to pickup today
+   */
+  Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickToday();
 
 }
