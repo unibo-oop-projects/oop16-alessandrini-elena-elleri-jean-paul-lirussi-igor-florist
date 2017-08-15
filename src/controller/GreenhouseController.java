@@ -3,6 +3,7 @@ package controller;
 import java.sql.Date;
 import java.util.List;
 import model.Plant;
+import model.PlantImpl;
 import model.Planting;
 import model.PlantingManager;
 import view.GreenhouseView;
@@ -18,7 +19,7 @@ public interface GreenhouseController {
      * 
      * @return List of {@link Plant}
      */
-    List<Plant> getAllPlant();
+    List<PlantImpl> getAllPlant();
 
     /**
      * This method sets selected dates.
@@ -32,8 +33,8 @@ public interface GreenhouseController {
     void selectDates(Date from, Date to);
 
     /**
-     * This method controls click on a button that represents a {@link Plant}.
-     * It's used for plant a {@link Plant}.
+     * This method controls click on a button that represents a {@link PlantImpl}.
+     * It's used for plant a {@link PlantImpl}.
      * 
      * @param pos
      *          int that represent the position

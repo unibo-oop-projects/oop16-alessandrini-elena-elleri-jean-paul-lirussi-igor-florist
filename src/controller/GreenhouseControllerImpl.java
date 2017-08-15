@@ -21,12 +21,15 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.Greenhouse;
-import model.GreenhouseImp;
+import model.GreenhouseImpl;
 import model.Plant;
+import model.PlantImpl;
 import model.Planting;
+import model.PlantingImpl;
 import model.PlantingManager;
 
 import view.GreenhouseView;
+import static java.util.stream.Collectors.*;
 
 /**
  * This class implements {@link GreenhouseController}.
@@ -95,8 +98,15 @@ public class GreenhouseControllerImpl implements GreenhouseController {
 /********************************************************************************************/
 
     @Override
-    public List<Plant> getAllPlant() {
-        return this.greenhouse.getGreenhouse().stream().collect(toList());
+    public List<PlantImpl> getAllPlant() {
+        /*
+        List<PlantImpl> list = new ArrayList<>();
+        for( PlantImpl e : this.greenhouse.getGreenHouse()) {
+            list.add(e);
+        }
+        return list;
+        */
+        return this.greenhouse.getGreenHouse().stream().collect(toList());
     }
 
     @Override
@@ -109,7 +119,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     //
     @Override
     public void selectPlant(final int pos) {
-        this.select = Optional.of(this.greenhouse.getGreenhouse().get(pos));
+        this.select = Optional.of(this.greenhouse.getGreenHouse().get(pos));
         if (this.lastGreenhouseStatus.get(pos)) {
             this.view.setPlantable(true);
         } else {
@@ -120,9 +130,9 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void update() {
         this.lastGreenhouseStatus.clear();
-        final List<Plant> slots = this.greenhouse.getGreenhouse();
-        for (Plant b : slots) {
-            final boolean state = this.plantingM.isFree(b, this.from, this.to);
+        final List<PlantImpl> slots = this.greenhouse.getGreenHouse();
+        for (PlantImpl b : slots) {
+            final boolean state = this.plantingM.isPlantingAvaiable(b, this.from, this.to);
             this.view.changeStatusColor(slots.indexOf(b), state);
             this.lastGreenhouseStatus.add(state);
         }
@@ -131,7 +141,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void tryToPlant() {
         this.checkIfSelection();
-        this.select.ifPresent(p -> new PlantingManagerController(from, to, p));
+        this.select.ifPresent(p -> new PlantingGeneratorControllerImpl(from, to, p));
     }
     
     @Override
@@ -140,7 +150,6 @@ public class GreenhouseControllerImpl implements GreenhouseController {
             this.plantingM.addPlanting(select.get(), p);
             store(this.plantingM);
             this.update();
-            this.view.showMessage("Plant added succesfully", this.view);
             this.view.setPlantable(false);
         } catch (IOException e) {
             this.view.showError("File planting.dat not found", this.view);
@@ -155,7 +164,6 @@ public class GreenhouseControllerImpl implements GreenhouseController {
             this.plantingM.removePlanting(select.get(), p);
             store(this.plantingM);
             this.update();
-            this.view.showMessage("Plant removed succesfully", this.view);
             this.view.setPlantable(true);
         } catch (IOException e) {
             this.view.showError("File planting.dat not found", this.view);
@@ -167,7 +175,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public List<String> getAllPlantAsString() {
         final List<Planting> list = new ArrayList<>(this.plantingM
-                .getSummary()
+                .getAll()
                 .getOrDefault(this.select.get(),Collections.emptySet()
                 .stream()
                 .collect(toList()));
@@ -178,8 +186,8 @@ public class GreenhouseControllerImpl implements GreenhouseController {
 
         for (Planting e : list) {
             plant = e.getPlant();
-            from = dates.getDates().getX();
-            to = dates.getDates().getY();
+            from = dates.getX();
+            to = dates.getY();
             out.add("" + plant.getName() + ", planted: " + from 
                     + ", to pick: " + to);
         }
@@ -188,7 +196,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
         }
         return out;
     }
-    
+
     /**
      * This method shows a message if nothing has been selected.
      * 
@@ -211,17 +219,18 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     }
     
     @Override
-    public GreenhouseView getGreenhouseView() {
+    public GreenhouseView getGreenHouseView() {
         return this.view;
     }
 
     @Override
     public void clearAll() {
         final List<Planting> list = new ArrayList<>(this.plantingM
-                .getSummary()
+                .getAll()
                 .getOrDefault(this.select.get(),Collections.emptySet()
                 .stream()
                 .collect(toList()));
+        
         
         for (Planting p : list) {
             this.plantingM.removePlanting(p);
@@ -230,7 +239,6 @@ public class GreenhouseControllerImpl implements GreenhouseController {
         try {
             store(this.plantingM);
             this.update();
-            this.view.showMessage("Plants removed succesfully", this.view);
             this.view.setPlantable(false);
         } catch (IOException e) {
             this.view.showError("File planting.dat not found", this.view);
