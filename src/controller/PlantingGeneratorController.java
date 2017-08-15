@@ -22,7 +22,7 @@ public interface PlantingGeneratorController {
      * 
      */
     void updatePlanting();
-    
+
     /**
      * This method update the last selected {@link Employee}.
      * 
@@ -30,7 +30,7 @@ public interface PlantingGeneratorController {
      *      of the {@link Employee}
      */
     void updateEmployee(int pos);
-    
+
     /**
      * This method confirm all, create a new {@link Planting} and exit.
      * 

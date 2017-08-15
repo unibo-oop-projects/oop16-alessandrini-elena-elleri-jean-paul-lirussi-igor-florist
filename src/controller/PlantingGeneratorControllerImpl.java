@@ -11,6 +11,7 @@ import model.Plant;
 import view.PlantingGeneratorView;
 import model.PlantImpl;
 import model.Planting;
+import model.PlantingImpl;
 
 /**
  * This class implements {@link PlantingGeneratorController}.
@@ -26,7 +27,7 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     private final List<Employee> empl;
     private Optional<Employee> selectedEmployee;
 
-    private Planting planting;
+    private PlantingImpl planting;
     private final LocalDate from;
     private final LocalDate to;
 
@@ -40,7 +41,7 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
      * @param plant
      *            {@link Plant} to plant.
      */
-    public PlantingGeneratorControllerImpl(final LocalDate from, final LocalDate to, final Plant plant) {
+    public PlantingGeneratorControllerImpl(final LocalDate from, final LocalDate to, final PlantImpl plant) {
         this.from = from;
         this.to = to;
         this.plantPosition = plant;
@@ -63,9 +64,10 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     }
 
     @Override
-    private void updatePlanting() {
-        final Employee empl = this.selectedEmployee;
-        this.planting = PlantingGeneratorController.createNewPlanting(this.selectedPlant, empl, this.from, this.to);
+    public void updatePlanting() {
+        final Employee empl = Optional.of(this.selectedEmployee);
+        PlantingImpl pl = new PlantingImpl(this.selectedPlant, empl, this.from, this.to);
+        this.planting = pl;
 
     }
 

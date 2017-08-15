@@ -2,7 +2,8 @@ package controller;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
+
+import model.Employee;
 
 /**
  * This interface is used for add, remove and modify a {@link Employee}
