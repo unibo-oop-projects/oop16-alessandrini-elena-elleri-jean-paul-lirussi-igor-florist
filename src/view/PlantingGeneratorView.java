@@ -30,7 +30,7 @@ import model.EmployeeInfo;
 /**
  * view used to add a plant to the greenhouse.
  */
-public class PlantingGeneratorView extends JFrame implements EmployeesView {
+public class PlantingGeneratorView extends JFrame implements EmployeesView, View {
     /**
      * 
      */
@@ -45,12 +45,13 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView {
     private final ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
     private final ArrayList<JToggleButton> selectBtn = new ArrayList<>();
     private final ButtonGroup flowersBtnGroup = new ButtonGroup(); 
+    private final JButton confirm;
 
     /**
      * 
      * @param employee
      */
-    public PlantingGeneratorView(final Object[][] employee) {
+    public PlantingGeneratorView(final int pos, final Object[][] employee) {
         //panel to select type of plant
         JPanel selectType = new JPanel();
         selectType.setBorder(new TitledBorder("Select type of plant:"));
@@ -125,7 +126,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView {
 
         //button to confirm or cancel
         JPanel addplant = new JPanel(new GridLayout(1, 2));
-        JButton confirm = new JButton("Add Plant");
+        confirm = new JButton("Add Plant");
         confirm.addActionListener(e -> this.controller.confirm());
         confirm.setBackground(Colors.getDarkGreen());
         JButton cancel = new JButton("Cancel");
@@ -190,13 +191,23 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView {
     }
 
 
-    private void close() {
+    public void close() {
         this.setVisible(false);
+    }
+    
+    public void setController(EmployeeController controller) {
+        this.controller = controller;
     }
 
     @Override
-    public void resetTextFields(final Optional<Map<controller.EmployeeInfo, String>> einfo) {
+    public void resetTextFields() {
 
+    }
+
+    @Override
+    public void init() {
+        this.confirm.setEnabled(false);
+        this.setVisible(true);
     }
 
 }
