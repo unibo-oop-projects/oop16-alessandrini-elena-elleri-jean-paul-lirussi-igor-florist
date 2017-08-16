@@ -10,7 +10,7 @@ public class GreenhouseImpl implements Greenhouse {
     private int numFlowers;
     private int numRose;
     private int numTulip;
-    private int numDaisy;
+    private int numSunflower;
     private int numLily;
     private int numGenericPT;
 
@@ -60,20 +60,20 @@ public class GreenhouseImpl implements Greenhouse {
     }
 
     @Override
-    public void setAllFlowerNum(final int roseNum, final int tulipNum, final int daisyNum, final int lilyNum, final int genericPTNum) {
-        if (roseNum < 0 || tulipNum < 0 || daisyNum < 0 || lilyNum < 0 ||  genericPTNum < 0) {
+    public void setAllFlowerNum(final int roseNum, final int tulipNum, final int sunflowerNum, final int lilyNum, final int genericPTNum) {
+        if (roseNum < 0 || tulipNum < 0 || sunflowerNum < 0 || lilyNum < 0 ||  genericPTNum < 0) {
             throw new IllegalArgumentException();
         }
         this.numRose = roseNum;
         this.numTulip = tulipNum;
-        this.numDaisy = daisyNum;
+        this.numSunflower = sunflowerNum;
         this.numLily = lilyNum;
         this.numGenericPT = genericPTNum;
     }
 
     @Override
     public int updateTotalFlowersNum() {
-        numFlowers = (numRose + numTulip + numDaisy + numLily + numGenericPT);
+        numFlowers = (numRose + numTulip + numSunflower + numLily + numGenericPT);
         return numFlowers;
     }
 
@@ -94,11 +94,11 @@ public class GreenhouseImpl implements Greenhouse {
     }
 
     @Override
-    public void setDaisyNum(final int daisyNum) {
-        if (daisyNum < 0) {
+    public void setSunflowerNum(final int sunflowerNum) {
+        if (sunflowerNum < 0) {
         throw new IllegalArgumentException();
         }
-        this.numDaisy = daisyNum;
+        this.numSunflower = sunflowerNum;
     }
 
     @Override
@@ -128,8 +128,8 @@ public class GreenhouseImpl implements Greenhouse {
     }
 
     @Override
-    public int getDaisyNum() {
-        return this.numDaisy;
+    public int getSunflowerNum() {
+        return this.numSunflower;
     }
 
     @Override

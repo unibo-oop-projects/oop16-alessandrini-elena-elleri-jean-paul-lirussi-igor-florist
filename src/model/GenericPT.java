@@ -12,8 +12,8 @@ public class GenericPT extends PlantImpl {
 
     private static final String NAME = "Pianta generica";
     private static final Color COLORE = Color.GREEN;
-    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // description from file
-    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // image form file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // description from file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // image form file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 
