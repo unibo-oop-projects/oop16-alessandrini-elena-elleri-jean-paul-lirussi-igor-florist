@@ -1,6 +1,6 @@
 package controller;
 
-import view.InfoView
+import view.InfoView;
 
 /**
  * 
@@ -13,7 +13,7 @@ public final class InfoController {
     private static final InfoController SINGLETON = new InfoController();
 
     private InfoController() {
-        this.view = new InfoView(this);
+        this.view = new InfoView();
     }
 
     /**

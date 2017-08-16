@@ -52,8 +52,8 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
         final String stringTo = this.from.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
 
         // make all that i do effectives on {@link PlantingGeneratorView}
-        this.view = new PlantingGeneratorView(stringFrom, stringTo, this.plantPosition, table);
-        this.view.selectController(this);
+        this.view = new PlantingGeneratorView(this.plantPosition, table);
+        this.view.setController(this);
         this.view.init();
     }
 
@@ -65,10 +65,9 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
 
     @Override
     public void updatePlanting() {
-        final Employee empl = Optional.of(this.selectedEmployee);
+        final Employee empl = this.selectedEmployee.orElse(null);
         PlantingImpl pl = new PlantingImpl(this.selectedPlant, empl, this.from, this.to);
         this.planting = pl;
-
     }
 
     @Override
@@ -80,6 +79,6 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     @Override
     public void confirm() {
         GreenhouseControllerImpl.getInstance().addAPlant(this.planting);
-        this.view.exit();
+        this.view.close();
     }
 }

@@ -11,7 +11,7 @@ import java.io.ObjectOutputStream;
 import java.sql.Date;
 import java.text.DateFormatSymbols;
 import java.time.LocalDate;
-
+import java.time.Period;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -27,7 +27,7 @@ import model.PlantImpl;
 import model.Planting;
 import model.PlantingImpl;
 import model.PlantingManager;
-
+import model.PlantingManagerImpl;
 import view.GreenhouseView;
 import static java.util.stream.Collectors.*;
 
@@ -35,7 +35,7 @@ import static java.util.stream.Collectors.*;
  * This class implements {@link GreenhouseController}.
  *
  */
-public class GreenhouseControllerImpl implements GreenhouseController {
+public final class GreenhouseControllerImpl implements GreenhouseController {
 
     private static final int MAXNUMPLANT = 40;
     private static final String PATH = System.getProperty("user.home")
@@ -46,9 +46,9 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     private static final GreenhouseController SINGLETON = new GreenhouseControllerImpl();
 
     private GreenhouseView view;
-    private final PlantingManager plantingM;
+    private final PlantingManagerImpl plantingM;
     private Greenhouse greenhouse;
-    private final Optional<PlantImpl> select;
+    private Optional<PlantImpl> select;
     private LocalDate from;
     private LocalDate to;
     private final List<Boolean> lastGreenhouseStatus;
@@ -58,13 +58,17 @@ public class GreenhouseControllerImpl implements GreenhouseController {
      * 
      */
     private GreenhouseControllerImpl() {
-        PlantingManager mod;
+        PlantingManagerImpl model = null;
         try {
-            mod = load();
+            model = load();
             System.out.println("planting.dat was loaded");
         } catch (final IOException | ClassNotFoundException e) {
             System.out.println("planting.dat can't be loaded");
         }
+        this.plantingM = Optional.ofNullable(model).orElse(new PlantingManagerImpl());
+        this.lastGreenhouseStatus = new ArrayList<>();
+        this.select = Optional.empty();
+        this.update();
     }
 
     /**
@@ -74,10 +78,10 @@ public class GreenhouseControllerImpl implements GreenhouseController {
      * @throws IOException,
      *             ClassNotFoundException
      */
-    private static PlantingManager load() throws IOException, ClassNotFoundException {
+    private static PlantingManagerImpl load() throws IOException, ClassNotFoundException {
         try (ObjectInputStream input = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(PATH)))) {
-            return (PlantingManager) input.readObject();
+            return (PlantingManagerImpl) input.readObject();
         }
     }
 
@@ -141,7 +145,8 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void tryToPlant() {
         this.checkIfSelection();
-        this.select.ifPresent(p -> new PlantingGeneratorControllerImpl(from, to, p));
+        this.select.ifPresent(p -> 
+                    new PlantingGeneratorControllerImpl(from, to, p));
     }
 
     @Override
@@ -174,17 +179,17 @@ public class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public List<String> getAllPlantAsString() {
-        final List<Planting> list = new ArrayList<>(this.plantingM
+        final List<PlantingImpl> list = this.plantingM
                 .getAll()
-                .getOrDefault(this.select.get(), Collections.emptySet()
+                .getOrDefault(this.select.get(), Collections.emptySet())
                 .stream()
-                .collect(toList())));
+                .collect(toList());
 
-        final List<String> out = new ArrayList<>();
-        final Plant plant;
-        final Pair<LocalDate, LocalDate> dates;
+        List<String> out = new ArrayList<>();
+        PlantImpl plant;
+        Pair<LocalDate, LocalDate> dates;
 
-        for (Planting e : list) {
+        for (PlantingImpl e : list) {
             plant = e.getPlant();
             from = dates.getX();
             to = dates.getY();
@@ -225,12 +230,11 @@ public class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void clearAll() {
-        final List<Planting> list = new ArrayList<>(this.plantingM
-                .getAll()
-                .getOrDefault(this.select.get(), Collections.emptySet()
-                .stream()
-                .collect(toList())));
-
+            final List<PlantingImpl> list = this.plantingM
+                    .getAll()
+                    .getOrDefault(this.select.get(), Collections.emptySet())
+                    .stream()
+                    .collect(toList());
 
         for (Planting p : list) {
             this.plantingM.removePlanting(p);
@@ -260,12 +264,6 @@ public class GreenhouseControllerImpl implements GreenhouseController {
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
                     .collect(toList()));
-            //TODO aggiungi il controllo su oggi nel model
-            //ci vorrebbe un metodo getSummaryToPickToday()
-            //che restituisce ua lista di Planting da pick oggi
-            //TODO aggiungi anche metodo update in table 
         }
     }
-
-    
 }
