@@ -95,7 +95,6 @@ public final class MainControllerImpl implements MainController {
     @Override
     public void startApp() {
         this.frame.init();
-
     }
 
     @Override
