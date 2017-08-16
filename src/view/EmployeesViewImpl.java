@@ -180,7 +180,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
     }
 
     @Override
-    public void resetTextFields(final Optional<Map<controller.EmployeeInfo, String>> einfo) {
+    public void resetTextFields() {
         this.map.forEach((ei, data) -> data.setText(""));
     }
 
