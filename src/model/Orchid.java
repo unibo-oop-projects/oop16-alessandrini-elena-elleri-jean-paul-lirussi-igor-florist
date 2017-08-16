@@ -12,8 +12,8 @@ public class Orchid extends PlantImpl {
 
     private static final String NAME = "Orchidea";
     private static final Color COLORE = Color.PURPLE;
-    private static final String PATHDESCRIPTION = "res/des-gar.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/des-gar.txt"; // immagine da file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 

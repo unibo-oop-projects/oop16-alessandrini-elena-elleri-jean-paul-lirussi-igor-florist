@@ -46,11 +46,11 @@ public interface Greenhouse {
      * 
      * @param roseNum number of roses.
      * @param tulipNum number of tulip.
-     * @param daisyNum number of daisy.
+     * @param sunflowerNum number of sunflower.
      * @param lilyNum number of lily.
      * @param genericPTNum number of genericPlants.
      */
-    void setAllFlowerNum(int roseNum, int tulipNum, int daisyNum, int lilyNum, int genericPTNum); //sunfloewr?
+    void setAllFlowerNum(int roseNum, int tulipNum, int sunflowerNum, int lilyNum, int genericPTNum); //sunfloewr?
 
     /**
      * 
@@ -66,9 +66,9 @@ public interface Greenhouse {
 
     /**
      * 
-     * @param daisyNum the number of daisies in the greenhouse
+     * @param sunflowerNum the number of sunflowers in the greenhouse
      */
-    void setDaisyNum(int daisyNum);
+    void setSunflowerNum(int sunflowerNum);
 
     /**
      * 
@@ -107,9 +107,9 @@ public interface Greenhouse {
 
     /**
      * 
-     * @return the number of Daisies in the greenhouse
+     * @return the number of sunflowers in the greenhouse
      */
-    int getDaisyNum();
+    int getSunflowerNum();
 
     /**
      * 
