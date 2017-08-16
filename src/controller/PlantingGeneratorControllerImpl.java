@@ -38,13 +38,13 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
      *            {@link LocalDate}
      * @param to
      *            {@link LocalDate}
-     * @param plant
+     * @param p
      *            {@link Plant} to plant.
      */
-    public PlantingGeneratorControllerImpl(final LocalDate from, final LocalDate to, final PlantImpl plant) {
+    public PlantingGeneratorControllerImpl(final LocalDate from, final LocalDate to, final PlantImpl p) {
         this.from = from;
         this.to = to;
-        this.plantPosition = plant;
+        this.plantPosition = p;
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
         Object[][] table = EmployeeControllerImpl.getInstance().getEmployeeTable();

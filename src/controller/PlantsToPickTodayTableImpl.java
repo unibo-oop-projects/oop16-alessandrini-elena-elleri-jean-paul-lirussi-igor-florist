@@ -29,6 +29,7 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
         for (int i = 0; i < plantingList.size(); i++) {
             PlantingImpl p = plantingList.get(i);
             plantingTable[i][0] = p.getPlant().getName();
+            //TODO bisogna riguardarci aggiungendo getPos() in PlantImpl
             plantingTable[i][1] = p.getPlant().getPosition();
             plantingTable[i][2] = p.getDates().
                     getSecond().
@@ -50,16 +51,4 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
             System.out.println("Null Pointer Exception");
         }
     }
-
-    /*
-     * metodo da riguardare e finire
-    @Override
-    public void removeAllPlating() {
-        for (Planting p : plantingList) {
-            GreenhouseControllerImpl.getInstance()
-                .removePlant(this.plantingList.
-                        );
-        }
-    }
-    */
 }
