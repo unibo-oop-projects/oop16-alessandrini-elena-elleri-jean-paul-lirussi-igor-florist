@@ -123,7 +123,7 @@ public class ModelTest {
         //final Narciso n1 = new Narciso();
         //stampe narciso
         //assertNotNull(n1.getDescription());
-        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via mont", INTERO, "gigi@gmial.ccc");
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via mont", "33187676", "gigi@gmial.ccc");
         emp1.setEmpCode(ANNO);
         emp1.setDuty(Duty.SELLER);
         final Employee emp2 = emp1;
@@ -247,7 +247,7 @@ public class ModelTest {
                 .cf("FBVR234")
                 .address("via gennaio")
                 .city("rome")
-                .phonenumber(INTERO2)
+                .phonenumber("987987")
                 .mail("fverdi@yahoo.it")
                 .build();
         emp1.setDuty(Duty.FLORIST);
@@ -256,7 +256,7 @@ public class ModelTest {
                 .cf("FBBNCH4")
                 .address("via febbbraio")
                 .city("rome")
-                .phonenumber(INTERO)
+                .phonenumber("2347239847")
                 .mail("fabianchi@yahoo.it")
                 .build();
         emp2.setDuty(Duty.FLORIST);
