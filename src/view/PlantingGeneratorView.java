@@ -30,7 +30,7 @@ import model.EmployeeInfo;
 /**
  * view used to add a plant to the greenhouse.
  */
-public class PlantingView extends JFrame implements EmployeesView{
+public class PlantingGeneratorView extends JFrame implements EmployeesView {
     /**
      * 
      */
@@ -50,7 +50,7 @@ public class PlantingView extends JFrame implements EmployeesView{
      * 
      * @param employee
      */
-    public PlantingView(Object[][] employee) {
+    public PlantingGeneratorView(final Object[][] employee) {
         //panel to select type of plant
         JPanel selectType = new JPanel();
         selectType.setBorder(new TitledBorder("Select type of plant:"));
