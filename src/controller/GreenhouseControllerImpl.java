@@ -143,7 +143,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
         this.checkIfSelection();
         this.select.ifPresent(p -> new PlantingGeneratorControllerImpl(from, to, p));
     }
-    
+
     @Override
     public void addAPlant(final PlantingImpl p) {
         try {
