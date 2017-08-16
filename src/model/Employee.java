@@ -33,7 +33,7 @@ public class Employee extends PersonaImpl {
     private int empCode;
     private String city;
     private String address;
-    private int phonenumber;
+    private String phonenumber;
     private String mail;
 
     /**
@@ -47,7 +47,7 @@ public class Employee extends PersonaImpl {
      * @param mail the e-mail
      */
     public Employee(final String name, final String surname, final String cf, final String city,
-                    final String address, final int phonenumber, final String mail) {
+                    final String address, final String phonenumber, final String mail) {
         super(name, surname, cf, LocalDate.of(BIRTHYEAR, BIRTHMONTH, BIRTHDAY));
         this.city = city;
         this.address = address;
@@ -123,7 +123,7 @@ public class Employee extends PersonaImpl {
      * 
      * @return the phone number
      */
-    public int getPhonenumber() {
+    public String getPhonenumber() {
         return phonenumber;
     }
 
@@ -131,7 +131,8 @@ public class Employee extends PersonaImpl {
      * 
      * @param phonenumber the phone number
      */
-    public void setPhonenumber(final int phonenumber) {
+    public void setPhonenumber(final String phonenumber) {
+        //TODO CONTROLLO NUMERI
         this.phonenumber = phonenumber;
     }
 

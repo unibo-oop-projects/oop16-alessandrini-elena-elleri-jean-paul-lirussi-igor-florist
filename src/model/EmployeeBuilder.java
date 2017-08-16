@@ -11,7 +11,7 @@ public class EmployeeBuilder {
     private String newcf;
     private String newcity;
     private String newaddress;
-    private int newphonenumber;
+    private String newphonenumber;
     private String newmail;
 
 
@@ -71,7 +71,7 @@ public class EmployeeBuilder {
      * @param phonenumber the phonenumber of the person.
      * @return this
      */
-    public EmployeeBuilder phonenumber(final int phonenumber) {
+    public EmployeeBuilder phonenumber(final String phonenumber) {
         this.newphonenumber = phonenumber;
         return this;
     }

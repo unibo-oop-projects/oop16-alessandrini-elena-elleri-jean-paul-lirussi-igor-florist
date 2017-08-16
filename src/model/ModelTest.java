@@ -123,7 +123,7 @@ public class ModelTest {
         //final Narciso n1 = new Narciso();
         //stampe narciso
         //assertNotNull(n1.getDescription());
-        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via mont", INTERO, "gigi@gmial.ccc");
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via mont", "33187676", "gigi@gmial.ccc");
         emp1.setEmpCode(ANNO);
         emp1.setDuty(Duty.SELLER);
         final Employee emp2 = emp1;
@@ -194,17 +194,17 @@ public class ModelTest {
     public void test6() {
         System.out.println("\n>>Test6");
         final GreenhouseImpl greenH = new GreenhouseImpl();
-        greenH.setDaisyNum(INTERO);
+        greenH.setSunflowerNum(INTERO);
         greenH.setRoseNum(INTERO2);
         greenH.setTulipNum(INTERO);
 
-        assertEquals(greenH.getTulipNum(), greenH.getDaisyNum());
-        assertEquals(greenH.getDaisyNum() - greenH.getRoseNum(), INTERO - INTERO2);
+        assertEquals(greenH.getTulipNum(), greenH.getSunflowerNum());
+        assertEquals(greenH.getSunflowerNum() - greenH.getRoseNum(), INTERO - INTERO2);
 
         System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
         System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
 
-        System.out.println("\n green house daisy flowers : " + greenH.getDaisyNum());
+        System.out.println("\n green house daisy flowers : " + greenH.getSunflowerNum());
         System.out.println(" green house rose flowers : " + greenH.getRoseNum());
         System.out.println(" green house Tulip flowers : " + greenH.getTulipNum());
         System.out.println(" green house generic flowers : " + greenH.getGenericPTNum());
@@ -212,13 +212,13 @@ public class ModelTest {
 
         greenH.setAllFlowerNum(INTERO, INTERO, INTERO2, INTERO2, INTERO2);
 
-        System.out.println("\nGreen house flowers : " + greenH.getDaisyNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
+        System.out.println("\nGreen house flowers : " + greenH.getSunflowerNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
                                                         + greenH.getRoseNum() + " " + greenH.getTulipNum());
 
         System.out.println(" green house flowers : " + greenH.getNumFlowers());
         System.out.println(" green house free spaces : " + greenH.getNumFreeSpaces());
 
-        assertEquals(greenH.getDaisyNum(), greenH.getGenericPTNum());
+        assertEquals(greenH.getSunflowerNum(), greenH.getGenericPTNum());
         assertEquals(greenH.getRoseNum(), greenH.getTulipNum());
         assertEquals(greenH.getLilyNum(), INTERO2);
     }
@@ -247,7 +247,7 @@ public class ModelTest {
                 .cf("FBVR234")
                 .address("via gennaio")
                 .city("rome")
-                .phonenumber(INTERO2)
+                .phonenumber("987987")
                 .mail("fverdi@yahoo.it")
                 .build();
         emp1.setDuty(Duty.FLORIST);
@@ -256,7 +256,7 @@ public class ModelTest {
                 .cf("FBBNCH4")
                 .address("via febbbraio")
                 .city("rome")
-                .phonenumber(INTERO)
+                .phonenumber("2347239847")
                 .mail("fabianchi@yahoo.it")
                 .build();
         emp2.setDuty(Duty.FLORIST);

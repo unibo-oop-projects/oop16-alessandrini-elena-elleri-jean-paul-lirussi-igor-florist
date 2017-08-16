@@ -17,7 +17,7 @@ public class PlantingManagerImpl implements PlantingManager {
      * initializing map.
      */
     public PlantingManagerImpl() {
-        this.map = new HashMap<>();
+        this.map = new HashMap<>(); //TODO why? hash?
     }
 
     @Override
@@ -49,7 +49,7 @@ public class PlantingManagerImpl implements PlantingManager {
 
     @Override
     public Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickToday() {
-        // TODO Auto-generated method stub
+        // TODO pick today
         return null;
     }
 
