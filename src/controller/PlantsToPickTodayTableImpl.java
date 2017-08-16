@@ -4,6 +4,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.List;
 
+import model.PlantImpl;
 import model.PlantingImpl;
 
 /**
@@ -40,6 +41,7 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
     @Override
     public void selectPlanting(final int pos) {
         this.select = pos;
+        //TODO setRemoveEnable(true);
     }
 
     @Override

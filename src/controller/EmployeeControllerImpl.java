@@ -45,7 +45,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
      * and {@link EmployeeManager}.
      * 
      */
-    private EmployeeControllerImpl() {
+    public EmployeeControllerImpl() {
         this.employeeM = new EmployeeManagerImpl();
         //TODO funzione che mi serve nel model per caricare da file gli Employee
         this.employeeM.setAll(this.load());

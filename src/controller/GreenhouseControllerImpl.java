@@ -232,13 +232,18 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void clearAll() {
-            final List<PlantingImpl> list = this.plantingM
+            final List<PlantingImpl> list = /*this.plantingM
                     .getAll()
+                    .getOrDefault(this.select.get(), Collections.emptySet())
+                    .stream()
+                    .collect(toList());*/
+
+                    this.plantingM.getSummaryToPickToday()
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
                     .collect(toList());
 
-        for (Planting p : list) {
+        for (PlantingImpl p : list) {
             this.plantingM.removePlanting(p);
         }
 
@@ -259,13 +264,10 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public void getPlantsToPickToday() {
-        this.checkIfSelection();
-        if (this.select.isPresent()) {
-            new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday()
-                    .getOrDefault(this.select.get(), Collections.emptySet())
-                    .stream()
-                    .collect(toList()));
-        }
+    public PlantsToPickTodayTable getPlantsToPickToday() {
+        return (new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday()
+                .getOrDefault(this.select.get(), Collections.emptySet())
+                .stream()
+                .collect(toList())));
     }
 }
