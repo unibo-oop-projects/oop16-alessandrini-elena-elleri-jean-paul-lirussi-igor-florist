@@ -48,13 +48,13 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     private GreenhouseView view;
     private final PlantingManager plantingM;
     private Greenhouse greenhouse;
-    private final Optional<Plant> select;
+    private final Optional<PlantImpl> select;
     private LocalDate from;
     private LocalDate to;
     private final List<Boolean> lastGreenhouseStatus;
 
     /**
-     * Builder without parama.
+     * Builder without parameters.
      * 
      */
     private GreenhouseControllerImpl() {
@@ -145,7 +145,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     }
     
     @Override
-    public void addAPlant(final Planting p) {
+    public void addAPlant(final PlantingImpl p) {
         try {
             this.plantingM.addPlanting(select.get(), p);
             store(this.plantingM);
@@ -159,7 +159,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public void removePlant(final Planting p) {
+    public void removePlant(final PlantingImpl p) {
         try {
             this.plantingM.removePlanting(select.get(), p);
             store(this.plantingM);
@@ -176,13 +176,13 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     public List<String> getAllPlantAsString() {
         final List<Planting> list = new ArrayList<>(this.plantingM
                 .getAll()
-                .getOrDefault(this.select.get(),Collections.emptySet()
+                .getOrDefault(this.select.get(), Collections.emptySet()
                 .stream()
-                .collect(toList()));
-        
+                .collect(toList())));
+
         final List<String> out = new ArrayList<>();
         final Plant plant;
-        final Pair<LocalDate,LocalDate> dates;
+        final Pair<LocalDate, LocalDate> dates;
 
         for (Planting e : list) {
             plant = e.getPlant();
@@ -217,9 +217,9 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     public static GreenhouseController getInstance() {
         return SINGLETON;
     }
-    
+
     @Override
-    public GreenhouseView getGreenHouseView() {
+    public GreenhouseView getGreenhouseView() {
         return this.view;
     }
 
@@ -227,11 +227,11 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     public void clearAll() {
         final List<Planting> list = new ArrayList<>(this.plantingM
                 .getAll()
-                .getOrDefault(this.select.get(),Collections.emptySet()
+                .getOrDefault(this.select.get(), Collections.emptySet()
                 .stream()
-                .collect(toList()));
-        
-        
+                .collect(toList())));
+
+
         for (Planting p : list) {
             this.plantingM.removePlanting(p);
         }
@@ -246,7 +246,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
             this.view.showError("Illegal state exception", this.view);
         }
     }
-    
+
     @Override
     public PlantingManager getPlantingManager() {
         return this.plantingM;
@@ -256,7 +256,7 @@ public class GreenhouseControllerImpl implements GreenhouseController {
     public void getPlantsToPickToday() {
         this.checkIfSelection();
         if (this.select.isPresent()) {
-            new PlantsToPickTodayTable(this.plantingM.getSummaryToPickToday()
+            new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday()
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
                     .collect(toList()));

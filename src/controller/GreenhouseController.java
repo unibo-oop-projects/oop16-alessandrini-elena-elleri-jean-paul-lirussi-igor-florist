@@ -5,6 +5,7 @@ import java.util.List;
 import model.Plant;
 import model.PlantImpl;
 import model.Planting;
+import model.PlantingImpl;
 import model.PlantingManager;
 import view.GreenhouseView;
 
@@ -60,7 +61,7 @@ public interface GreenhouseController {
      *          {@link Planting} to add
      * 
      */
-    void addAPlant(Planting p);
+    void addAPlant(PlantingImpl p);
 
     /**
      * This method remove a {@link Planting} from model.
@@ -69,7 +70,7 @@ public interface GreenhouseController {
      *             {@link Planting} to remove 
      * 
      */
-    void removePlant(Planting p);
+    void removePlant(PlantingImpl p);
 
     /**
      * This getter return a List of all planted {@link Plant} informations.
