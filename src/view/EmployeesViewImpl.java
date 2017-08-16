@@ -39,7 +39,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
     private static final int TEXT_FIELD = 25;
     private ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
     private JPanel summary = new JPanel();
-    private EmployeeController controller = new EmployeeController();
+    private EmployeeControllerImpl controller = new EmployeeControllerImpl();
     private final Map<controller.EmployeeInfo, JTextField> map;
     private static final String[] TABLE_COLUMNS = { "Name", "Surname", "Fiscal Code", "City", "Address", "Phone Number", "Email" };
     private JTable table;
@@ -52,7 +52,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
      * @param info
      *              information 
      */
-    public EmployeesViewImpl(final EmployeeController ctrl, final Object[][] info) {
+    public EmployeesViewImpl(final EmployeeControllerImpl ctrl, final Object[][] info) {
         this.controller = ctrl;
         //panel to add employees
         JPanel addEmpl = new JPanel();
