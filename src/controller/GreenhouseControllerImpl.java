@@ -29,6 +29,8 @@ import model.PlantingImpl;
 import model.PlantingManager;
 import model.PlantingManagerImpl;
 import view.GreenhouseView;
+import view.GreenhouseViewImpl;
+
 import static java.util.stream.Collectors.*;
 
 /**
@@ -45,7 +47,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             + "planting.dat";
     private static final GreenhouseController SINGLETON = new GreenhouseControllerImpl();
 
-    private GreenhouseView view;
+    private GreenhouseViewImpl view;
     private final PlantingManagerImpl plantingM;
     private Greenhouse greenhouse;
     private Optional<PlantImpl> select;
@@ -157,9 +159,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             this.update();
             this.view.setPlantable(false);
         } catch (IOException e) {
-            this.view.showError("File planting.dat not found", this.view);
+            this.view.showError(this.view, "File planting.dat not found");
         } catch (IllegalStateException e) {
-            this.view.showError("Illegal state exception", this.view);
+            this.view.showError(this.view, "Illegal state exception");
         }
     }
 
@@ -171,9 +173,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             this.update();
             this.view.setPlantable(true);
         } catch (IOException e) {
-            this.view.showError("File planting.dat not found", this.view);
+            this.view.showError(this.view, "File planting.dat not found");
         } catch (IllegalStateException e) {
-            this.view.showError("Illegal state exception", this.view);
+            this.view.showError(this.view, "Illegal state exception");
         }
     }
 
@@ -210,7 +212,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         try {
             this.select.orElseThrow(IllegalStateException::new);
         } catch (IllegalStateException e) {
-            this.view.showMessage("Nothing selected", this.view);
+            this.view.showMessage(this.view, "Nothing selected");
         }
     }
 
@@ -245,9 +247,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             this.update();
             this.view.setPlantable(false);
         } catch (IOException e) {
-            this.view.showError("File planting.dat not found", this.view);
+            this.view.showError(this.view, "File planting.dat not found");
         } catch (IllegalStateException e) {
-            this.view.showError("Illegal state exception", this.view);
+            this.view.showError(this.view, "Illegal state exception");
         }
     }
 

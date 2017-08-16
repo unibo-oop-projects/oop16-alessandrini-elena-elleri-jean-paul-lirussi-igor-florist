@@ -30,7 +30,7 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
             PlantingImpl p = plantingList.get(i);
             plantingTable[i][0] = p.getPlant().getName();
             //TODO bisogna riguardarci aggiungendo getPos() in PlantImpl
-            plantingTable[i][1] = p.getPlant().getPosition();
+            plantingTable[i][1] = p.getPlant().getPos();
             plantingTable[i][2] = p.getDates().
                     getSecond().
                     format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));

@@ -40,21 +40,17 @@ public final class MainControllerImpl implements MainController {
      * A builder that loads all the {@link Icon}
      */
     private MainControllerImpl() {
-        try {
-            this.install();
-        } catch (IOException e) {
-            System.out.println("installation failed");
-        }
+        this.install();
 
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
-        final Icon greenhouseIcon = IconsConfiguration.getConfig().getGenericPlantIcon().get();
-        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", getGreenhouseIcon());
+        final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
+        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseIcon);
 
-        final Icon employeeIcon = IconsConfiguration.getConfig().getEmployeeIcon().get();
+        final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
 
-        final Icon imgInfo = IconsConfiguration.getConfig().getInfoIcon().get();
+        final Icon imgInfo = IconsConfiguration.getIcons().getInfoIcon().get();
         this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", imgInfo);
     }
 

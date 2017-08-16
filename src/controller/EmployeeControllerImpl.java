@@ -64,7 +64,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     private boolean checkFields(final Map<EmployeeInfo, String> empl) {
         for (final Map.Entry<EmployeeInfo, String> e : empl.entrySet()) {
             if (!e.getKey().getValidity().test(e.getValue())) {
-                this.view.showMessage(e.getKey().getErrorMsg(), this.view);
+                this.view.showMessage(this.view, e.getKey().getErrorMsg());
                 return false;
             }
         }
@@ -78,7 +78,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
      */
     private void checkIfSelection() {
         if (!this.select.isPresent()) {
-            this.view.showMessage("Nothing selected", this.view);
+            this.view.showMessage(this.view, "Nothing selected");
         }
     }
 
@@ -91,7 +91,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
                 new BufferedOutputStream(new FileOutputStream(PATH)))) {
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
-            this.view.showError("employee.dat not found", this.view);
+            this.view.showError(this.view, "employee.dat not found");
         }
     }
 
@@ -106,7 +106,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
                 new BufferedInputStream(new FileInputStream(PATH)))) {
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            this.view.showError("employee.dat not found", this.view);
+            this.view.showError(this.view, "employee.dat not found");
         }
         final Set<Employee> set = new HashSet<>();
         return set;
@@ -131,25 +131,14 @@ public final class EmployeeControllerImpl implements EmployeeController {
 
             final Employee emp = new Employee(name,
                     surname, fiscalCode, city, address, number, mail);
-/*
-            this.employeeM.add(EmployeeBuilder.build(
-                    empl.get(EmployeeInfo.NAME),
-                    empl.get(EmployeeInfo.SURNAME),
-                    empl.get(EmployeeInfo.FISCALCODE),
-                    empl.get(EmployeeInfo.CITY),
-                    empl.get(EmployeeInfo.ADDRESS),
-                    Optional.ofNullable(empl.get(EmployeeInfo.PHONENUM)),
-                    Optional.ofNullable(empl.get(EmployeeInfo.MAIL))));
-*/
 
             this.view.resetTextFields();
             this.store();
-            this.view.updateTable(this.getEmployeeTable());
+            this.view.rebuildTable(this.getEmployeeTable());
         } catch (final IllegalArgumentException e) {
-            this.view.showError("Invalid insertion: "
-                    + e.getMessage(), this.view);
+            this.view.showError(this.view, "Invalid insertion: " + e.getMessage());
         } catch (IllegalStateException e) {
-            this.view.showError("Employee already exist", this.view);
+            this.view.showError(this.view, "Employee already exist");
         }
     }
 
@@ -174,7 +163,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
         if (this.checkFields(empl)) {
             this.addEmployee(empl);
         } else {
-            this.view.showMessage("Something went wrong", this.view);
+            this.view.showMessage(this.view, "Something went wrong");
         }
     }
 
