@@ -55,4 +55,17 @@ public interface PlantingManager {
    */
   Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickToday();
 
+  /**
+   * the map of the plants to pick today, the final date is today.
+   * @param date the date the plants need to be picked
+   * @return plants to pickup today
+   */
+  Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickDate(LocalDate date);
+
+  /**
+   * gets the number of keys (plants) in the map.
+   * @return the number of keys
+   */
+  int getNumFlowersinthemap();
+
 }
