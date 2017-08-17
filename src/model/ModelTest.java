@@ -139,7 +139,7 @@ public class ModelTest {
 
     /**
      * Test 5.
-     * controllo builder per le perone clienti e impiegati.
+     * controllo builder per le guest e impiegati.
      */
     @Test
     public void test5() {
@@ -186,13 +186,48 @@ public class ModelTest {
 
     /**
      * Test 6.
+     * controllo builder per clienti.
+     */
+    @Test
+    public void test6() {
+        System.out.println("\n>>Test6");
+        final Client c1 = new Client("ciro", "belli", "rle34lkda", LocalDate.of(ANNO3, INTERO, INTERO2), ANNO4);
+        final Client c2 = new Client("ciro", "calli", "adskda", LocalDate.of(ANNO3, INTERO2, INTERO), ANNO4);
+
+        assertEquals(c1.getClientCode(), c2.getClientCode());
+        assertEquals(c2.getName(), c1.getName());
+
+        final Client c3 = new ClientBuilder().name("giorgio")
+                                                .surname("masini")
+                                                .cf("giorserc2304")
+                                                .date(LocalDate.of(ANNO3, INTERO2, INTERO))
+                                                .build();
+        final Client c4 = new ClientBuilder().name("Elvio")
+                                                .surname("Angeli")
+                                                .cf("elng454")
+                                                .date(LocalDate.of(ANNO3, INTERO, INTERO))
+                                                .clientcode(ANNO4)
+                                                .build();
+
+        assertEquals(c1.getClientCode(), c4.getClientCode());
+        assertEquals(c3.getAge(), c2.getAge());
+
+        //stampe
+        System.out.println("\ncodice c1: " + c1.getClientCode());
+        System.out.println("cognome c2: " + c3.getSurname());
+        System.out.println("codice c4: " + c4.getClientCode());
+        System.out.println("età c3: " + c3.getAge());
+    }
+
+    /**
+     * Test 7.
      * GreenHouse.
      * test aggiunta e sottrazione fiori a Greenhouse.
      * metodi getter e setter
      */
     @Test
-    public void test6() {
-        System.out.println("\n>>Test6");
+    public void test7() {
+        System.out.println("\n>>Test7");
         final GreenhouseImpl greenH = new GreenhouseImpl();
         greenH.setSunflowerNum(INTERO);
         greenH.setRoseNum(INTERO2);
@@ -224,14 +259,14 @@ public class ModelTest {
     }
 
     /**
-     * Test 7.
+     * Test 8.
      * Planting.
      * creazione piantata: Planting
      * ottenimento pianta, chi l'ha piantata e date dalla planting
      */
     @Test
-    public void test7() {
-        System.out.println("\n>>Test7");
+    public void test8() {
+        System.out.println("\n>>Test8");
         //nuova piante
         final Rose r1 = new Rose();
         final Narcissus n1 = new Narcissus();
@@ -256,9 +291,10 @@ public class ModelTest {
                 .cf("FBBNCH4")
                 .address("via febbbraio")
                 .city("rome")
-                .phonenumber("2347239847")
+                .phonenumber("798798798")
                 .mail("fabianchi@yahoo.it")
                 .build();
+        emp2.setPhonenumber("9987987");
         emp2.setDuty(Duty.FLORIST);
         //nuove planting.
         final PlantingImpl pl1 = new PlantingImpl(n1, emp1, LocalDate.of(ANNO, INTERO, INTERO), LocalDate.of(ANNO4, INTERO, INTERO2));

@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.regex.Pattern;
 
 /**
  * the employee of the greenhouse.
@@ -24,7 +25,7 @@ public class Employee extends PersonaImpl {
          */
         SELLER;
     }
-    //default birthday, essendo stata tolta dal costruttore è presente una di default
+    //default birthday, essendo stata tolta da un costruttore è presente una di default
     private static final int BIRTHDAY = 5;
     private static final int BIRTHMONTH = 9;
     private static final int BIRTHYEAR = 1995; 
@@ -36,6 +37,7 @@ public class Employee extends PersonaImpl {
     private String phonenumber;
     private String mail;
 
+    //costruttore
     /**
      * 
      * @param name the name.
@@ -51,9 +53,51 @@ public class Employee extends PersonaImpl {
         super(name, surname, cf, LocalDate.of(BIRTHYEAR, BIRTHMONTH, BIRTHDAY));
         this.city = city;
         this.address = address;
-        this.phonenumber = phonenumber;
-        this.mail = mail;
+        //controllo phone se c'è ed è sbagliato ritorna eccezione (c'è anche nel set)
+        if (phonenumber != null && !Pattern.matches("\\d*", phonenumber)) {
+            throw new IllegalArgumentException("Invalid phone number, only numbers permitted");
+        } else {
+            this.phonenumber = phonenumber;
+        }
+        //controllo email, se c'è ed è sbagliata ritorna eccezione (c'è anche nel set)
+        if (mail != null && !Pattern.matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}", mail)) {
+            throw new IllegalArgumentException("Invalid email, only string+@+string+.+2or3or4letters");
+        } else {
+            this.mail = mail;
+        }
     }
+
+    //Costruttore completo
+    /**
+     * 
+     * @param name the name.
+     * @param surname surname 
+     * @param cf fiscal code
+     * @param city the city of residence
+     * @param address address of residence
+     * @param phonenumber number of cell
+     * @param mail the e-mail
+     * @param date the birth date
+     */
+    public Employee(final String name, final String surname, final String cf, final String city,
+                    final String address, final String phonenumber, final String mail, final LocalDate date) {
+        super(name, surname, cf, date);
+        this.city = city;
+        this.address = address;
+        //controllo phone se c'è ed è sbagliato ritorna eccezione (c'è anche nel set)
+        if (phonenumber != null && !Pattern.matches("\\d*", phonenumber)) {
+            throw new IllegalArgumentException("Invalid phone number, only numbers permitted");
+        } else {
+            this.phonenumber = phonenumber;
+        }
+        //controllo email, se c'è ed è sbagliata ritorna eccezione (c'è anche nel set)
+        if (mail != null && !Pattern.matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}", mail)) {
+            throw new IllegalArgumentException("Invalid email, only string+@+string+.+2or3or4letters");
+        } else {
+            this.mail = mail;
+        }
+    }
+
 
     /**
      * 
@@ -132,8 +176,13 @@ public class Employee extends PersonaImpl {
      * @param phonenumber the phone number
      */
     public void setPhonenumber(final String phonenumber) {
-        //TODO CONTROLLO NUMERI
-        this.phonenumber = phonenumber;
+        //controllo usando RegEx (Regular expressions)
+        //la find restituirebbe true se la stringa è scorretta ma c'è una sottostringa corretta
+        if (Pattern.matches("\\d*", phonenumber)) { // \d =tutti i caratteri numerici [0-9], * =più di 0 volte
+            this.phonenumber = phonenumber;
+        } else {
+            throw new IllegalArgumentException("Invalid phone number, only numbers permitted");
+        }
     }
 
     /**
@@ -149,6 +198,11 @@ public class Employee extends PersonaImpl {
      * @param mail the email
      */
     public void setMail(final String mail) {
-        this.mail = mail;
+        //stesso controllo di phone con le regex
+        if (Pattern.matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}", mail)) {
+            this.mail = mail;
+        } else {
+            throw new IllegalArgumentException("Invalid email, only string+@+string+.+2or3or4letters");
+        }
     }
 }

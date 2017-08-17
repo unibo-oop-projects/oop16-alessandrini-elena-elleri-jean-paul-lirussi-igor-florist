@@ -17,7 +17,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param n the name of the person
+     * @param n the name of the employee.
      * @return this
      */
     public EmployeeBuilder name(final String n) {
@@ -27,7 +27,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param sn the surname of the person.
+     * @param sn the surname of the employee.
      * @return this
      */
     public EmployeeBuilder surname(final String sn) {
@@ -37,7 +37,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param cf the fiscal code of the person.
+     * @param cf the fiscal code of the employee.
      * @return this
      */
     public EmployeeBuilder cf(final String cf) {
@@ -47,7 +47,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param city the city of the person.
+     * @param city the city of the employee.
      * @return this
      */
     public EmployeeBuilder city(final String city) {
@@ -57,7 +57,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param address the address of the person.
+     * @param address the address of the employee.
      * @return this
      */
     public EmployeeBuilder address(final String address) {
@@ -68,7 +68,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param phonenumber the phonenumber of the person.
+     * @param phonenumber the phonenumber of the employee.
      * @return this
      */
     public EmployeeBuilder phonenumber(final String phonenumber) {
@@ -79,7 +79,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param mail the mail of the person.
+     * @param mail the mail of the employee.
      * @return this
      */
     public EmployeeBuilder mail(final String mail) {
@@ -88,8 +88,8 @@ public class EmployeeBuilder {
     }
 
     /**
-     *  build for guest.
-     * @return person
+     *  build for employee.
+     * @return employee
      */
     public Employee build() {
         return new Employee(this.newname, this.newsurname, this.newcf, this.newcity,

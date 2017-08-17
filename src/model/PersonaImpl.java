@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.util.regex.Pattern;
 
 /**
  * class for people, is abstract.
@@ -21,8 +22,12 @@ public abstract class PersonaImpl implements Persona {
      */
     public PersonaImpl(final String name, final String surname, final String cf, final LocalDate date) {
         super();
-        this.name = name;
-        this.surname = surname;
+        if (Pattern.matches("\\D*", name) && Pattern.matches("\\D*", surname)) {
+            this.name = name;
+            this.surname = surname;
+        } else {
+            throw new IllegalArgumentException("Invalid name or surname, not null and not numbers permitted");
+        }
         this.fc = cf;
         this.date = date;
     }
