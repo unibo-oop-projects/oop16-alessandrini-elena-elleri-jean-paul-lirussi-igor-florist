@@ -7,19 +7,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.security.cert.PKIXRevocationChecker.Option;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.Map.Entry;
 
-import org.junit.experimental.theories.Theories;
-import org.omg.CORBA.OBJ_ADAPTER;
 import model.Employee;
-import model.EmployeeBuilder;
 import model .EmployeeManager;
 import model.EmployeeManagerImpl;
 import view.EmployeesViewImpl;
@@ -30,8 +25,8 @@ import view.EmployeesViewImpl;
  */
 public final class EmployeeControllerImpl implements EmployeeController {
 
-    private final static int NUMCOL = 7;
-    private final static String PATH = System.getProperty("user.home")
+    private final int numCol = 7;
+    private final String path = System.getProperty("user.home")
                                 + System.getProperty("file.separator")
                                 + ".thebloomingflorist"
                                 + System.getProperty("file.separator")
@@ -50,7 +45,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
         this.employeeM = new EmployeeManagerImpl();
         //TODO funzione che mi serve nel model per caricare da file gli Employee
         this.employeeM.setAll(this.load());
-        this.view = EmployeesViewImpl(this, this.getEmployeeTable());
+        this.view = new EmployeesViewImpl(this, this.getEmployeeTable());
         this.select = Optional.empty();
     }
 
@@ -89,7 +84,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
      */
     private void store() {
         try (ObjectOutputStream out = new ObjectOutputStream(
-                new BufferedOutputStream(new FileOutputStream(PATH)))) {
+                new BufferedOutputStream(new FileOutputStream(path)))) {
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
             this.view.showError(this.view, "employee.dat not found");
@@ -104,7 +99,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @SuppressWarnings("unchecked")
     private Set<Employee> load() {
         try (ObjectInputStream in = new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(PATH)))) {
+                new BufferedInputStream(new FileInputStream(path)))) {
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
             this.view.showError(this.view, "employee.dat not found");
@@ -174,7 +169,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @Override
     public Object[][] getEmployeeTable() {
         final List<Employee> list = this.getAllEmployee();
-        final Object[][] table = new Object[list.size()][NUMCOL];
+        final Object[][] table = new Object[list.size()][numCol];
 
         for (int i = 0; i < list.size(); i++) {
             final Employee e = list.get(i);

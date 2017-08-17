@@ -23,7 +23,6 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
-import com.google.common.base.FinalizablePhantomReference;
 
 import controller.EmployeeController;
 import controller.EmployeeControllerImpl;

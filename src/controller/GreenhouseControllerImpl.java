@@ -52,7 +52,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * Builder without parameters.
      * 
      */
-    private GreenhouseControllerImpl() {
+    public GreenhouseControllerImpl() {
         PlantingManagerImpl model = null;
         try {
             model = load();
