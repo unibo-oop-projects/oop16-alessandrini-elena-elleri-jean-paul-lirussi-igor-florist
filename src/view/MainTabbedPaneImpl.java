@@ -23,7 +23,7 @@ import javax.swing.JTabbedPane;
  * 
  *main tabbed frame.
  */
-public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View{
+public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
     /**
      * 
      */
@@ -93,4 +93,13 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View{
         this.validate();
     }
 
+<<<<<<< HEAD
+    @Override
+    public void init() {
+        // TODO Auto-generated method stub
+    }
+
 }
+=======
+}
+>>>>>>> develop
