@@ -39,8 +39,16 @@ public class PlantingManagerImpl implements PlantingManager {
 
     @Override
     public boolean isPlantingAvaiable(final PlantImpl plant, final LocalDate from, final LocalDate to) {
-        // TODO check available
-        return false;
+        final Iterator<PlantingImpl> iterator = map.get(plant).iterator();
+        while (iterator.hasNext()) {
+            final PlantingImpl planting = iterator.next();
+            //qui cè la planting che itera della pianta data
+            //se si interseca
+            if (!(planting.getDates().getFirst().isAfter(to) || planting.getDates().getSecond().isBefore(from))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
@@ -50,7 +58,7 @@ public class PlantingManagerImpl implements PlantingManager {
 
     @Override
     public Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickToday() {
-        // TODO pick today review, implementare generico implementare size
+        // XXX pick today review, lambda?
         //new map, search every plant if in the set a planting ends today
         final Map<PlantImpl, Set<PlantingImpl>> picktoday = new HashMap<>();
         //ciclo le chiavi
@@ -68,4 +76,27 @@ public class PlantingManagerImpl implements PlantingManager {
         return picktoday;
     }
 
+    @Override
+    public Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickDate(final LocalDate date) {
+        //new map, search every plant if in the set a planting ends the date
+        final Map<PlantImpl, Set<PlantingImpl>> picktoday = new HashMap<>();
+        //ciclo le chiavi
+        for (final PlantImpl key : map.keySet()) {
+            final Set<PlantingImpl> setpianta = map.get(key);
+            //devo iterare il set alla ricerca di una piantata che termina il giorno passato
+            //potevo utilizzare anche un while creando l'iteratore prima
+            for (final Iterator<PlantingImpl> iteratore = setpianta.iterator(); iteratore.hasNext();) {
+                final PlantingImpl planting = iteratore.next();
+                if (planting.getDates().getSecond() == date) {
+                    picktoday.put(key, setpianta);
+                }
+            }
+        }
+        return picktoday;
+    }
+
+    @Override
+    public int getNumFlowersinthemap() {
+        return map.size();
+    }
 }

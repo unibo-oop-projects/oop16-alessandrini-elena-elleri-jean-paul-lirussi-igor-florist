@@ -22,13 +22,20 @@ public abstract class PersonaImpl implements Persona {
      */
     public PersonaImpl(final String name, final String surname, final String cf, final LocalDate date) {
         super();
-        if (Pattern.matches("\\D*", name) && Pattern.matches("\\D*", surname)) {
+
+        if (Pattern.matches(Regex.getName(), name) && Pattern.matches(Regex.getName(), surname)) {
             this.name = name;
             this.surname = surname;
         } else {
-            throw new IllegalArgumentException("Invalid name or surname, not null and not numbers permitted");
+            throw new IllegalArgumentException(Regex.getNameexeption());
         }
-        this.fc = cf;
+
+        if (Pattern.matches(Regex.getFiscalcode(), cf)) {
+            this.fc = cf;
+        } else {
+            throw new IllegalArgumentException(Regex.getFiscalcodeexeption());
+        }
+
         this.date = date;
     }
 
