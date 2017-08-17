@@ -26,15 +26,15 @@ public interface PlantProperty {
      */
     enum PlantType {
         ROSE("rose", IconsConfiguration.getIcons().
-                getRoseIcon(), 0, 40, pt -> new Rose(pt)), 
+                getRoseIcon(), 0, 40, pt -> new Rose()), 
         TULIP("tulip", IconsConfiguration.getIcons()
-                .getTulipIcon(), 0, 40, pt -> new Tulip(pt)), 
+                .getTulipIcon(), 0, 40, pt -> new Tulip()), 
         SUNFLOWER("daisy", IconsConfiguration.getIcons().
-                getSunflowerIcon(), 0, 40, pt -> new Sunflower(pt)), 
+                getSunflowerIcon(), 0, 40, pt -> new Sunflower()), 
         LILY("lily", IconsConfiguration.getIcons().
-                getLilyIcon(), 0, 40, pt -> new Lily(pt)), 
+                getLilyIcon(), 0, 40, pt -> new Lily()), 
         GENERIC("generic plant type", IconsConfiguration.getIcons().
-                getGreenhouseIcon(), 0, 40, pt -> new GenericPT(pt));
+                getGreenhouseIcon(), 0, 40, pt -> new GenericPT());
 
         private final String name;
         private final Optional<Icon> iconPath;

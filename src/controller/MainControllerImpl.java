@@ -1,6 +1,5 @@
 package controller;
 
-import java.awt.Component;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -11,11 +10,9 @@ import java.util.List;
 import javax.swing.Icon;
 import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
-import com.google.common.base.FinalizablePhantomReference;
 
 import view.GreenhouseView;
 import view.IconsConfiguration;
-import view.MainTabbedPane;
 import view.MainTabbedPaneImpl;
 import view.View;
 
@@ -95,7 +92,6 @@ public final class MainControllerImpl implements MainController {
     @Override
     public void startApp() {
         this.frame.init();
-
     }
 
     @Override

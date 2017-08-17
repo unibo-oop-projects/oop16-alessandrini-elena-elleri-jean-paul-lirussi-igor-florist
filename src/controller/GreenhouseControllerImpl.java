@@ -9,22 +9,15 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 import java.sql.Date;
-import java.text.DateFormatSymbols;
 import java.time.LocalDate;
-import java.time.Period;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 
 import model.Greenhouse;
-import model.GreenhouseImpl;
 import model.Plant;
 import model.PlantImpl;
-import model.Planting;
 import model.PlantingImpl;
 import model.PlantingManager;
 import model.PlantingManagerImpl;
@@ -59,7 +52,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * Builder without parameters.
      * 
      */
-    private GreenhouseControllerImpl() {
+    public GreenhouseControllerImpl() {
         PlantingManagerImpl model = null;
         try {
             model = load();
@@ -168,7 +161,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void removePlant(final PlantingImpl p) {
         try {
-            this.plantingM.removePlanting(select.get(), p);
+            this.plantingM.removePlanting(p);
             store(this.plantingM);
             this.update();
             this.view.setPlantable(true);
@@ -179,6 +172,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
+    @SuppressWarnings("null")
     @Override
     public List<String> getAllPlantAsString() {
         final List<PlantingImpl> list = this.plantingM
@@ -188,8 +182,8 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
                 .collect(toList());
 
         List<String> out = new ArrayList<>();
-        PlantImpl plant;
-        Pair<LocalDate, LocalDate> dates;
+        Plant plant;
+        Pair<LocalDate, LocalDate> dates = null;
 
         for (PlantingImpl e : list) {
             plant = e.getPlant();
@@ -232,13 +226,18 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void clearAll() {
-            final List<PlantingImpl> list = this.plantingM
+            final List<PlantingImpl> list = /*this.plantingM
                     .getAll()
+                    .getOrDefault(this.select.get(), Collections.emptySet())
+                    .stream()
+                    .collect(toList());*/
+
+                    this.plantingM.getSummaryToPickToday()
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
                     .collect(toList());
 
-        for (Planting p : list) {
+        for (PlantingImpl p : list) {
             this.plantingM.removePlanting(p);
         }
 
@@ -259,13 +258,10 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public void getPlantsToPickToday() {
-        this.checkIfSelection();
-        if (this.select.isPresent()) {
-            new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday()
-                    .getOrDefault(this.select.get(), Collections.emptySet())
-                    .stream()
-                    .collect(toList()));
-        }
+    public PlantsToPickTodayTable getPlantsToPickToday() {
+        return (new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday()
+                .getOrDefault(this.select.get(), Collections.emptySet())
+                .stream()
+                .collect(toList())));
     }
 }
