@@ -23,7 +23,6 @@ import model.PlantingManager;
 import model.PlantingManagerImpl;
 import view.GreenhouseView;
 import view.GreenhouseViewImpl;
-
 import static java.util.stream.Collectors.*;
 
 /**
