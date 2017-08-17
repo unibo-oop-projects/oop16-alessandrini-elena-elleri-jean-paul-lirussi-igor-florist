@@ -62,7 +62,15 @@ public abstract class PlantImpl implements Plant {
         this.image = this.getFlowerImage(imgpath); 
     }
 
+    /**
+     * method for the controller.
+     * @return the plant. 
+     */
+    public PlantImpl getPlant() {
+        return this;
+    } 
 
+    //default methods
     @Override
     public String getName() {
         return name;
@@ -83,7 +91,6 @@ public abstract class PlantImpl implements Plant {
     public String getDescription() {
         return description;
     }
-
 
     @Override
     public boolean isWatered() {
