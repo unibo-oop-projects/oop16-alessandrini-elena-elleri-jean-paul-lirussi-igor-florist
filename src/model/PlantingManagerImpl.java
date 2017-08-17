@@ -3,6 +3,7 @@ package model;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
@@ -17,7 +18,7 @@ public class PlantingManagerImpl implements PlantingManager {
      * initializing map.
      */
     public PlantingManagerImpl() {
-        this.map = new HashMap<>(); //TODO why? hash?
+        this.map = new HashMap<>(); //XXX why? hash can be substituted? also in employeemanager
     }
 
     @Override
@@ -27,30 +28,44 @@ public class PlantingManagerImpl implements PlantingManager {
 
     @Override
     public boolean addPlanting(final PlantImpl plant, final PlantingImpl planting) {
-        // TODO add planting with check
-        return false;
+        this.map.get(plant).add(planting);
+        return true;
     }
 
     @Override
-    public boolean removePlanting(final PlantImpl plant, final PlantingImpl planting) {
-        return this.map.get(plant).remove(planting);
+    public boolean removePlanting(final PlantingImpl planting) {
+        return this.map.get(planting.getPlant()).remove(planting);
     }
 
     @Override
-    public boolean isPlantingAvaiable(final PlantingImpl plant, final LocalDate from, final LocalDate to) {
+    public boolean isPlantingAvaiable(final PlantImpl plant, final LocalDate from, final LocalDate to) {
         // TODO check available
         return false;
     }
 
     @Override
-    public boolean isPlantingAvaiablePeriod(final PlantingImpl plant, final LocalDate from, final Period period) {
+    public boolean isPlantingAvaiablePeriod(final PlantImpl plant, final LocalDate from, final Period period) {
         return this.isPlantingAvaiable(plant, from, from.plus(period));
     }
 
     @Override
     public Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickToday() {
-        // TODO pick today
-        return null;
+        // TODO pick today review, implementare generico implementare size
+        //new map, search every plant if in the set a planting ends today
+        final Map<PlantImpl, Set<PlantingImpl>> picktoday = new HashMap<>();
+        //ciclo le chiavi
+        for (final PlantImpl key : map.keySet()) {
+            final Set<PlantingImpl> setpianta = map.get(key);
+            //devo iterare il set alla ricerca di una piantata che termina oggi
+            //potevo utilizzare anche un while creando l'iteratore prima
+            for (final Iterator<PlantingImpl> iteratore = setpianta.iterator(); iteratore.hasNext();) {
+                final PlantingImpl planting = iteratore.next();
+                if (planting.getDates().getSecond() == LocalDate.now()) {
+                    picktoday.put(key, setpianta);
+                }
+            }
+        }
+        return picktoday;
     }
 
 }

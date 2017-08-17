@@ -72,4 +72,10 @@ public interface Plant extends Serializable {
      * @return the image of the flower.
      */
     Image getImage();
+
+    /**
+     * method for the controller.
+     * @return the plant. 
+     */
+    PlantImpl getPlant(); 
 }

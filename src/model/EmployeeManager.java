@@ -3,7 +3,7 @@ package model;
 import java.util.Set;
 
 /**
- * manager for the florists.
+ * manager interface for the employees.
  */
 public interface EmployeeManager {
 
@@ -28,7 +28,7 @@ public interface EmployeeManager {
     Set<Employee> getAll();
 
     /**
-     * sets all empolyee.
+     * sets all employee.
      * @param set the set of employee.
      * @return if the action is ok
      */
