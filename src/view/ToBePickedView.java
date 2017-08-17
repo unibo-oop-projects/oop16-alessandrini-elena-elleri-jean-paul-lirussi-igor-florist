@@ -5,6 +5,7 @@ import java.awt.Image;
 import java.awt.List;
 import java.awt.Panel;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import javax.swing.BoxLayout;
@@ -19,6 +20,7 @@ import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
 
 import controller.GreenhouseControllerImpl;
+import model.PlantImpl;
 
 /**
  * frame that contains every plant that has to be picked today.
@@ -51,18 +53,20 @@ public class ToBePickedView extends JFrame {
         content.add(scrollPnl);
         content.add(pickAll);
         pickAll.addActionListener(l -> this.controller.clearAll());
-        
+
         this.scrollPane = new JScrollPane(this.plants);
         this.plants = new JPanel();
         this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
 
         //create button and add info of the plant to the button
+        /*
         Stream.of(this.controller.getPlantsToPickToday()).foreach(e -> {
                  JToggleButton btn = null;
                  btn.setLayout(new BorderLayout());
                  btn.setIcon(getPlantIcon(e));
                  btn.setText(e);
         });
+        */
         //create button group of plants
         this.plantsBtns.forEach(b -> {
             flowersBtnGroup.add(b);
@@ -81,6 +85,7 @@ public class ToBePickedView extends JFrame {
     /**
      * gets the right icon associated to the plant button.
      * @param plant
+     *              plant containing info
      * @return icon
      */
     public ImageIcon getPlantIcon(final PlantImpl plant) {

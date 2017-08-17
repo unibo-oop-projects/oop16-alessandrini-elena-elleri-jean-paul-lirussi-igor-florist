@@ -1,10 +1,5 @@
 package view;
 
-import java.util.Map;
-import java.util.Optional;
-
-import model.EmployeeInfo;
-
 /**
  * interface of the view Employee.
  *

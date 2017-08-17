@@ -22,8 +22,8 @@ import javax.swing.border.TitledBorder;
 import com.google.common.base.FinalizablePhantomReference;
 import com.toedter.calendar.JCalendar;
 
+import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
-import model.EmployeeController;
 import model.PlantImpl;
 /**
  * main view of the program. Shows the state of the greenhouse.
@@ -45,9 +45,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
     private JPanel greenhouse;
     private JButton addPlant;
-    private GreenhouseControllerImpl controller = new GreenhouseViewImpl();
-    private EmployeeController employeeController = new EmployeeController();
-    private PlantingView addPlantFrame;
+    private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
+    private EmployeeControllerImpl employeeController = new EmployeeControllerImpl();
+    private PlantingGeneratorView addPlantFrame;
     private ToBePickedView toBePickedFrame = new ToBePickedView();
     /**
      * builder.
@@ -100,14 +100,10 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.addPlant.addActionListener(l -> this.addPlantFrame.setVisible(true));
         this.addPlant.setBackground(Colors.getDarkGreen());
         this.addPlant.setEnabled(false);
-        JLabel info2 = new JLabel("Select a plant, then click the button to remove it.");
-        JButton removePlant = new JButton("Remove");
-        removePlant.addActionListener(l -> this.controller.removePlant());
-        removePlant.setBackground(Colors.getDarkGreen());
+
         manage.add(info3);
         manage.add(addPlant);
-        manage.add(info2);
-        manage.add(removePlant);
+
         manage.setBackground(Colors.getBackgroundColor());
         manage.setVisible(true);
         manage.setMaximumSize(new Dimension(Integer.MAX_VALUE, manage.getMinimumSize().height));
@@ -121,25 +117,28 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.plants = new JPanel();
         this.plants.setLayout(new BoxLayout(plants, BoxLayout.Y_AXIS));
         //create button and add info of the plant to the button
-        Stream.of(GreenhouseControllerImpl.getAllPlantAsString()).foreach(e -> {
+        /*
+        Stream.of(this.controller.getAllPlant()).forEach(e -> {
              JToggleButton btn = null;
              btn.setLayout(new BorderLayout());
              btn.setIcon(getPlantIcon(e));
              btn.setText(e);
         });
         //create button group of plants
+         * 
+         */
         this.plantsBtns.forEach(b -> {
             this.flowersBtnGroup.add(b);
         });
         //set plant status color
         for (JToggleButton btn : plantsBtns) {
-            if (btn.getText() == "Empty space "){
+            if (btn.getText() == "Empty space ") {
                 btn.setBackground(Colors.getFreeStatusColor());
-            }
-            else {
+                }
+                else {
                 btn.setBackground(Colors.getPlantedStatusColor());
-            }
-            btn.addMouseListener(this.controller.selectPlant());
+                }
+           // btn.addMouseListener(this.controller.selectPlant());
             this.plants.add(btn);
         }
         this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
@@ -174,7 +173,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      * @param plant
      * @return
      */
-    public ImageIcon getPlantIcon(final PlantImpl plant){
+    public ImageIcon getPlantIcon(final PlantImpl plant) {
 
         switch (plant.getName()) {
         case "Rose":
@@ -188,9 +187,16 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
             return tulipIcn;
         case "Lily":
             ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            return lilyIcn;
         default:
             ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return genericIcn;
         }
+    }
+
+
+    @Override
+    public void init() {
+        // TODO Auto-generated method stub
     }
 }

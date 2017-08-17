@@ -11,10 +11,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
-import javax.swing.JComponent;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -77,13 +75,13 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
 
 
     @Override
-    public void goToTab(final Component selectedTab) {
+    public void goToTab(final View selectedTab) {
         this.tabbedPane.setSelectedComponent((Component) selectedTab);
     }
 
 
     @Override
-    public void replaceTab(final Component nextTab, final Component previousTab) {
+    public void replaceTab(final View nextTab, final View previousTab) {
         final int index = tabbedPane.indexOfComponent((Component) previousTab);
         final Component prevoiusTabContent = this.tabbedPane.getComponentAt(index);
         this.tabs.set(index, (JPanel) nextTab);
@@ -93,13 +91,6 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
         this.validate();
     }
 
-<<<<<<< HEAD
-    @Override
-    public void init() {
-        // TODO Auto-generated method stub
-    }
 
 }
-=======
-}
->>>>>>> develop
+

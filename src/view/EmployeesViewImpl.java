@@ -26,6 +26,7 @@ import javax.swing.table.DefaultTableModel;
 import com.google.common.base.FinalizablePhantomReference;
 
 import controller.EmployeeController;
+import controller.EmployeeControllerImpl;
 import controller.EmployeeInfo;
 /**
  *employee view.
@@ -89,7 +90,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
 
         JPanel resetPnl = new JPanel(new BorderLayout());
         JButton reset = new JButton("Reset");
-        reset.addActionListener(e -> this.resetTextFields(null));
+        reset.addActionListener(e -> this.resetTextFields());
         reset.setBackground(Colors.getDarkGreen());
         resetPnl.add(reset);
 
@@ -107,7 +108,7 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
         JLabel deleteEmpl = new JLabel("Select the employee you want to remove.");
         JButton delete = new JButton("Remove");
         delete.setBackground(Colors.getDarkGreen());
-        delete.addActionListener(e -> this.controller.removeCurrentEmployee());
+        delete.addActionListener(e -> this.controller.removeEmployee());
 
         delEmpl.add(deleteEmpl);
         delEmpl.add(delete);
