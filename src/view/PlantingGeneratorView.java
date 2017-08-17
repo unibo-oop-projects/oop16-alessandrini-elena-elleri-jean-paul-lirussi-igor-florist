@@ -23,10 +23,12 @@ import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
+import com.google.common.base.FinalizablePhantomReference;
 import com.toedter.calendar.JCalendar;
 
-import model.EmployeeController;
-import model.EmployeeInfo;
+import controller.EmployeeControllerImpl;
+import controller.PlantingGeneratorControllerImpl;
+import model.PlantImpl;
 /**
  * view used to add a plant to the greenhouse.
  */
@@ -39,7 +41,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
     private static final int DIMENSION = 70;
     private JTable employeeTable;
     private JPanel employeePnl;
-    private EmployeeController controller;
+    private PlantingGeneratorControllerImpl controller;
+    private EmployeeControllerImpl employeeController;
     private JScrollPane tableScroll;
     private final JPanel content = new JPanel();
     private final ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
@@ -51,7 +54,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
      * 
      * @param employee
      */
-    public PlantingGeneratorView(final int pos, final Object[][] employee) {
+    public PlantingGeneratorView(final PlantImpl plant, final Object[][] employee) {
         //panel to select type of plant
         JPanel selectType = new JPanel();
         selectType.setBorder(new TitledBorder("Select type of plant:"));
@@ -103,7 +106,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         });
 
         for (JToggleButton btn : selectBtn) {
-            btn.addMouseListener(this.controller.selectPlant());
+            btn.addActionListener(l -> this.controller.updatePlant(plant));
             selectType.add(btn);
         }
 
@@ -171,7 +174,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         this.employeeTable = new JTable(dtm); 
         this.employeeTable.getSelectionModel().addListSelectionListener(e -> {
             final int row = this.employeeTable.convertRowIndexToModel(this.employeeTable.getSelectedRow());
-            this.controller.selectEmployee(row);
+            this.employeeController.selectEmployee(row);
             this.tableScroll.setViewportView(this.employeeTable);
 
         });
@@ -194,8 +197,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
     public void close() {
         this.setVisible(false);
     }
-    
-    public void setController(EmployeeController controller) {
+
+    public void setController(final PlantingGeneratorControllerImpl controller) {
         this.controller = controller;
     }
 

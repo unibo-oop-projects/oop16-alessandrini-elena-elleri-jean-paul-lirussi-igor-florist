@@ -27,7 +27,7 @@ public final class IconsConfiguration {
     private IconsConfiguration() {
         this.tbfIcon = createImage(PATH.concat("the_blooming_florist.png"));
         this.employeesIcon = createIcon(PATH.concat("employees.png"));
-        this.greenhouseIcon = createIcon(PATH.concat("greenhouse_view.png"));
+        this.greenhouseIcon = createIcon(PATH.concat("generic.png"));
         this.infoIcon = createIcon(PATH.concat("info.png"));
         this.lilyIcon = createIcon(PATH.concat("lily.png"));
         this.roseIcon = createIcon(PATH.concat("rose.png"));

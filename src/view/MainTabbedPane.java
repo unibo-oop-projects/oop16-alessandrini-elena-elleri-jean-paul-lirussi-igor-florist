@@ -26,7 +26,7 @@ public interface MainTabbedPane {
      * @param selectedTab
      *          goes to selected tab
      */
-    void goToTab(Component selectedTab);
+    void goToTab(View selectedTab);
     /**
      * Used to replace the old tab with a new one.
      * 
@@ -35,5 +35,5 @@ public interface MainTabbedPane {
      * @param previousTab
      *                  the tab that was previously displayed
      */
-    void replaceTab(Component nextTab, Component previousTab);
+    void replaceTab(View nextTab, View previousTab);
 }
