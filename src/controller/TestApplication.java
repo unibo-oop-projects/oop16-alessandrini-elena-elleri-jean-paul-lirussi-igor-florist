@@ -5,7 +5,7 @@ package controller;
  *
  */
 public final class TestApplication {
-    private TestApplication() { }
+    //private TestApplication() { }
     /**
      * The Main that start the application.
      * 
