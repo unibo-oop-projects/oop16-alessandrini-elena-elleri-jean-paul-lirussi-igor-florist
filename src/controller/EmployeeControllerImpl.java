@@ -21,6 +21,7 @@ import org.omg.CORBA.OBJ_ADAPTER;
 import model.Employee;
 import model.EmployeeBuilder;
 import model .EmployeeManager;
+import model.EmployeeManagerImpl;
 import view.EmployeesViewImpl;
 
 /**
@@ -125,13 +126,11 @@ public final class EmployeeControllerImpl implements EmployeeController {
             final String address = empl.get(EmployeeInfo.ADDRESS);
             final String phoneNum = empl.get(EmployeeInfo.PHONENUM);
             final String mail = empl.get(EmployeeInfo.MAIL);
-            final int number = 1;
-            //example number
-
 
             final Employee emp = new Employee(name,
-                    surname, fiscalCode, city, address, number, mail);
+                    surname, fiscalCode, city, address, phoneNum, mail);
 
+            this.employeeM.add(emp);
             this.view.resetTextFields();
             this.store();
             this.view.rebuildTable(this.getEmployeeTable());
