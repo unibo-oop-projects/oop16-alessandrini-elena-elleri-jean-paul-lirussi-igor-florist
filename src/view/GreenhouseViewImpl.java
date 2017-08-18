@@ -24,6 +24,7 @@ import com.toedter.calendar.JCalendar;
 
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
+import model.PlantImpl;
 /*
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
@@ -125,11 +126,11 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.plants.setLayout(new BoxLayout(plants, BoxLayout.Y_AXIS));
         //create button and add info of the plant to the button
 
-        this.controller.getAllPlantAsString().forEach(e -> {
+        this.controller.getAllPlant().forEach(e -> {
              JToggleButton btn = new JToggleButton();
              btn.setLayout(new BorderLayout());
-             //btn.setIcon(getPlantIcon(e));
-             btn.setText(e);
+             btn.setIcon(getPlantIcon(e.getPlant()));
+             btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
              this.plantsBtns.add(btn);
         });
 
@@ -162,7 +163,6 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
     }
 
-
     @Override
     public void changeStatusColor(final int pos, final boolean status) {
         // TODO Auto-generated method stub
@@ -182,7 +182,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      * @param plant
      * @return
      */
-    /*
+    
     public ImageIcon getPlantIcon(final PlantImpl plant) {
 
         switch (plant.getName()) {
@@ -204,7 +204,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         }
     }
 
-*/
+
     @Override
     public void init() {
         // TODO Auto-generated method stub
