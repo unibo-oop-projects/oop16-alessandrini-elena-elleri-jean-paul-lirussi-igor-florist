@@ -31,10 +31,11 @@ public final class EmployeeControllerImpl implements EmployeeController {
                                 + ".thebloomingflorist"
                                 + System.getProperty("file.separator")
                                 + "employee.dat";
-    private static final EmployeeControllerImpl SINGLETON = new EmployeeControllerImpl();
+
     private final EmployeeManager employeeM;
     private EmployeesViewImpl view;
     private Optional<Employee> select;
+    private static final EmployeeControllerImpl SINGLETON = new EmployeeControllerImpl();
 
     /**
      * This builder is used for update {@link EmployeesView} 
@@ -43,7 +44,6 @@ public final class EmployeeControllerImpl implements EmployeeController {
      */
     public EmployeeControllerImpl() {
         this.employeeM = new EmployeeManagerImpl();
-        //TODO funzione che mi serve nel model per caricare da file gli Employee
         this.employeeM.setAll(this.load());
         this.view = new EmployeesViewImpl(this, this.getEmployeeTable());
         this.select = Optional.empty();
@@ -98,13 +98,14 @@ public final class EmployeeControllerImpl implements EmployeeController {
      */
     @SuppressWarnings("unchecked")
     private Set<Employee> load() {
+        final Set<Employee> set = new HashSet<>();
         try (ObjectInputStream in = new ObjectInputStream(
-                new BufferedInputStream(new FileInputStream(path)))) {
+                new BufferedInputStream(new FileInputStream(path)));) {
+            System.out.println("Successfuly loaded employee.dat");
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            this.view.showError(this.view, "employee.dat not found");
+            //this.view.showError(this.view, "employee.dat not found");
         }
-        final Set<Employee> set = new HashSet<>();
         return set;
     }
 
