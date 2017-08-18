@@ -74,6 +74,9 @@ public class GreenhouseImpl implements Greenhouse {
                 listapiante.add(new GenericPT());
             }
         }
+        if (this.listapiante.size() != this.numFlowers) {
+            throw new IllegalArgumentException("number of flowers and number in list are not the same");
+        }
         return true;
     }
 
