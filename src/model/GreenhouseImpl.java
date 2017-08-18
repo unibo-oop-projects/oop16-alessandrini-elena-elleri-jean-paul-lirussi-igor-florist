@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -14,12 +15,16 @@ public class GreenhouseImpl implements Greenhouse {
     private int numLily;
     private int numGenericPT;
 
-    private List<PlantImpl> listapiante;
+    private final List<PlantImpl> listapiante;
 
     private static final int ROWS = 5; //rows available in the greenhouse
     private static final int COLUMNS = 8; //columns available in the greenhouse
 
     private static final int SPACEAVAILABLE = COLUMNS * ROWS; //lots available in the greenhouse
+
+    GreenhouseImpl() {
+        this.listapiante = new ArrayList<>();
+    }
 
     @Override
     public int getNumFlowers() {

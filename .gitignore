@@ -4,5 +4,6 @@ doc/
 *.pdf
 
 /bin/
-src/model/*
-src/view/*
+
+./src/model/*
+./src/view/*

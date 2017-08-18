@@ -54,14 +54,14 @@ public class Employee extends PersonaImpl {
         this.city = city;
         this.address = address;
         //controllo phone se c'è ed è sbagliato ritorna eccezione (c'è anche nel set)
-        if (phonenumber != null && !Pattern.matches("\\d*", phonenumber)) {
-            throw new IllegalArgumentException("Invalid phone number, only numbers permitted");
+        if (phonenumber != null && !Pattern.matches(Regex.getPhonenumber(), phonenumber)) {
+            throw new IllegalArgumentException(Regex.getPhonenumberexeption());
         } else {
             this.phonenumber = phonenumber;
         }
         //controllo email, se c'è ed è sbagliata ritorna eccezione (c'è anche nel set)
-        if (mail != null && !Pattern.matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}", mail)) {
-            throw new IllegalArgumentException("Invalid email, only string+@+string+.+2or3or4letters");
+        if (mail != null && !Pattern.matches(Regex.getEmail(), mail)) {
+            throw new IllegalArgumentException(Regex.getEmailexeption());
         } else {
             this.mail = mail;
         }
@@ -85,14 +85,14 @@ public class Employee extends PersonaImpl {
         this.city = city;
         this.address = address;
         //controllo phone se c'è ed è sbagliato ritorna eccezione (c'è anche nel set)
-        if (phonenumber != null && !Pattern.matches("\\d*", phonenumber)) {
-            throw new IllegalArgumentException("Invalid phone number, only numbers permitted");
+        if (phonenumber != null && !Pattern.matches(Regex.getPhonenumber(), phonenumber)) {
+            throw new IllegalArgumentException(Regex.getPhonenumberexeption());
         } else {
             this.phonenumber = phonenumber;
         }
         //controllo email, se c'è ed è sbagliata ritorna eccezione (c'è anche nel set)
-        if (mail != null && !Pattern.matches("[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}", mail)) {
-            throw new IllegalArgumentException("Invalid email, only string+@+string+.+2or3or4letters");
+        if (mail != null && !Pattern.matches(Regex.getEmail(), mail)) {
+            throw new IllegalArgumentException(Regex.getEmailexeption());
         } else {
             this.mail = mail;
         }

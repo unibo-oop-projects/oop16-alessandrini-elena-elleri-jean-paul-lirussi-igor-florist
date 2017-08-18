@@ -1,6 +1,5 @@
 package controller;
 
-import java.awt.Component;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -9,13 +8,14 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
+
 import com.google.common.base.FinalizablePhantomReference;
 
 import view.GreenhouseView;
 import view.IconsConfiguration;
-import view.MainTabbedPane;
 import view.MainTabbedPaneImpl;
 import view.View;
 
@@ -26,32 +26,36 @@ import view.View;
  */
 public final class MainControllerImpl implements MainController {
 
-    private static final  MainController SINGLETON = new MainControllerImpl();
-    private MainTabbedPaneImpl frame;
 
     private static final  String MAIN_DIRECTORY = System.getProperty("user.home") 
                                                 + System.getProperty("file.separator")
                                                 + ".thebloomingflorist";
     private static final  List<String> CONF_FILES = Arrays.asList("planting.dat", 
-                                                                  "employee.dat", 
-                                                                  "config.yml");
+                                                                  "employee.dat");
+
+    private static final  MainController SINGLETON = new MainControllerImpl();
+    private MainTabbedPaneImpl frame;
 
     /**
      * A builder that loads all the {@link Icon}
      */
     private MainControllerImpl() {
-        this.install();
+        try {
+            this.install();
+        } catch (IOException e) {
+            System.out.println("install failed");
+        }
 
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
-        final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
-        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseIcon);
+        //final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
+        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", new ImageIcon("res/the_blooming_florist.png"));
 
-        final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
-        this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
+        //final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
+        this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", new ImageIcon("res/the_blooming_florist.png"));
 
-        final Icon imgInfo = IconsConfiguration.getIcons().getInfoIcon().get();
-        this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", imgInfo);
+        //final Icon imgInfo = IconsConfiguration.getIcons().getInfoIcon().get();
+        this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", new ImageIcon("res/the_blooming_florist.png"));
     }
 
     /**
@@ -64,7 +68,8 @@ public final class MainControllerImpl implements MainController {
             System.out.println("Directory already exists ...");
         } else {
             System.out.println("Directory not exists, creating ...");
-            if (directory.mkdir()) {
+            boolean success = directory.mkdir();
+            if (success) {
                 System.out.println("Successfully created new directory");
             } else {
                 System.out.println("Error creating new directory");
@@ -78,14 +83,14 @@ public final class MainControllerImpl implements MainController {
      * 
      * @throws IOException
      */
-    private void install() {
+    private void install() throws IOException {
         createMainFolder();
         for (String s : CONF_FILES) {
             final String path = MAIN_DIRECTORY + System.getProperty("file.separator") + s;
             if (!Files.exists(Paths.get(path))) {
                 try {
                     IOUtils.copy(this.getClass().getResourceAsStream("/" + s), new FileOutputStream(path));
-                } catch (final NullPointerException | IOException exc) {
+                } catch (final NullPointerException exc) {
                     System.out.println(s + "not found");
                 }
             }
@@ -95,7 +100,6 @@ public final class MainControllerImpl implements MainController {
     @Override
     public void startApp() {
         this.frame.init();
-
     }
 
     @Override

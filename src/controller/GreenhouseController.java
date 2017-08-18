@@ -104,5 +104,11 @@ public interface GreenhouseController {
      * This method open new frame with all the {@link Plant} that have to pick
      * today.
      */
-    void getPlantsToPickToday();
+    /**
+     * This method open new frame with all the {@link Plant} that have to pick
+     * today.
+     * 
+     * @return {@link PlantsToPickTodayTable}.
+     */
+    PlantsToPickTodayTable getPlantsToPickToday();
 }

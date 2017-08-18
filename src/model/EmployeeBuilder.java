@@ -1,5 +1,6 @@
 package model;
 
+import java.time.LocalDate;
 
 /**
  * builder for employee.
@@ -13,6 +14,7 @@ public class EmployeeBuilder {
     private String newaddress;
     private String newphonenumber;
     private String newmail;
+    private LocalDate newdate;
 
 
     /**
@@ -68,7 +70,7 @@ public class EmployeeBuilder {
 
     /**
      * 
-     * @param phonenumber the phonenumber of the employee.
+     * @param phonenumber the phone number of the employee.
      * @return this
      */
     public EmployeeBuilder phonenumber(final String phonenumber) {
@@ -88,12 +90,29 @@ public class EmployeeBuilder {
     }
 
     /**
+     * 
+     * @param date the birth date
+     * @return this
+     */
+    public EmployeeBuilder date(final LocalDate date) {
+        this.newdate = date;
+        return this;
+    }
+
+
+    /**
      *  build for employee.
      * @return employee
      */
     public Employee build() {
-        return new Employee(this.newname, this.newsurname, this.newcf, this.newcity,
-                this.newaddress, this.newphonenumber, this.newmail);
+        //controllo NULL POINTER EXEPTION nel caso di due costruttori
+        if (this.newdate != null) {
+            return new Employee(this.newname, this.newsurname, this.newcf, this.newcity,
+                    this.newaddress, this.newphonenumber, this.newmail, this.newdate);
+        } else {
+            return new Employee(this.newname, this.newsurname, this.newcf, this.newcity,
+                    this.newaddress, this.newphonenumber, this.newmail);
+        }
     }
 
 }
