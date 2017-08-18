@@ -105,7 +105,8 @@ public final class EmployeeControllerImpl implements EmployeeController {
             System.out.println("Successfuly loaded employee.dat");
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            this.view.showError(this.view, "employee.dat not found");
+            System.out.println("employee.dat cant't be loaded");
+            //this.view.showError(this.view, "employee.dat not found");
         }
         return set;
     }
@@ -115,7 +116,15 @@ public final class EmployeeControllerImpl implements EmployeeController {
     public void addEmployee(final Map<EmployeeInfo, String> empl) {
         try {
 
-
+            //TODO guarda se funziona
+            final String name = "aa";
+            final String surname = "aa";
+            final String fiscalCode = "AAASSSDDDFFFRRR6";
+            final String city = "aa";
+            final String address = "aa";
+            final String phoneNum = "1231231232";
+            final String mail = "aaaaa@gmail.com";
+/*
             final String name = empl.get(EmployeeInfo.NAME);
             final String surname = empl.get(EmployeeInfo.SURNAME);
             final String fiscalCode = empl.get(EmployeeInfo.FISCALCODE);
@@ -123,7 +132,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
             final String address = empl.get(EmployeeInfo.ADDRESS);
             final String phoneNum = empl.get(EmployeeInfo.PHONENUM);
             final String mail = empl.get(EmployeeInfo.MAIL);
-
+*/
             final Employee emp = new Employee(name,
                     surname, fiscalCode, city, address, phoneNum, mail);
 

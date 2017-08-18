@@ -60,6 +60,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         } catch (final IOException | ClassNotFoundException e) {
             System.out.println("planting.dat can't be loaded");
         }
+        this.view = new GreenhouseViewImpl();
         this.plantingM = Optional.ofNullable(model).orElse(new PlantingManagerImpl());
         this.lastGreenhouseStatus = new ArrayList<>();
         this.select = Optional.empty();
@@ -98,14 +99,12 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public List<PlantImpl> getAllPlant() {
-        /*
-        List<PlantImpl> list = new ArrayList<>();
-        for( PlantImpl e : this.greenhouse.getGreenHouse()) {
-            list.add(e);
-        }
-        return list;
-        */
+        try {
         return this.greenhouse.getGreenHouse().stream().collect(toList());
+        } catch (final NullPointerException e) {
+            System.out.println("Error in getAllPlant");
+        }
+        return null;
     }
 
     @Override
@@ -114,11 +113,13 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         this.to = DateUtility.convert(to);
     }
 
-    //può essere fatto diversamente? ha senso?
-    //
     @Override
     public void selectPlant(final int pos) {
-        this.select = Optional.of(this.greenhouse.getGreenHouse().get(pos));
+        try {
+            this.select = Optional.of(this.greenhouse.getGreenHouse().get(pos));
+        } catch (final NullPointerException e) {
+            System.out.println("Error in selectPlant");
+        }
         if (this.lastGreenhouseStatus.get(pos)) {
             this.view.setPlantable(true);
         } else {
@@ -128,14 +129,17 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void update() {
-        //TODO togli commenti quando Igor corregge getGreenhouse()
         this.lastGreenhouseStatus.clear();
-        final List<PlantImpl> slots = null;/*this.greenhouse.getGreenHouse();
-        for (PlantImpl b : slots) {
-            final boolean state = this.plantingM.isPlantingAvaiable(b, this.from, this.to);
-            this.view.changeStatusColor(slots.indexOf(b), state);
-            this.lastGreenhouseStatus.add(state);
-        }*/
+        try {
+            List<PlantImpl> slots = this.greenhouse.getGreenHouse();
+            for (PlantImpl b : slots) {
+                final boolean state = this.plantingM.isPlantingAvaiable(b, this.from, this.to);
+                this.view.changeStatusColor(slots.indexOf(b), state);
+                this.lastGreenhouseStatus.add(state);
+            }
+        } catch (final NullPointerException e) {
+            System.out.println("Empty Greenhouse");
+        }
     }
 
     @Override
