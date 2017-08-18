@@ -55,11 +55,12 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     /**
      * builder.
      */
-    public GreenhouseViewImpl() {
-
+    public GreenhouseViewImpl(GreenhouseControllerImpl ctrl) {
+        this.controller = ctrl;
         //panel to show greenhouse status
         JPanel showGH = new JPanel(new BorderLayout());
         showGH.setBorder(new TitledBorder("Show Greenhouse"));
+        showGH.setBackground(Colors.getBackgroundColor());
 
         //jcalendar to choose date
         JPanel calendarPnl = new JPanel(new BorderLayout());
