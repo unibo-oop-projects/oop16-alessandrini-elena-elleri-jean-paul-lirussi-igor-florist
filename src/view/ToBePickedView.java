@@ -20,6 +20,7 @@ import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
 
 import controller.GreenhouseControllerImpl;
+import model.PlantImpl;
 
 //import controller.GreenhouseControllerImpl;
 
@@ -34,8 +35,8 @@ public class ToBePickedView extends JFrame {
     private JScrollPane scrollPane;
     private JPanel plants = new JPanel();
     private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
-    private ArrayList<JToggleButton> plantsBtns;
-    private ButtonGroup flowersBtnGroup; 
+    private ArrayList<JToggleButton> plantsBtns = new ArrayList<>();
+    private ButtonGroup flowersBtnGroup = new ButtonGroup(); 
     /**
      * 
      */
@@ -62,15 +63,17 @@ public class ToBePickedView extends JFrame {
 
         this.scrollPane = new JScrollPane(this.plants);
         this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
-        /*
-        this.controller.getPlantsToPickToday().forEach(e -> {
-            JToggleButton btn = new JToggleButton();
-            btn.setLayout(new BorderLayout());
-            //btn.setIcon(getPlantIcon(e));
-            btn.setText(e);
-            this.plantsBtns.add(btn);
+
+        this.controller.getAllPlant().forEach(e -> {
+            if (e.getCondition().equals(true)) {
+                JToggleButton btn = new JToggleButton();
+                btn.setLayout(new BorderLayout());
+                btn.setIcon(getPlantIcon(e.getPlant()));
+                btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
+                this.plantsBtns.add(btn);
+            }
        });
-       */
+
         //create button group of plants
         this.plantsBtns.forEach(b -> {
             flowersBtnGroup.add(b);
@@ -88,7 +91,6 @@ public class ToBePickedView extends JFrame {
         this.setVisible(false);
         }
 
-	/*
     public ImageIcon getPlantIcon(PlantImpl plant){
 
 		switch (plant.getName()) {
@@ -109,6 +111,6 @@ public class ToBePickedView extends JFrame {
 		}
 		
 	}
-	*/
+
 	}
 
