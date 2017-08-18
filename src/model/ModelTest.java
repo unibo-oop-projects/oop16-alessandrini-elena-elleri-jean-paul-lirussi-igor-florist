@@ -14,6 +14,8 @@ import model.Employee.Duty;
 import java.io.File;
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.Iterator;
+import java.util.List;
 
 
 /**
@@ -229,17 +231,19 @@ public class ModelTest {
     public void test7() {
         System.out.println("\n>>Test7");
         final GreenhouseImpl greenH = new GreenhouseImpl();
+        final GreenhouseImpl greenH2 = new GreenhouseImpl();
         greenH.setSunflowerNum(INTERO);
         greenH.setRoseNum(INTERO2);
         greenH.setTulipNum(INTERO);
 
+        assertEquals(0, greenH2.getNumFlowers());
         assertEquals(greenH.getTulipNum(), greenH.getSunflowerNum());
         assertEquals(greenH.getSunflowerNum() - greenH.getRoseNum(), INTERO - INTERO2);
 
         System.out.println("\ngreen house flowers : " + greenH.getNumFlowers());
         System.out.println("green house free spaces : " + greenH.getNumFreeSpaces());
 
-        System.out.println("\n green house daisy flowers : " + greenH.getSunflowerNum());
+        System.out.println("\n green house sunflower flowers : " + greenH.getSunflowerNum());
         System.out.println(" green house rose flowers : " + greenH.getRoseNum());
         System.out.println(" green house Tulip flowers : " + greenH.getTulipNum());
         System.out.println(" green house generic flowers : " + greenH.getGenericPTNum());
@@ -247,15 +251,26 @@ public class ModelTest {
 
         greenH.setAllFlowerNum(INTERO, INTERO, INTERO2, INTERO2, INTERO2);
 
-        System.out.println("\nGreen house flowers : " + greenH.getSunflowerNum() + " " + greenH.getGenericPTNum() + " " + greenH.getLilyNum() + " "
-                                                        + greenH.getRoseNum() + " " + greenH.getTulipNum());
+        System.out.println("\nGreen house flowers : " + greenH.getRoseNum() + " " + greenH.getTulipNum() + " " + greenH.getSunflowerNum() + " "
+                                                        + greenH.getLilyNum() + " " + greenH.getGenericPTNum());
 
-        System.out.println(" green house flowers : " + greenH.getNumFlowers());
+        System.out.println(" green house number flowers : " + greenH.getNumFlowers());
         System.out.println(" green house free spaces : " + greenH.getNumFreeSpaces());
 
         assertEquals(greenH.getSunflowerNum(), greenH.getGenericPTNum());
         assertEquals(greenH.getRoseNum(), greenH.getTulipNum());
         assertEquals(greenH.getLilyNum(), INTERO2);
+
+        greenH2.setSunflowerNum(INTERO);
+        greenH2.setRoseNum(INTERO);
+        final List<PlantImpl> serra = greenH2.getGreenHouse();
+        if (greenH2.isEmpty()) {
+            System.out.println("Serra vuota: " + greenH2.getNumFlowers());
+        }
+        for (final Iterator<PlantImpl> iteratore = serra.iterator(); iteratore.hasNext();) {
+            final PlantImpl plant = iteratore.next();
+            System.out.println("Pianta: " + plant.getName());
+        }
     }
 
     /**

@@ -22,19 +22,16 @@ public class GreenhouseImpl implements Greenhouse {
 
     private static final int SPACEAVAILABLE = COLUMNS * ROWS; //lots available in the greenhouse
 
+    //costruttore
     GreenhouseImpl() {
         this.listapiante = new ArrayList<>();
     }
 
+    //metodi
     @Override
     public int getNumFlowers() {
         this.updateTotalFlowersNum();
         return numFlowers;
-    }
-
-    @Override
-    public void setNumFlowers(final int numFlowers) {
-        this.numFlowers = numFlowers;
     }
 
     @Override
@@ -53,10 +50,38 @@ public class GreenhouseImpl implements Greenhouse {
         if (this.getNumFlowers() < 0) {
             throw new IllegalArgumentException();
         }
-            return this.getNumFlowers() == 0; //
+            return this.getNumFlowers() == 0; 
     }
 
 
+    private boolean updateGreenHouseImpl() {
+        this.updateTotalFlowersNum();
+        if (this.listapiante.size() != this.numFlowers) {
+            this.listapiante.clear();
+            for (int i = 0; i < numRose; i++) {
+                listapiante.add(new Rose());
+            }
+            for (int i = 0; i < numTulip; i++) {
+                listapiante.add(new Tulip());
+            }
+            for (int i = 0; i < numSunflower; i++) {
+                listapiante.add(new Sunflower());
+            }
+            for (int i = 0; i < numLily; i++) {
+                listapiante.add(new Lily());
+            }
+            for (int i = 0; i < numGenericPT; i++) {
+                listapiante.add(new GenericPT());
+            }
+        }
+        return true;
+    }
+
+    @Override
+    public int updateTotalFlowersNum() {
+        numFlowers = (numRose + numTulip + numSunflower + numLily + numGenericPT);
+        return numFlowers;
+    }
 
     @Override
     public List<PlantImpl> getGreenHouse() {
@@ -74,20 +99,20 @@ public class GreenhouseImpl implements Greenhouse {
         this.numSunflower = sunflowerNum;
         this.numLily = lilyNum;
         this.numGenericPT = genericPTNum;
+
+        this.updateGreenHouseImpl();
     }
 
-    @Override
-    public int updateTotalFlowersNum() {
-        numFlowers = (numRose + numTulip + numSunflower + numLily + numGenericPT);
-        return numFlowers;
-    }
 
+    //setter fiori
     @Override
     public void setRoseNum(final int roseNum) {
         if (roseNum < 0) {
             throw new IllegalArgumentException();
         }
         this.numRose = roseNum;
+
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -96,6 +121,8 @@ public class GreenhouseImpl implements Greenhouse {
             throw new IllegalArgumentException();
         }
         this.numTulip = tulipNum;
+
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -104,6 +131,8 @@ public class GreenhouseImpl implements Greenhouse {
         throw new IllegalArgumentException();
         }
         this.numSunflower = sunflowerNum;
+
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -112,6 +141,8 @@ public class GreenhouseImpl implements Greenhouse {
             throw new IllegalArgumentException();
         }
         this.numLily = lilyNum;
+
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -120,8 +151,11 @@ public class GreenhouseImpl implements Greenhouse {
             throw new IllegalArgumentException();
         }
         this.numGenericPT = genericPTNum;
+
+        this.updateGreenHouseImpl();
     }
 
+    //getter fiori
     @Override
     public int getRoseNum() {
         return this.numRose;
@@ -147,5 +181,14 @@ public class GreenhouseImpl implements Greenhouse {
         return this.numGenericPT;
     }
 
+    /**
+     * ATTENZIONE, metodo preferibile: setAllFlowerNum.
+     * il metodo non dice quali fiori piantare quindi non è utile se non per controlli rapidi sul numero totale
+     * il numero totale verrà sovrascritto al prossimo cambiamento della serra
+     */
+    @Override
+    public void setNumFlowers(final int numFlowers) {
+        this.numFlowers = numFlowers;
+    }
 
 }
