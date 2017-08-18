@@ -1,8 +1,11 @@
 package controller;
 
+import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -11,8 +14,6 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
-
-import com.google.common.base.FinalizablePhantomReference;
 
 import view.GreenhouseView;
 import view.IconsConfiguration;
@@ -27,10 +28,10 @@ import view.View;
 public final class MainControllerImpl implements MainController {
 
 
-    private static final  String MAIN_DIRECTORY = System.getProperty("user.home") 
+    private static final String MAIN_DIRECTORY = System.getProperty("user.home") 
                                                 + System.getProperty("file.separator")
                                                 + ".thebloomingflorist";
-    private static final  List<String> CONF_FILES = Arrays.asList("planting.dat", 
+    private static final List<String> CONF_FILES = Arrays.asList("planting.dat", 
                                                                   "employee.dat");
 
     private static final  MainController SINGLETON = new MainControllerImpl();
@@ -51,11 +52,13 @@ public final class MainControllerImpl implements MainController {
         //final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
         this.frame.addTab((JPanel) greenhouseView, "Greenhouse", new ImageIcon("res/the_blooming_florist.png"));
 
+
         //final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", new ImageIcon("res/the_blooming_florist.png"));
 
         //final Icon imgInfo = IconsConfiguration.getIcons().getInfoIcon().get();
         this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", new ImageIcon("res/the_blooming_florist.png"));
+
     }
 
     /**
@@ -65,9 +68,9 @@ public final class MainControllerImpl implements MainController {
     private static void createMainFolder() {
         File directory = new File(MAIN_DIRECTORY);
         if (directory.exists()) {
-            System.out.println("Directory already exists ...");
+            System.out.println("Directory already exists");
         } else {
-            System.out.println("Directory not exists, creating ...");
+            System.out.println("Directory not exists, creating");
             boolean success = directory.mkdir();
             if (success) {
                 System.out.println("Successfully created new directory");
@@ -90,8 +93,9 @@ public final class MainControllerImpl implements MainController {
             if (!Files.exists(Paths.get(path))) {
                 try {
                     IOUtils.copy(this.getClass().getResourceAsStream("/" + s), new FileOutputStream(path));
+                    System.out.println(s + " created");
                 } catch (final NullPointerException exc) {
-                    System.out.println(s + "not found");
+                    System.out.println(s + " not found");
                 }
             }
         }

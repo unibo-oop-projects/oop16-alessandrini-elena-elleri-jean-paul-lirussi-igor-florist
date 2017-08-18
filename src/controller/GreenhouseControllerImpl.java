@@ -55,6 +55,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         PlantingManagerImpl model = null;
         try {
             model = load();
+            //da errore solo la prima volta
             System.out.println("planting.dat was loaded");
         } catch (final IOException | ClassNotFoundException e) {
             System.out.println("planting.dat can't be loaded");
@@ -127,13 +128,14 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void update() {
+        //TODO togli commenti quando Igor corregge getGreenhouse()
         this.lastGreenhouseStatus.clear();
-        final List<PlantImpl> slots = this.greenhouse.getGreenHouse();
+        final List<PlantImpl> slots = null;/*this.greenhouse.getGreenHouse();
         for (PlantImpl b : slots) {
             final boolean state = this.plantingM.isPlantingAvaiable(b, this.from, this.to);
             this.view.changeStatusColor(slots.indexOf(b), state);
             this.lastGreenhouseStatus.add(state);
-        }
+        }*/
     }
 
     @Override
