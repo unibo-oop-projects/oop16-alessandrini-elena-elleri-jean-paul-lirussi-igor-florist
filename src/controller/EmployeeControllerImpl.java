@@ -7,12 +7,12 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import model.Employee;
 import model .EmployeeManager;
@@ -44,16 +44,9 @@ public final class EmployeeControllerImpl implements EmployeeController {
      */
     public EmployeeControllerImpl() {
         this.employeeM = new EmployeeManagerImpl();
-        //TODO correggi errore di prossima riga al primo avvio
-        final Employee emp = new Employee("aaaa", "aaaa", "aaaa", "aaaa", "aaaa", "1223", "wekjfn@kwjenf.efe");
-
         this.employeeM.setAll(this.load());
-        this.employeeM.add(emp);
-        store();
-        this.view.rebuildTable(getEmployeeTable());
-        
-        
-        this.view = new EmployeesViewImpl(this, this.getEmployeeTable());
+        System.out.println(this.employeeM.getAll());
+        this.view = new EmployeesViewImpl(this, null);
         this.select = Optional.empty();
     }
 
@@ -95,7 +88,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
                 new BufferedOutputStream(new FileOutputStream(path)))) {
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
-            //this.view.showError(this.view, "employee.dat not found");
+            this.view.showError(this.view, "employee.dat not found");
         }
     }
 
@@ -112,7 +105,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
             System.out.println("Successfuly loaded employee.dat");
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            //this.view.showError(this.view, "employee.dat not found");
+            this.view.showError(this.view, "employee.dat not found");
         }
         return set;
     }
@@ -172,16 +165,27 @@ public final class EmployeeControllerImpl implements EmployeeController {
 
     @Override
     public List<Employee> getAllEmployee() {
-        return this.employeeM.getAll().stream().collect(Collectors.toList());
+        System.out.println("Debug String number -> 2");
+        final List<Employee> list = new ArrayList<>();
+        //System.out.println(employeeM.getAll().toString());
+        for (Employee e : employeeM.getAll()) {
+            System.out.println("added " + e.toString());
+            list.add(e);
+        }
+        return list;
     }
 
     @Override
     public Object[][] getEmployeeTable() {
         final List<Employee> list = this.getAllEmployee();
+        //System.out.println("" + list.toString());
         final Object[][] table = new Object[list.size()][numCol];
+        //System.out.println(list.size());
+        //System.out.println(table.toString());
 
         for (int i = 0; i < list.size(); i++) {
             final Employee e = list.get(i);
+            System.out.println(list.get(i));
             System.out.println("" + e.toString());
             table[i][0] = e.getName();
             table[i][1] = e.getSurname();
@@ -191,9 +195,9 @@ public final class EmployeeControllerImpl implements EmployeeController {
             table[i][5] = e.getPhonenumber();
             table[i][6] = e.getMail();
         }
-        //TODO non riesce a richiamare i metodi getName e altri
+
         //table[0][0] = list.get(0).getName();
-        return table;
+        return (Object[][]) table;
     }
 
     /**

@@ -1,11 +1,9 @@
 package controller;
 
-import java.io.BufferedInputStream;
+import java.awt.Image;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -16,7 +14,6 @@ import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
 
 import view.GreenhouseView;
-import view.IconsConfiguration;
 import view.MainTabbedPaneImpl;
 import view.View;
 
@@ -50,14 +47,16 @@ public final class MainControllerImpl implements MainController {
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
         //final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
-        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", new ImageIcon("res/the_blooming_florist.png"));
+        ImageIcon greenhouseIcon = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
+        this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseIcon);
 
-
+        ImageIcon employeesIcon = new ImageIcon(new ImageIcon("res/employees.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
         //final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
-        this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", new ImageIcon("res/the_blooming_florist.png"));
+        this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeesIcon);
 
+        ImageIcon infoIcon = new ImageIcon(new ImageIcon("res/info.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
         //final Icon imgInfo = IconsConfiguration.getIcons().getInfoIcon().get();
-        this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", new ImageIcon("res/the_blooming_florist.png"));
+        this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", infoIcon);
 
     }
 
