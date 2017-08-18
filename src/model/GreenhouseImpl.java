@@ -46,7 +46,7 @@ public class GreenhouseImpl implements Greenhouse {
      */
     @Override
     public boolean isEmpty() {
-        this.updateTotalFlowersNum();
+        this.updateGreenHouseImpl();
         if (this.getNumFlowers() < 0) {
             throw new IllegalArgumentException();
         }
@@ -85,8 +85,8 @@ public class GreenhouseImpl implements Greenhouse {
 
     @Override
     public List<PlantImpl> getGreenHouse() {
-        // ritorna list of plant
-        return this.listapiante; //errore finchè non lo inizializzo
+        // returns list of plant
+        return this.listapiante;
     }
 
     @Override
