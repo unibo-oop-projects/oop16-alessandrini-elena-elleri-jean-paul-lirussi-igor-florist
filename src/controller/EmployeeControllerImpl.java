@@ -44,7 +44,15 @@ public final class EmployeeControllerImpl implements EmployeeController {
      */
     public EmployeeControllerImpl() {
         this.employeeM = new EmployeeManagerImpl();
+        //TODO correggi errore di prossima riga al primo avvio
+        final Employee emp = new Employee("aaaa", "aaaa", "aaaa", "aaaa", "aaaa", "1223", "wekjfn@kwjenf.efe");
+
         this.employeeM.setAll(this.load());
+        this.employeeM.add(emp);
+        store();
+        this.view.rebuildTable(getEmployeeTable());
+        
+        
         this.view = new EmployeesViewImpl(this, this.getEmployeeTable());
         this.select = Optional.empty();
     }
@@ -87,7 +95,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
                 new BufferedOutputStream(new FileOutputStream(path)))) {
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
-            this.view.showError(this.view, "employee.dat not found");
+            //this.view.showError(this.view, "employee.dat not found");
         }
     }
 
@@ -174,6 +182,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
 
         for (int i = 0; i < list.size(); i++) {
             final Employee e = list.get(i);
+            System.out.println("" + e.toString());
             table[i][0] = e.getName();
             table[i][1] = e.getSurname();
             table[i][2] = e.getEmpCode();
@@ -182,6 +191,8 @@ public final class EmployeeControllerImpl implements EmployeeController {
             table[i][5] = e.getPhonenumber();
             table[i][6] = e.getMail();
         }
+        //TODO non riesce a richiamare i metodi getName e altri
+        //table[0][0] = list.get(0).getName();
         return table;
     }
 

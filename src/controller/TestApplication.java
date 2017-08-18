@@ -15,7 +15,6 @@ public final class TestApplication {
      *            The {@link Exception} will be managed in the code.
      */
     public static void main(final String[] args) throws Exception {
-        
         MainControllerImpl.getSingleton().startApp();
     }
 }

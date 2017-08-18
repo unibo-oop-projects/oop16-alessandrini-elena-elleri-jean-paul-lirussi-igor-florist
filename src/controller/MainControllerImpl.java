@@ -52,14 +52,13 @@ public final class MainControllerImpl implements MainController {
         //final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
         this.frame.addTab((JPanel) greenhouseView, "Greenhouse", new ImageIcon("res/the_blooming_florist.png"));
 
-        
-        /*
+
         //final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", new ImageIcon("res/the_blooming_florist.png"));
 
         //final Icon imgInfo = IconsConfiguration.getIcons().getInfoIcon().get();
         this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", new ImageIcon("res/the_blooming_florist.png"));
-*/
+
     }
 
     /**
@@ -93,8 +92,7 @@ public final class MainControllerImpl implements MainController {
             final String path = MAIN_DIRECTORY + System.getProperty("file.separator") + s;
             if (!Files.exists(Paths.get(path))) {
                 try {
-                    InputStream input = this.getClass().getResourceAsStream("/" + s);
-                    IOUtils.copy(input, new FileOutputStream(path));
+                    IOUtils.copy(this.getClass().getResourceAsStream("/" + s), new FileOutputStream(path));
                     System.out.println(s + " created");
                 } catch (final NullPointerException exc) {
                     System.out.println(s + " not found");
