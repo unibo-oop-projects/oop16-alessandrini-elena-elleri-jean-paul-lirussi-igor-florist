@@ -193,11 +193,17 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
 
     }
 
-
+    /**
+     * method used to hide the frame.
+     */
     public void close() {
         this.setVisible(false);
     }
-
+    /**
+     * sets the controller used as a parameter.
+     * @param controller
+     *                  the controller itself
+     */
     public void setController(final PlantingGeneratorControllerImpl controller) {
         this.controller = controller;
     }
@@ -209,7 +215,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
 
     @Override
     public void init() {
-        this.confirm.setEnabled(false);
+        //this.confirm.setEnabled(false);
         this.setVisible(true);
     }
 

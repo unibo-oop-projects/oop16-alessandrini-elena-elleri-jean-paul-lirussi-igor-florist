@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.List;
 import java.awt.Panel;
@@ -18,64 +19,78 @@ import javax.swing.JScrollPane;
 import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
 
+import controller.GreenhouseControllerImpl;
+
 //import controller.GreenhouseControllerImpl;
 
 //import model.GreenhouseControllerImpl;
+/**
+ * View used to easily access to a list of plants that have to
+ * be picked today and allows to pick them.
+ */
+public class ToBePickedView extends JFrame {
 
-public class ToBePickedView extends JFrame{
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 7529931410458800694L;
-	private JScrollPane scrollPane;
-	private JPanel plants = new JPanel();
-	//private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
-	private ArrayList<JToggleButton> plantsBtns;
-	private ButtonGroup flowersBtnGroup; 
+    private static final long serialVersionUID = 7529931410458800694L;
+    private JScrollPane scrollPane;
+    private JPanel plants = new JPanel();
+    private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
+    private ArrayList<JToggleButton> plantsBtns;
+    private ButtonGroup flowersBtnGroup; 
+    /**
+     * 
+     */
+    public ToBePickedView() {
+        JPanel content = new JPanel();
+        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        content.setBorder(new TitledBorder("Plants to pick today"));
+        content.setBackground(Colors.getBackgroundColor());
+        JPanel textPnl = new JPanel();
+        JLabel text = new JLabel("These are the plants that have to be picked today");
+        textPnl.add(text);
+        textPnl.setBackground(Colors.getBackgroundColor());
+        JPanel pickBtn = new JPanel(new BorderLayout());
+        pickBtn.setBackground(Colors.getBackgroundColor());
+        JButton pickAll = new JButton("Pick All");
+        pickAll.setBackground(Colors.getDarkGreen());
+        pickBtn.add(pickAll);
+        pickBtn.setMaximumSize(new Dimension(Integer.MAX_VALUE, pickBtn.getMinimumSize().height));
 
-	public ToBePickedView() {
-		JPanel content = new JPanel();
-		content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
-		content.setBorder(new TitledBorder("Plants to pick today"));
-		content.setBackground(Colors.getBackgroundColor());
-		JLabel text = new JLabel("These are the plants that have to be picked today");
-		text.setBackground(Colors.getBackgroundColor());
-		JButton pickAll = new JButton("Pick All");
-		pickAll.setBackground(Colors.getDarkGreen());
-		content.add(text);
-		content.add(plants);
-		content.add(pickAll);
-		//pickAll.addActionListener(l -> this.controller.clearAll());
-		
-		this.scrollPane = new JScrollPane(this.plants);
-		this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
-		/*
-		//create button and add info of the plant to the button
-		Stream.of(this.controller.getPlantsToPickToday()).foreach(e->{
-				 JToggleButton btn = null;
-				 btn.setLayout(new BorderLayout());
-				 btn.setIcon(getPlantIcon(e));
-				 btn.setText(e);
-		});
-		//create button group of plants
-		this.plantsBtns.forEach(b -> {
-			flowersBtnGroup.add(b);
-		});
-		//set plant status color		
-		for(JToggleButton btn : plantsBtns){
-			this.plants.add(btn);
-		}
-		
-		this.plants.add(scrollPane, BorderLayout.NORTH);
-		this.setBackground(Colors.getGreenhouseColor());
-		*/
-		this.setContentPane(content);
-		this.pack();
-		this.setVisible(false);
-	}
+        content.add(textPnl);
+        content.add(plants);
+        content.add(pickBtn);
+        pickAll.addActionListener(l -> this.controller.clearAll());
+
+        this.scrollPane = new JScrollPane(this.plants);
+        this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
+        /*
+        this.controller.getPlantsToPickToday().forEach(e -> {
+            JToggleButton btn = new JToggleButton();
+            btn.setLayout(new BorderLayout());
+            //btn.setIcon(getPlantIcon(e));
+            btn.setText(e);
+            this.plantsBtns.add(btn);
+       });
+       */
+        //create button group of plants
+        this.plantsBtns.forEach(b -> {
+            flowersBtnGroup.add(b);
+        });
+        //set plant status color
+        for (JToggleButton btn : plantsBtns) {
+            this.plants.add(btn);
+        }
+
+        this.plants.add(scrollPane, BorderLayout.NORTH);
+        this.setBackground(Colors.getGreenhouseColor());
+
+        this.setContentPane(content);
+        this.pack();
+        this.setVisible(false);
+        }
+
 	/*
-	public ImageIcon getPlantIcon(PlantImpl plant){
-		
+    public ImageIcon getPlantIcon(PlantImpl plant){
+
 		switch (plant.getName()) {
 		case "Rose":
 			ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(70, 70, Image.SCALE_DEFAULT));
