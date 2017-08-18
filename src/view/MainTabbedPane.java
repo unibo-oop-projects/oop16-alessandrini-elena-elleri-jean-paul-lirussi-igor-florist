@@ -1,6 +1,5 @@
 package view;
 
-import java.awt.Component;
 import javax.swing.Icon;
 import javax.swing.JPanel;
 
