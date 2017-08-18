@@ -60,7 +60,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         } catch (final IOException | ClassNotFoundException e) {
             System.out.println("planting.dat can't be loaded");
         }
-        this.view = new GreenhouseViewImpl();
+        this.view = new GreenhouseViewImpl(this);
         this.plantingM = Optional.ofNullable(model).orElse(new PlantingManagerImpl());
         this.lastGreenhouseStatus = new ArrayList<>();
         this.select = Optional.empty();

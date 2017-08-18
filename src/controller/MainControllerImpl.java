@@ -95,7 +95,7 @@ public final class MainControllerImpl implements MainController {
             final String path = MAIN_DIRECTORY + System.getProperty("file.separator") + s;
             if (!Files.exists(Paths.get(path))) {
                 try {
-                    InputStream input = this.getClass().getResourceAsStream("/" + s);
+                    InputStream input = null; //this.getClass().getResourceAsStream("/" + s);
                     IOUtils.copy(input, new FileOutputStream(path));
                     System.out.println(s + " created");
                 } catch (final NullPointerException exc) {
