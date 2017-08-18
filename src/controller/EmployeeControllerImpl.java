@@ -86,6 +86,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     private void store() {
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(path)))) {
+            System.out.println("this.employeeM.getAll()" + this.employeeM.getAll());
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
             this.view.showError(this.view, "employee.dat not found");
@@ -115,16 +116,6 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @Override
     public void addEmployee(final Map<EmployeeInfo, String> empl) {
         try {
-
-            //TODO guarda se funziona
-            final String name = "aa";
-            final String surname = "aa";
-            final String fiscalCode = "AAASSS55DFFFRRR6";
-            final String city = "aa";
-            final String address = "aa";
-            final String phoneNum = "1231231232";
-            final String mail = "aaaaa@gmail.com";
-/*
             final String name = empl.get(EmployeeInfo.NAME);
             final String surname = empl.get(EmployeeInfo.SURNAME);
             final String fiscalCode = empl.get(EmployeeInfo.FISCALCODE);
@@ -132,7 +123,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
             final String address = empl.get(EmployeeInfo.ADDRESS);
             final String phoneNum = empl.get(EmployeeInfo.PHONENUM);
             final String mail = empl.get(EmployeeInfo.MAIL);
-*/
+
             final Employee emp = new Employee(name,
                     surname, fiscalCode, city, address, phoneNum, mail);
 
