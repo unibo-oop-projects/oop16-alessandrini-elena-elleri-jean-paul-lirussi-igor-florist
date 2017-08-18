@@ -6,6 +6,7 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -40,11 +41,11 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private static final long serialVersionUID = 6568500909251069681L;
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final int DIMENSION = 70;
-    private List<JToggleButton> plantsBtns; //list of buttons representing the flowers in the greenhouse
-    private ButtonGroup flowersBtnGroup;
-    private JPanel scrollPnl;
+    private List<JToggleButton> plantsBtns = new ArrayList<>(); //list of buttons representing the flowers in the greenhouse
+    private ButtonGroup flowersBtnGroup = new ButtonGroup();
+    private JPanel scrollPnl = new JPanel();
     private final JScrollPane scrollPane;
-    private JPanel plants;
+    private JPanel plants = new JPanel();
     private ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
     private JPanel greenhouse;
     private JButton addPlant;
@@ -54,9 +55,12 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private ToBePickedView toBePickedFrame = new ToBePickedView();
     /**
      * builder.
+     * @param ctrl
+     *              controller
      */
-    public GreenhouseViewImpl(GreenhouseControllerImpl ctrl) {
+    public GreenhouseViewImpl(final GreenhouseControllerImpl ctrl) {
         this.controller = ctrl;
+
         //panel to show greenhouse status
         JPanel showGH = new JPanel(new BorderLayout());
         showGH.setBorder(new TitledBorder("Show Greenhouse"));
@@ -72,7 +76,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //button to update view
         JPanel updatePnl = new JPanel();
         JButton update = new JButton("Update View");
-        //update.addActionListener(l -> this.controller.update());
+        update.addActionListener(l -> this.controller.update());
         update.setBackground(Colors.getDarkGreen());
         updatePnl.add(update);
         updatePnl.setBackground(Colors.getBackgroundColor());
@@ -118,45 +122,43 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
         //create scrollpane to add plants
         this.scrollPane = new JScrollPane(plants);
-        this.plants = new JPanel();
         this.plants.setLayout(new BoxLayout(plants, BoxLayout.Y_AXIS));
         //create button and add info of the plant to the button
-        /*
-        Stream.of(this.controller.getAllPlant()).forEach(e -> {
-             JToggleButton btn = null;
+
+        this.controller.getAllPlantAsString().forEach(e -> {
+             JToggleButton btn = new JToggleButton();
              btn.setLayout(new BorderLayout());
-             btn.setIcon(getPlantIcon(e));
+             //btn.setIcon(getPlantIcon(e));
              btn.setText(e);
+             this.plantsBtns.add(btn);
         });
+
         //create button group of plants
-         * 
-         */
-        /*
         this.plantsBtns.forEach(b -> {
             this.flowersBtnGroup.add(b);
         });
+
         //set plant status color
-        
         for (JToggleButton btn : plantsBtns) {
-            if (btn.getText() == "Empty space ") {
+            if (btn.getText().equals("Empty space ")) {
                 btn.setBackground(Colors.getFreeStatusColor());
                 }
-                else {
+            else {
                 btn.setBackground(Colors.getPlantedStatusColor());
                 }
            // btn.addMouseListener(this.controller.selectPlant());
             this.plants.add(btn);
         }
-        
+
         this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
         this.greenhouse.add(scrollPnl);
         this.greenhouse.setBorder(new TitledBorder("Greenhouse"));
         this.greenhouse.setBackground(Colors.getGreenhouseColor());
-*/
+
         this.setLayout(new BorderLayout());
 
         this.add(cPanel, BorderLayout.WEST);
-        //this.add(greenhouse, BorderLayout.CENTER);
+        this.add(greenhouse, BorderLayout.CENTER);
 
     }
 
