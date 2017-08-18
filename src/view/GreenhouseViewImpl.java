@@ -19,12 +19,15 @@ import javax.swing.JScrollPane;
 import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
 
-import com.google.common.base.FinalizablePhantomReference;
 import com.toedter.calendar.JCalendar;
 
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
+/*
+import controller.EmployeeControllerImpl;
+import controller.GreenhouseControllerImpl;
 import model.PlantImpl;
+*/
 /**
  * main view of the program. Shows the state of the greenhouse.
  *
@@ -37,16 +40,16 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private static final long serialVersionUID = 6568500909251069681L;
     private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
     private static final int DIMENSION = 70;
-    private final List<JToggleButton> plantsBtns; //list of buttons representing the flowers in the greenhouse
-    private final ButtonGroup flowersBtnGroup;
+    private List<JToggleButton> plantsBtns; //list of buttons representing the flowers in the greenhouse
+    private ButtonGroup flowersBtnGroup;
     private JPanel scrollPnl;
     private final JScrollPane scrollPane;
-    private final JPanel plants;
+    private JPanel plants;
     private ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
     private JPanel greenhouse;
     private JButton addPlant;
-    private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
-    private EmployeeControllerImpl employeeController = new EmployeeControllerImpl();
+    private GreenhouseControllerImpl controller;
+    private EmployeeControllerImpl employeeController;
     private PlantingGeneratorView addPlantFrame;
     private ToBePickedView toBePickedFrame = new ToBePickedView();
     /**
@@ -68,7 +71,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //button to update view
         JPanel updatePnl = new JPanel();
         JButton update = new JButton("Update View");
-        update.addActionListener(l -> this.controller.update());
+        //update.addActionListener(l -> this.controller.update());
         update.setBackground(Colors.getDarkGreen());
         updatePnl.add(update);
         updatePnl.setBackground(Colors.getBackgroundColor());
@@ -127,10 +130,12 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //create button group of plants
          * 
          */
+        /*
         this.plantsBtns.forEach(b -> {
             this.flowersBtnGroup.add(b);
         });
         //set plant status color
+        
         for (JToggleButton btn : plantsBtns) {
             if (btn.getText() == "Empty space ") {
                 btn.setBackground(Colors.getFreeStatusColor());
@@ -141,15 +146,16 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
            // btn.addMouseListener(this.controller.selectPlant());
             this.plants.add(btn);
         }
+        
         this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
         this.greenhouse.add(scrollPnl);
         this.greenhouse.setBorder(new TitledBorder("Greenhouse"));
         this.greenhouse.setBackground(Colors.getGreenhouseColor());
-
+*/
         this.setLayout(new BorderLayout());
 
         this.add(cPanel, BorderLayout.WEST);
-        this.add(greenhouse, BorderLayout.CENTER);
+        //this.add(greenhouse, BorderLayout.CENTER);
 
     }
 
@@ -173,6 +179,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      * @param plant
      * @return
      */
+    /*
     public ImageIcon getPlantIcon(final PlantImpl plant) {
 
         switch (plant.getName()) {
@@ -194,7 +201,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         }
     }
 
-
+*/
     @Override
     public void init() {
         // TODO Auto-generated method stub
