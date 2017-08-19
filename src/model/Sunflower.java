@@ -12,8 +12,8 @@ public class Sunflower extends PlantImpl {
 
     private static final String NAME = "Sunflower";
     private static final Color COLORE = Color.YELLOW;
-    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-sunflower.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-sunflower.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 

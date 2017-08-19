@@ -9,6 +9,11 @@ import java.util.regex.Pattern;
 public class Employee extends PersonaImpl {
 
     /**
+     * UID generated.
+     */
+    private static final long serialVersionUID = -1880579353589128183L;
+
+    /**
      * duties of employee.
      */
     public enum Duty {

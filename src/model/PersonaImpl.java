@@ -1,13 +1,18 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.regex.Pattern;
 
 /**
  * class for people, is abstract.
  */
-public abstract class PersonaImpl implements Persona {
+public abstract class PersonaImpl implements Persona, Serializable {
 
+    /**
+     * UID generated.
+     */
+    private static final long serialVersionUID = -4757097905335002020L;
     private final String name;
     private final String surname;
     private final String fc;
