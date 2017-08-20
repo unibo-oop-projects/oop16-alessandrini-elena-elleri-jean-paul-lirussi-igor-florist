@@ -106,7 +106,6 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
             this.addPlantFrame.setVisible(true);
         });
         this.addPlant.setBackground(Colors.getDarkGreen());
-        this.addPlant.setEnabled(false);
 
         manage.add(info3);
         manage.add(addPlant);
@@ -134,9 +133,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
            });
         } catch (NullPointerException e2) {
             System.out.println("NullPointerException GreenhouseView");
-            JToggleButton btn = new JToggleButton();
-            btn.setText("Empty space ");
-            this.plantsBtns.add(btn);
+            JLabel text = new JLabel("The greenhouse is empty");
+            scrollPnl.add(text);
+           // this.plantsBtns.add(btn);
         }
 
 
