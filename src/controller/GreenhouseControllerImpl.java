@@ -17,6 +17,7 @@ import java.util.Optional;
 
 import model.Employee;
 import model.Greenhouse;
+import model.Pair;
 import model.Plant;
 import model.PlantImpl;
 import model.Planting;
@@ -41,22 +42,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             + System.getProperty("file.separator")
             + "planting.dat";
 
-    /*
-    static {
-        PlantingManagerImpl toWrite = new PlantingManagerImpl();
-        Rose rose1 = new Rose();
-        Employee empl1 = new Employee("Pippo", "Pluto", "ASDFGH56JKLEUR7T", "qui", "quo", "336545874", "qua@gmail.com");
-        PlantingImpl planting1 = new PlantingImpl(rose1, empl1, LocalDate.now(), LocalDate.now());
-
-        toWrite.addPlanting(rose1, planting1);
-        try {
-            store(toWrite);
-        } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-    }
-*/
 
     private static final GreenhouseController SINGLETON = new GreenhouseControllerImpl();
 
@@ -76,7 +61,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         PlantingManagerImpl model = null;
         try {
             model = load();
-            //da errore solo la prima volta
             System.out.println("planting.dat was loaded");
         } catch (final IOException | ClassNotFoundException e) {
             System.out.println("planting.dat can't be loaded");
@@ -103,9 +87,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
-    
-    
-    
     /**
      * This method store the {@link PlantingManager} passed on planting.dat file
      * 
@@ -218,8 +199,8 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
         for (PlantingImpl e : list) {
             plant = e.getPlant();
-            from = dates.getX();
-            to = dates.getY();
+            from = dates.getFirst();
+            to = dates.getSecond();
             out.add("" + plant.getName() + ", planted: " + from 
                     + ", to pick: " + to);
         }

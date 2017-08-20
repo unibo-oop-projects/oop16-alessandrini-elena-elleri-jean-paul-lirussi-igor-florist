@@ -46,7 +46,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
         this.employeeM = new EmployeeManagerImpl();
         this.employeeM.setAll(this.load());
         System.out.println(this.employeeM.getAll());
-        this.view = new EmployeesViewImpl(this, null);
+        this.view = new EmployeesViewImpl(this, getEmployeeTable());
         this.select = Optional.empty();
     }
 
@@ -159,15 +159,15 @@ public final class EmployeeControllerImpl implements EmployeeController {
         if (this.checkFields(empl)) {
             this.addEmployee(empl);
         } else {
-            this.view.showMessage(this.view, "Something went wrong");
+            System.out.println("Error in EmployeeControllerImpl");
         }
     }
 
     @Override
     public List<Employee> getAllEmployee() {
-        System.out.println("Debug String number -> 2");
+        System.out.println("getAllEmployee - EmployeeControllerImpl");
         final List<Employee> list = new ArrayList<>();
-        //System.out.println(employeeM.getAll().toString());
+        System.out.println("Print all Employee " + employeeM.getAll().toString());
         for (Employee e : employeeM.getAll()) {
             System.out.println("added " + e.toString());
             list.add(e);
@@ -189,14 +189,12 @@ public final class EmployeeControllerImpl implements EmployeeController {
             System.out.println("" + e.toString());
             table[i][0] = e.getName();
             table[i][1] = e.getSurname();
-            table[i][2] = e.getEmpCode();
+            table[i][2] = e.getFc();
             table[i][3] = e.getCity();
             table[i][4] = e.getAddress();
             table[i][5] = e.getPhonenumber();
             table[i][6] = e.getMail();
         }
-
-        //table[0][0] = list.get(0).getName();
         return (Object[][]) table;
     }
 

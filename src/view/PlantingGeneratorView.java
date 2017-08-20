@@ -6,6 +6,7 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.List;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Optional;
@@ -26,9 +27,16 @@ import javax.swing.table.DefaultTableModel;
 import com.google.common.base.FinalizablePhantomReference;
 import com.toedter.calendar.JCalendar;
 
+import controller.DateUtility;
 import controller.EmployeeControllerImpl;
 import controller.PlantingGeneratorControllerImpl;
+import model.GenericPT;
+import model.Lily;
 import model.PlantImpl;
+import model.PlantingImpl;
+import model.Rose;
+import model.Sunflower;
+import model.Tulip;
 /**
  * view used to add a plant to the greenhouse.
  */
@@ -54,7 +62,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
      * 
      * @param employee
      */
-    public PlantingGeneratorView(final PlantImpl plant, final Object[][] employee) {
+    public PlantingGeneratorView(final Object[][] employee) {
         //panel to select type of plant
         JPanel selectType = new JPanel();
         selectType.setBorder(new TitledBorder("Select type of plant:"));
@@ -66,6 +74,10 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         sunflowerBtn.setIcon(sunflowerIcn);
         sunflowerBtn.setText("Sunflower");
         sunflowerBtn.setBackground(Colors.getDarkGreen());
+        sunflowerBtn.addActionListener(l -> {
+            PlantImpl sunflower = new Sunflower();
+            this.controller.updatePlant(sunflower);
+        });
 
         ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
@@ -73,6 +85,10 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         roseBtn.setIcon(roseIcn);
         roseBtn.setText("Rose");
         roseBtn.setBackground(Colors.getDarkGreen());
+        roseBtn.addActionListener(l -> {
+            PlantImpl rose = new Rose();
+            this.controller.updatePlant(rose);
+        });
 
         ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
@@ -80,6 +96,10 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         lilyBtn.setIcon(lilyIcn);
         lilyBtn.setText("Lily");
         lilyBtn.setBackground(Colors.getDarkGreen());
+        lilyBtn.addActionListener(l -> {
+            PlantImpl lily = new Lily();
+            this.controller.updatePlant(lily);
+        });
 
         ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
@@ -87,6 +107,10 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         tulipBtn.setIcon(tulipIcn);
         tulipBtn.setText("Tulip");
         tulipBtn.setBackground(Colors.getDarkGreen());
+        tulipBtn.addActionListener(l -> {
+            PlantImpl tulip = new Tulip();
+            this.controller.updatePlant(tulip);
+        });
 
         ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
@@ -94,6 +118,10 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         genericBtn.setIcon(genericIcn);
         genericBtn.setText("Generic");
         genericBtn.setBackground(Colors.getDarkGreen());
+        genericBtn.addActionListener(l -> {
+            PlantImpl generic = new GenericPT();
+            this.controller.updatePlant(generic);
+        });
 
         //create a buttongroup containing previous buttons
         selectBtn.add(roseBtn);
@@ -106,7 +134,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         });
 
         for (JToggleButton btn : selectBtn) {
-            btn.addActionListener(l -> this.controller.updatePlant(plant));
             selectType.add(btn);
         }
 
@@ -116,6 +143,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         JPanel chooseDate = new JPanel();
         chooseDate.setBorder(new TitledBorder("Choose date to pick it up:"));
         JCalendar calendar = new JCalendar();
+        calendar.addPropertyChangeListener(l -> this.controller.updateDates(LocalDate.now(), DateUtility.convert(calendar.getDate())));
         chooseDate.add(calendar);
         chooseDate.setBackground(Colors.getBackgroundColor());
 
@@ -126,6 +154,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         selectEmpl.add(employeePnl, BorderLayout.NORTH);
         selectEmpl.setBackground(Colors.getBackgroundColor());
         selectEmpl.setMaximumSize(new Dimension(Integer.MAX_VALUE, selectEmpl.getMinimumSize().height));
+        this.rebuildTable(employee);
 
         //button to confirm or cancel
         JPanel addplant = new JPanel(new GridLayout(1, 2));
@@ -154,7 +183,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         this.pack();
         this.setResizable(false);
         this.setVisible(true);
-        this.rebuildTable(employee);
 
     }
 
@@ -175,6 +203,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         this.employeeTable.getSelectionModel().addListSelectionListener(e -> {
             final int row = this.employeeTable.convertRowIndexToModel(this.employeeTable.getSelectedRow());
             this.employeeController.selectEmployee(row);
+            this.controller.updateEmployee(row);
             this.tableScroll.setViewportView(this.employeeTable);
 
         });
