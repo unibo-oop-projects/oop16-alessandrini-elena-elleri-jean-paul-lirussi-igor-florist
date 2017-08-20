@@ -1,9 +1,6 @@
 package controller;
 
-import java.sql.Date;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.FormatStyle;
 import java.util.List;
 import java.util.Optional;
 
@@ -11,9 +8,7 @@ import model.Employee;
 import model.Plant;
 import view.PlantingGeneratorView;
 import model.PlantImpl;
-import model.Planting;
 import model.PlantingImpl;
-import model.Rose;
 
 /**
  * This class implements {@link PlantingGeneratorController}.
@@ -50,9 +45,6 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
         Object[][] table = EmployeeControllerImpl.getInstance().getEmployeeTable();
-        final String stringFrom = this.from.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
-        final String stringTo = this.from.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
-
         // make all that i do effectives on {@link PlantingGeneratorView}
         this.view = new PlantingGeneratorView(table);
         this.view.setController(this);
