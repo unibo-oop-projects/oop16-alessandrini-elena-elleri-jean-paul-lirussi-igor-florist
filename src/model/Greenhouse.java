@@ -15,7 +15,7 @@ public interface Greenhouse {
 
 
     /**
-     * sets the number of flowers.
+     * sets the total number of flowers.
      * ATTENZIONE a usarlo!!!
      * preferibile settare i signoli fiori con setAllFlowerNum
      * e poi fare la update!

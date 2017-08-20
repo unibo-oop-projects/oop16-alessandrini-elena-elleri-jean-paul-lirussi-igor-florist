@@ -10,6 +10,10 @@ import java.time.LocalDate;
  */
 public class Client extends PersonaImpl {
 
+    /**
+     * UID generated.
+     */
+    private static final long serialVersionUID = -1265957645652742591L;
     private int clientCode;
 
     /**

@@ -1,9 +1,13 @@
 package controller;
 
 import java.awt.Image;
+import java.io.BufferedInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.ObjectInputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -91,7 +95,8 @@ public final class MainControllerImpl implements MainController {
             final String path = MAIN_DIRECTORY + System.getProperty("file.separator") + s;
             if (!Files.exists(Paths.get(path))) {
                 try {
-                    IOUtils.copy(this.getClass().getResourceAsStream("/" + s), new FileOutputStream(path));
+                    InputStream input = null; //this.getClass().getResourceAsStream("/" + s);
+                    IOUtils.copy(input, new FileOutputStream(path));
                     System.out.println(s + " created");
                 } catch (final NullPointerException exc) {
                     System.out.println(s + " not found");

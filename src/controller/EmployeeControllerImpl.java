@@ -86,6 +86,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     private void store() {
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(path)))) {
+            System.out.println("this.employeeM.getAll()" + this.employeeM.getAll());
             out.writeObject(this.employeeM.getAll());
         } catch (IOException e) {
             this.view.showError(this.view, "employee.dat not found");
@@ -105,7 +106,8 @@ public final class EmployeeControllerImpl implements EmployeeController {
             System.out.println("Successfuly loaded employee.dat");
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
-            this.view.showError(this.view, "employee.dat not found");
+            System.out.println("employee.dat cant't be loaded");
+            //this.view.showError(this.view, "employee.dat not found");
         }
         return set;
     }
@@ -114,8 +116,6 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @Override
     public void addEmployee(final Map<EmployeeInfo, String> empl) {
         try {
-
-
             final String name = empl.get(EmployeeInfo.NAME);
             final String surname = empl.get(EmployeeInfo.SURNAME);
             final String fiscalCode = empl.get(EmployeeInfo.FISCALCODE);

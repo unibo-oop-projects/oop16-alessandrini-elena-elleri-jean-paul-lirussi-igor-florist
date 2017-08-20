@@ -9,6 +9,11 @@ import java.time.LocalDate;
 public class Guest extends PersonaImpl {
 
     /**
+     * UID generated.
+     */
+    private static final long serialVersionUID = -9175057220080216043L;
+
+    /**
      * 
      * @param name name of guest
      * @param surname surname of guest

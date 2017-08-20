@@ -1,13 +1,18 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 
 /**
  * the planting act.
  */
-public class PlantingImpl implements Planting {
+public class PlantingImpl implements Planting, Serializable {
 
+    /**
+     * UID generated.
+     */
+    private static final long serialVersionUID = -3357855598931634512L;
     private final Plant plant;
     private final Employee emp;
     private final LocalDate start; //periodo in cui pianti la pianta

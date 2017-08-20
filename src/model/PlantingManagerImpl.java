@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.HashMap;
@@ -10,8 +11,12 @@ import java.util.Set;
 /**
  *  the class which manages the plantings for every plant.
  */
-public class PlantingManagerImpl implements PlantingManager {
+public class PlantingManagerImpl implements PlantingManager, Serializable {
 
+    /**
+     * UID generated.
+     */
+    private static final long serialVersionUID = -7483205960031563751L;
     private final Map<PlantImpl, Set<PlantingImpl>> map;
 
     /**
