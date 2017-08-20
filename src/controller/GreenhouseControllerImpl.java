@@ -15,16 +15,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import model.Employee;
 import model.Greenhouse;
 import model.Pair;
 import model.Plant;
 import model.PlantImpl;
-import model.Planting;
 import model.PlantingImpl;
 import model.PlantingManager;
 import model.PlantingManagerImpl;
-import model.Rose;
 import view.GreenhouseView;
 import view.GreenhouseViewImpl;
 import static java.util.stream.Collectors.*;
@@ -106,10 +103,12 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public List<PlantImpl> getAllPlant() {
-        try {
-        return this.greenhouse.getGreenHouse().stream().collect(toList());
-        } catch (final NullPointerException e) {
-            System.out.println("Error in getAllPlant");
+        if (!this.greenhouse.isEmpty()) {
+            try {
+                return this.greenhouse.getGreenHouse().stream().collect(toList());
+            } catch (final NullPointerException e) {
+                System.out.println("Error in getAllPlant");
+            }
         }
         return null;
     }
@@ -147,6 +146,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         } catch (final NullPointerException e) {
             System.out.println("Empty Greenhouse");
         }
+        
     }
 
     @Override
