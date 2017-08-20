@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
@@ -32,8 +33,14 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     }
 
     @Override
-    public boolean addPlanting(final PlantImpl plant, final PlantingImpl planting) {
-        this.map.get(plant).add(planting);
+    public boolean addPlanting(final PlantingImpl planting) {
+        if (map.containsKey(planting.getPlant())) {
+            this.map.get(planting.getPlant()).add(planting);
+        } else {
+            final Set<PlantingImpl> setperpianta = new HashSet<>();
+            setperpianta.add(planting);
+            this.map.put((PlantImpl) planting.getPlant(), setperpianta);
+        }
         return true;
     }
 

@@ -18,11 +18,10 @@ public interface PlantingManager {
 
     /**
      * add a planting.
-     * @param plant the plant which subs the plantings
      * @param planting the new planting
      * @return if it's OK the operation
      */
-    boolean addPlanting(PlantImpl plant, PlantingImpl planting);
+    boolean addPlanting(PlantingImpl planting);
 
     /**
      * remove a planting.
