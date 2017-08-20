@@ -25,6 +25,15 @@ public class GreenhouseImpl implements Greenhouse {
     //costruttore
     GreenhouseImpl() {
         this.listapiante = new ArrayList<>();
+        //piante iniziali
+        this.numFlowers = 1;
+        this.numRose = 1;
+        this.numTulip = 1;
+        this.numSunflower = 1;
+        this.numLily = 1;
+        this.numGenericPT = 1;
+        //update
+        this.updateGreenHouseImpl();
     }
 
     //metodi
@@ -53,6 +62,7 @@ public class GreenhouseImpl implements Greenhouse {
             return this.getNumFlowers() == 0; 
     }
 
+    //gli update private
 
     private boolean updateGreenHouseImpl() {
         this.updateTotalFlowersNum();
@@ -80,8 +90,8 @@ public class GreenhouseImpl implements Greenhouse {
         return true;
     }
 
-    @Override
-    public int updateTotalFlowersNum() {
+
+    private int updateTotalFlowersNum() {
         numFlowers = (numRose + numTulip + numSunflower + numLily + numGenericPT);
         return numFlowers;
     }

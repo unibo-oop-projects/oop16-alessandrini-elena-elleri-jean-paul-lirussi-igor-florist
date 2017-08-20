@@ -83,12 +83,7 @@ public interface Greenhouse {
     void setGenericPTNum(int genericPTNum);
 
 
-    //update
-    /**
-     * 
-     * @return number of total flowers
-     */
-    int updateTotalFlowersNum();
+
 
     //getter fiori
 
