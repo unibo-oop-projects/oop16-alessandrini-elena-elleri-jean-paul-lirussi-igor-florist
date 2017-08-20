@@ -22,7 +22,9 @@ import com.toedter.calendar.JCalendar;
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
 import controller.PlantingGeneratorControllerImpl;
+import model.Plant;
 import model.PlantImpl;
+import model.PlantingImpl;
 
 
 
@@ -56,7 +58,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      */
     public GreenhouseViewImpl(final GreenhouseControllerImpl ctrl) {
         this.controller = ctrl;
-       
+        this.employeeController = EmployeeControllerImpl.getInstance();
         //panel to show greenhouse status
         JPanel showGH = new JPanel(new BorderLayout());
         showGH.setBorder(new TitledBorder("Show Greenhouse"));
@@ -102,8 +104,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         final JLabel info3 = new JLabel("Select a space, then click the button to add a plant.");
         this.addPlant = new JButton("Add Plant");
         this.addPlant.addActionListener(l -> {
-            this.addPlantFrame = new PlantingGeneratorView(employeeController.getEmployeeTable());
-            this.addPlantFrame.setVisible(true);
+            new PlantingGeneratorControllerImpl(null, null, null);
         });
         this.addPlant.setBackground(Colors.getDarkGreen());
 
@@ -121,7 +122,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //create scrollpane to add plants
         this.scrollPane = new JScrollPane(plants);
         this.plants.setLayout(new BoxLayout(plants, BoxLayout.Y_AXIS));
-
+        /*
         //create button and add info of the plant to the button
         try {
             this.controller.getAllPlant().forEach(e -> {
@@ -134,10 +135,10 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         } catch (NullPointerException e2) {
             System.out.println("NullPointerException GreenhouseView");
             JLabel text = new JLabel("The greenhouse is empty");
-            scrollPnl.add(text);
+            plants.add(text);
            // this.plantsBtns.add(btn);
         }
-
+    */
 
         //create button group of plants
         this.plantsBtns.forEach(b -> {
@@ -156,8 +157,8 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
             this.plants.add(btn);
         }
 
-        this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
-        this.greenhouse.add(scrollPnl);
+        //this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
+        this.greenhouse.add(scrollPane);
         this.greenhouse.setBorder(new TitledBorder("Greenhouse"));
         this.greenhouse.setBackground(Colors.getGreenhouseColor());
 
@@ -190,7 +191,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      *          right icon for the plants
      */
 
-    public ImageIcon getPlantIcon(final PlantImpl plant) {
+    public ImageIcon getPlantIcon(final Plant plant) {
 
         switch (plant.getName()) {
         case "Rose":
@@ -216,4 +217,19 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     public void init() {
         // TODO Auto-generated method stub
     }
+    /**
+     * creates the plant button with the given information.
+     * @param plant
+     *              plant with its information
+     */
+    public void createPlantButton(PlantingImpl plant){
+        JToggleButton button = new JToggleButton();
+        button.setLayout(new BorderLayout());
+        button.setIcon(getPlantIcon(plant.getPlant()));
+        button.setText(plant.getPlant().getName() + plant.getPlant().getAge() + plant.getPlant().getBloomigTime() 
+                + plant.getPlant().getCondition() + plant.getPlant().getDate());
+        this.plantsBtns.add(button);
+
+    }
+
 }

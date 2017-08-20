@@ -5,18 +5,13 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.List;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Map;
-import java.util.Optional;
 
 import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -24,7 +19,6 @@ import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
-import com.google.common.base.FinalizablePhantomReference;
 import com.toedter.calendar.JCalendar;
 
 import controller.DateUtility;
@@ -33,7 +27,6 @@ import controller.PlantingGeneratorControllerImpl;
 import model.GenericPT;
 import model.Lily;
 import model.PlantImpl;
-import model.PlantingImpl;
 import model.Rose;
 import model.Sunflower;
 import model.Tulip;
@@ -60,9 +53,12 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
 
     /**
      * 
-     * @param employee
+     * @param ctrl
+     *              controller
      */
-    public PlantingGeneratorView(final Object[][] employee) {
+    public PlantingGeneratorView(PlantingGeneratorControllerImpl ctrl) {
+        this.controller = ctrl;
+        Object[][] table = EmployeeControllerImpl.getInstance().getEmployeeTable();
         //panel to select type of plant
         JPanel selectType = new JPanel();
         selectType.setBorder(new TitledBorder("Select type of plant:"));
@@ -76,7 +72,12 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         sunflowerBtn.setBackground(Colors.getDarkGreen());
         sunflowerBtn.addActionListener(l -> {
             PlantImpl sunflower = new Sunflower();
-            this.controller.updatePlant(sunflower);
+            try {
+                this.controller.updatePlant(sunflower);
+            } catch (NullPointerException e) {
+                System.out.println("NullPointerException selectType");
+            }
+            
         });
 
         ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
@@ -87,7 +88,11 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         roseBtn.setBackground(Colors.getDarkGreen());
         roseBtn.addActionListener(l -> {
             PlantImpl rose = new Rose();
-            this.controller.updatePlant(rose);
+            try {
+                this.controller.updatePlant(rose);
+            } catch (NullPointerException e) {
+                System.out.println("NullPointerException selectType");
+            }
         });
 
         ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
@@ -98,7 +103,11 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         lilyBtn.setBackground(Colors.getDarkGreen());
         lilyBtn.addActionListener(l -> {
             PlantImpl lily = new Lily();
-            this.controller.updatePlant(lily);
+            try {
+                this.controller.updatePlant(lily);
+            } catch (NullPointerException e) {
+                System.out.println("NullPointerException selectType");
+            }
         });
 
         ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
@@ -109,7 +118,11 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         tulipBtn.setBackground(Colors.getDarkGreen());
         tulipBtn.addActionListener(l -> {
             PlantImpl tulip = new Tulip();
-            this.controller.updatePlant(tulip);
+            try {
+                this.controller.updatePlant(tulip);
+            } catch (NullPointerException e) {
+                System.out.println("NullPointerException selectType");
+            }
         });
 
         ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
@@ -120,7 +133,11 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         genericBtn.setBackground(Colors.getDarkGreen());
         genericBtn.addActionListener(l -> {
             PlantImpl generic = new GenericPT();
-            this.controller.updatePlant(generic);
+            try {
+                this.controller.updatePlant(generic);
+            } catch (NullPointerException e) {
+                System.out.println("NullPointerException selectType");
+            }
         });
 
         //create a buttongroup containing previous buttons
@@ -154,12 +171,15 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         selectEmpl.add(employeePnl, BorderLayout.NORTH);
         selectEmpl.setBackground(Colors.getBackgroundColor());
         selectEmpl.setMaximumSize(new Dimension(Integer.MAX_VALUE, selectEmpl.getMinimumSize().height));
-        this.rebuildTable(employee);
+        this.rebuildTable(table);
 
         //button to confirm or cancel
         JPanel addplant = new JPanel(new GridLayout(1, 2));
         confirm = new JButton("Add Plant");
-        confirm.addActionListener(e -> this.controller.confirm());
+        confirm.addActionListener(e -> {
+            this.controller.updatePlanting();
+            this.controller.confirm();
+        });
         confirm.setBackground(Colors.getDarkGreen());
         JButton cancel = new JButton("Cancel");
         cancel.addActionListener(e -> this.close());
@@ -230,11 +250,11 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
     }
     /**
      * sets the controller used as a parameter.
-     * @param controller
+     * @param ctrl
      *                  the controller itself
      */
-    public void setController(final PlantingGeneratorControllerImpl controller) {
-        this.controller = controller;
+    public void setController(final PlantingGeneratorControllerImpl ctrl) {
+        this.controller = ctrl;
     }
 
     @Override
