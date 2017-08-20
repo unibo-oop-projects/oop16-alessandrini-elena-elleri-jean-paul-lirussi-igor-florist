@@ -2,13 +2,10 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Stream;
 
 import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
@@ -24,12 +21,11 @@ import com.toedter.calendar.JCalendar;
 
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
+import controller.PlantingGeneratorControllerImpl;
 import model.PlantImpl;
-/*
-import controller.EmployeeControllerImpl;
-import controller.GreenhouseControllerImpl;
-import model.PlantImpl;
-*/
+
+
+
 /**
  * main view of the program. Shows the state of the greenhouse.
  *
@@ -40,19 +36,18 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      * 
      */
     private static final long serialVersionUID = 6568500909251069681L;
-    private static final Dimension SCREEN_SIZE = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final int DIMENSION = 70;
+    private static final int DIMENSION = 40;
     private List<JToggleButton> plantsBtns = new ArrayList<>(); //list of buttons representing the flowers in the greenhouse
     private ButtonGroup flowersBtnGroup = new ButtonGroup();
     private JPanel scrollPnl = new JPanel();
     private final JScrollPane scrollPane;
     private JPanel plants = new JPanel();
     private ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
-    private JPanel greenhouse;
+    private JPanel greenhouse = new JPanel();
     private JButton addPlant;
     private GreenhouseControllerImpl controller;
     private EmployeeControllerImpl employeeController;
-    private PlantingGeneratorView addPlantFrame;
+    private final PlantingGeneratorView addPlantFrame = new PlantingGeneratorView(employeeController.getEmployeeTable());
     private ToBePickedView toBePickedFrame = new ToBePickedView();
     /**
      * builder.
@@ -102,9 +97,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         toPick.setMaximumSize(new Dimension(Integer.MAX_VALUE, toPick.getMinimumSize().height));
 
         //panel to manage plants
-        JPanel manage = new JPanel(new GridLayout(4, 1));
+        final JPanel manage = new JPanel(new GridLayout(2, 1));
         manage.setBorder(new TitledBorder("Manage plants"));
-        JLabel info3 = new JLabel("Select a space, then click the button to add a plant.");
+        final JLabel info3 = new JLabel("Select a space, then click the button to add a plant.");
         this.addPlant = new JButton("Add Plant");
         this.addPlant.addActionListener(l -> this.addPlantFrame.setVisible(true));
         this.addPlant.setBackground(Colors.getDarkGreen());
@@ -124,15 +119,20 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //create scrollpane to add plants
         this.scrollPane = new JScrollPane(plants);
         this.plants.setLayout(new BoxLayout(plants, BoxLayout.Y_AXIS));
-        //create button and add info of the plant to the button
 
-        this.controller.getAllPlant().forEach(e -> {
-             JToggleButton btn = new JToggleButton();
-             btn.setLayout(new BorderLayout());
-             btn.setIcon(getPlantIcon(e.getPlant()));
-             btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
-             this.plantsBtns.add(btn);
-        });
+        //create button and add info of the plant to the button
+        try {
+            this.controller.getAllPlant().forEach(e -> {
+                JToggleButton btn = new JToggleButton();
+                btn.setLayout(new BorderLayout());
+                btn.setIcon(getPlantIcon(e.getPlant()));
+                btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
+                this.plantsBtns.add(btn);
+           });
+        } catch (NullPointerException e2) {
+            System.out.println("NullPointerException GreenhouseView");
+        }
+
 
         //create button group of plants
         this.plantsBtns.forEach(b -> {
@@ -140,7 +140,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         });
 
         //set plant status color
-        for (JToggleButton btn : plantsBtns) {
+        for (final JToggleButton btn : plantsBtns) {
             if (btn.getText().equals("Empty space ")) {
                 btn.setBackground(Colors.getFreeStatusColor());
                 }
@@ -180,26 +180,28 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     /**
      * gets the right icon associated with the plant.
      * @param plant
+     *              plant in the greenhouse
      * @return
+     *          right icon for the plants
      */
-    
+
     public ImageIcon getPlantIcon(final PlantImpl plant) {
 
         switch (plant.getName()) {
         case "Rose":
-            ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return roseIcn;
         case "Sunflower":
-            ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return sunflowerIcn;
         case "Tulip":
-            ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return tulipIcn;
         case "Lily":
-            ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return lilyIcn;
         default:
-            ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return genericIcn;
         }
     }

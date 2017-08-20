@@ -32,9 +32,10 @@ import model.PlantImpl;
 public class ToBePickedView extends JFrame {
 
     private static final long serialVersionUID = 7529931410458800694L;
+    private static final int DIMENSION = 40;
     private JScrollPane scrollPane;
     private JPanel plants = new JPanel();
-    private GreenhouseControllerImpl controller = new GreenhouseControllerImpl();
+    private GreenhouseControllerImpl controller;
     private ArrayList<JToggleButton> plantsBtns = new ArrayList<>();
     private ButtonGroup flowersBtnGroup = new ButtonGroup(); 
     /**
@@ -63,16 +64,21 @@ public class ToBePickedView extends JFrame {
 
         this.scrollPane = new JScrollPane(this.plants);
         this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
-
-        this.controller.getAllPlant().forEach(e -> {
-            if (e.getCondition().equals(true)) {
-                JToggleButton btn = new JToggleButton();
-                btn.setLayout(new BorderLayout());
-                btn.setIcon(getPlantIcon(e.getPlant()));
-                btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
-                this.plantsBtns.add(btn);
-            }
-       });
+        
+        try {
+            this.controller.getAllPlant().forEach(e -> {
+                if (e.getCondition().equals(true)) {
+                    JToggleButton btn = new JToggleButton();
+                    btn.setLayout(new BorderLayout());
+                    btn.setIcon(getPlantIcon(e.getPlant()));
+                    btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
+                    this.plantsBtns.add(btn);
+                }
+           });
+        } catch (NullPointerException e2) {
+            System.out.println("NullPointerException toBePickedView");
+        }
+        
 
         //create button group of plants
         this.plantsBtns.forEach(b -> {
@@ -90,27 +96,31 @@ public class ToBePickedView extends JFrame {
         this.pack();
         this.setVisible(false);
         }
-
-    public ImageIcon getPlantIcon(PlantImpl plant){
-
+    /**
+     * 
+     * @param plant
+     * @return
+     */
+    public ImageIcon getPlantIcon(PlantImpl plant) {
+        
 		switch (plant.getName()) {
 		case "Rose":
-			ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(70, 70, Image.SCALE_DEFAULT));
+			ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
 			return roseIcn;
 		case "Sunflower":
-			ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(70, 70, Image.SCALE_DEFAULT));
+			ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
 			return sunflowerIcn;
 		case "Tulip":
-			ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(70, 70, Image.SCALE_DEFAULT));
+			ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
 			return tulipIcn;
 		case "Lily":
-			ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(70, 70, Image.SCALE_DEFAULT));
+			ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+			return lilyIcn;
 		default:
-			ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(70, 70, Image.SCALE_DEFAULT));
+			ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
 			return genericIcn;
 		}
-		
-	}
+    }
 
-	}
+}
 
