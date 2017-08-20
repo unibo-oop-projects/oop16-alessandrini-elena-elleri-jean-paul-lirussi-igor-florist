@@ -27,6 +27,7 @@ import javax.swing.table.DefaultTableModel;
 import com.google.common.base.FinalizablePhantomReference;
 import com.toedter.calendar.JCalendar;
 
+import controller.DateUtility;
 import controller.EmployeeControllerImpl;
 import controller.PlantingGeneratorControllerImpl;
 import model.GenericPT;
@@ -142,7 +143,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         JPanel chooseDate = new JPanel();
         chooseDate.setBorder(new TitledBorder("Choose date to pick it up:"));
         JCalendar calendar = new JCalendar();
-        calendar.addPropertyChangeListener(l -> this.controller.updateDate(LocalDate.now(), calendar.getDate()));
+        calendar.addPropertyChangeListener(l -> this.controller.updateDate(LocalDate.now(), DateUtility.convert(calendar.getDate())));
         chooseDate.add(calendar);
         chooseDate.setBackground(Colors.getBackgroundColor());
 
