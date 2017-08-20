@@ -25,6 +25,7 @@ import controller.PlantingGeneratorControllerImpl;
 import model.Plant;
 import model.PlantImpl;
 import model.PlantingImpl;
+import model.Rose;
 
 
 
@@ -191,9 +192,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      *          right icon for the plants
      */
 
-    public ImageIcon getPlantIcon(final Plant plant) {
+    public ImageIcon getPlantIcon(final String name) {
 
-        switch (plant.getName()) {
+        switch (name) {
         case "Rose":
             final ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return roseIcn;
@@ -225,7 +226,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     public void createPlantButton(PlantingImpl plant){
         JToggleButton button = new JToggleButton();
         button.setLayout(new BorderLayout());
-        button.setIcon(getPlantIcon(plant.getPlant()));
+        button.setIcon(getPlantIcon(plant.getPlant().getName()));
         button.setText(plant.getPlant().getName() + plant.getPlant().getAge() + plant.getPlant().getBloomigTime() 
                 + plant.getPlant().getCondition() + plant.getPlant().getDate());
         this.plantsBtns.add(button);

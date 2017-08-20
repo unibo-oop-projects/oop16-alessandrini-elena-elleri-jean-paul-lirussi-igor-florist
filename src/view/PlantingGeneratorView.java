@@ -73,7 +73,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         sunflowerBtn.addActionListener(l -> {
             PlantImpl sunflower = new Sunflower();
             try {
-                this.controller.updatePlant(sunflower);
+                this.controller.updatePlant(1);
             } catch (NullPointerException e) {
                 System.out.println("NullPointerException selectType");
             }
@@ -89,7 +89,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         roseBtn.addActionListener(l -> {
             PlantImpl rose = new Rose();
             try {
-                this.controller.updatePlant(rose);
+                this.controller.updatePlant(0);
             } catch (NullPointerException e) {
                 System.out.println("NullPointerException selectType");
             }
@@ -104,7 +104,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         lilyBtn.addActionListener(l -> {
             PlantImpl lily = new Lily();
             try {
-                this.controller.updatePlant(lily);
+                this.controller.updatePlant(3);
             } catch (NullPointerException e) {
                 System.out.println("NullPointerException selectType");
             }
@@ -119,7 +119,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         tulipBtn.addActionListener(l -> {
             PlantImpl tulip = new Tulip();
             try {
-                this.controller.updatePlant(tulip);
+                this.controller.updatePlant(2);
             } catch (NullPointerException e) {
                 System.out.println("NullPointerException selectType");
             }
@@ -134,7 +134,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         genericBtn.addActionListener(l -> {
             PlantImpl generic = new GenericPT();
             try {
-                this.controller.updatePlant(generic);
+                this.controller.updatePlant(4);
             } catch (NullPointerException e) {
                 System.out.println("NullPointerException selectType");
             }
@@ -222,7 +222,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         this.employeeTable = new JTable(dtm); 
         this.employeeTable.getSelectionModel().addListSelectionListener(e -> {
             final int row = this.employeeTable.convertRowIndexToModel(this.employeeTable.getSelectedRow());
-            this.employeeController.selectEmployee(row);
+            EmployeeControllerImpl.getInstance().selectEmployee(row);
             this.controller.updateEmployee(row);
             this.tableScroll.setViewportView(this.employeeTable);
 

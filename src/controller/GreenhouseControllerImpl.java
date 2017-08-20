@@ -121,6 +121,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         this.to = DateUtility.convert(to);
     }
 
+
     //TODO da levare?
     @Override
     public void selectPlant(final int pos) {
@@ -154,7 +155,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void addAPlant(final PlantingImpl p) {
         try {
-            this.plantingM.addPlanting(select.get(), p);
+            this.plantingM.addPlanting(p);
             store(this.plantingM);
             this.view.createPlantButton(p);
             this.update();

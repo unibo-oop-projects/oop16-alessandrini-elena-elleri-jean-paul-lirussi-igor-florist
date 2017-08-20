@@ -152,6 +152,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @Override
     public void selectEmployee(final int pos) {
         this.select = Optional.of(this.getAllEmployee().get(pos));
+        System.out.println("CCCCCCCCCCCCCCCCCCCCC" + select.toString());
     }
 
     @Override

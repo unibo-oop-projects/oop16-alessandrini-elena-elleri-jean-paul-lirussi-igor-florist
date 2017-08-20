@@ -14,10 +14,10 @@ public interface PlantingGeneratorController {
     /**
      * This method update the last selected {@link Plant}.
      * 
-     * @param pl
-     *      {@link Plant} selected.
+     * @param pos
+     *       integer number represents the {@link Plant} selected.
      */
-    void updatePlant(PlantImpl pl);
+    void updatePlant(int pos);
 
     /**
      * This method update {@link Planting}.

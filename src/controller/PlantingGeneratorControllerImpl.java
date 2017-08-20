@@ -5,10 +5,15 @@ import java.util.List;
 import java.util.Optional;
 
 import model.Employee;
+import model.GenericPT;
+import model.Lily;
 import model.Plant;
 import view.PlantingGeneratorView;
 import model.PlantImpl;
 import model.PlantingImpl;
+import model.Rose;
+import model.Sunflower;
+import model.Tulip;
 
 /**
  * This class implements {@link PlantingGeneratorController}.
@@ -17,8 +22,6 @@ import model.PlantingImpl;
 public class PlantingGeneratorControllerImpl implements PlantingGeneratorController {
 
     private final PlantingGeneratorView view;
-
-    private final PlantImpl plantPosition;
     private PlantImpl selectedPlant;
 
     private final List<Employee> empl;
@@ -33,7 +36,6 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
      * 
      */
     public PlantingGeneratorControllerImpl() {
-        this.plantPosition = null;
         this.from = LocalDate.now();
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
@@ -43,15 +45,23 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     }
 
     @Override
-    public void updatePlant(final PlantImpl pl) {
-        this.selectedPlant = this.plantPosition;
+    public void updatePlant(final int pos) {
+        switch (pos) {
+        case 0: this.selectedPlant = new Rose();break;
+        case 1: this.selectedPlant = new Sunflower();break;
+        case 2: this.selectedPlant = new Tulip();break;
+        case 3: this.selectedPlant = new Lily();break;
+        case 4: this.selectedPlant = new GenericPT();break;
+        default: System.out.println("Error occured");
+    }
         this.updatePlanting();
     }
 
     @Override
     public void updatePlanting() {
         final Employee empl = this.selectedEmployee.orElse(null);
-        PlantingImpl pl = new PlantingImpl(this.selectedPlant, empl, this.from, this.to);
+        PlantImpl plant = this.selectedPlant;
+        PlantingImpl pl = new PlantingImpl(plant, empl, this.from, this.to);
         this.planting = pl;
     }
 
