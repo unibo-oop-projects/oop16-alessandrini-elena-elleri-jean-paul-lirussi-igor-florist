@@ -46,7 +46,10 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
 
     @Override
     public boolean removePlanting(final PlantingImpl planting) {
-        return this.map.get(planting.getPlant()).remove(planting);
+        if (map.containsKey(planting.getPlant())) {
+            return this.map.get(planting.getPlant()).remove(planting);
+        }
+        throw new IllegalArgumentException("no plant find where remove the planting");
     }
 
     @Override
@@ -110,5 +113,10 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     @Override
     public int getNumFlowersinthemap() {
         return map.size();
+    }
+
+    @Override
+    public boolean isMapEmpty() {
+        return map.isEmpty();
     }
 }

@@ -67,4 +67,11 @@ public interface PlantingManager {
    */
   int getNumFlowersinthemap();
 
+
+  /**
+   * 
+   * @return if the map is empty.
+   */
+  boolean isMapEmpty();
+
 }
