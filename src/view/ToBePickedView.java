@@ -57,11 +57,7 @@ public class ToBePickedView extends JFrame {
         pickBtn.add(pickAll);
         pickBtn.setMaximumSize(new Dimension(Integer.MAX_VALUE, pickBtn.getMinimumSize().height));
 
-        content.add(textPnl);
-        content.add(plants);
-        content.add(pickBtn);
-        pickAll.addActionListener(l -> this.controller.clearAll());
-
+        
         this.scrollPane = new JScrollPane(this.plants);
         this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
         
@@ -88,14 +84,20 @@ public class ToBePickedView extends JFrame {
         //create button group of plants
         this.plantsBtns.forEach(b -> {
             flowersBtnGroup.add(b);
+            this.plants.add(b);
         });
         //set plant status color
         for (JToggleButton btn : plantsBtns) {
             this.plants.add(btn);
         }
+        
+        content.add(textPnl);
+        content.add(plants);
+        content.add(pickBtn);
+        pickAll.addActionListener(l -> this.controller.clearAll());
 
         this.setBackground(Colors.getGreenhouseColor());
-
+        
         this.setContentPane(content);
         this.pack();
         this.setVisible(false);

@@ -178,7 +178,11 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         confirm = new JButton("Add Plant");
         confirm.addActionListener(e -> {
             this.controller.updatePlanting();
-            this.controller.confirm();
+            try {
+                this.controller.confirm();
+            } catch (NullPointerException e2) {
+                this.showError(this, "File not loaded correctly");
+            }
         });
         confirm.setBackground(Colors.getDarkGreen());
         JButton cancel = new JButton("Cancel");
@@ -200,6 +204,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         this.setContentPane(cPanel);
 
         this.setBackground(Colors.getBackgroundColor());
+        this.setLocationByPlatform(true);
         this.pack();
         this.setResizable(false);
         this.setVisible(true);
