@@ -77,6 +77,11 @@ public class ToBePickedView extends JFrame {
            });
         } catch (NullPointerException e2) {
             System.out.println("NullPointerException toBePickedView");
+            JToggleButton btn = new JToggleButton();
+            btn.setText("There are no plants to pick");
+            btn.setEnabled(false);
+            this.plantsBtns.add(btn);
+            pickAll.setEnabled(false);
         }
         
 
@@ -89,7 +94,6 @@ public class ToBePickedView extends JFrame {
             this.plants.add(btn);
         }
 
-        this.plants.add(scrollPane, BorderLayout.NORTH);
         this.setBackground(Colors.getGreenhouseColor());
 
         this.setContentPane(content);

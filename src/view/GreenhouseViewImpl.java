@@ -47,7 +47,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private JButton addPlant;
     private GreenhouseControllerImpl controller;
     private EmployeeControllerImpl employeeController;
-    private final PlantingGeneratorView addPlantFrame = new PlantingGeneratorView(employeeController.getEmployeeTable());
+    private PlantingGeneratorView addPlantFrame;
     private ToBePickedView toBePickedFrame = new ToBePickedView();
     /**
      * builder.
@@ -56,7 +56,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      */
     public GreenhouseViewImpl(final GreenhouseControllerImpl ctrl) {
         this.controller = ctrl;
-
+       
         //panel to show greenhouse status
         JPanel showGH = new JPanel(new BorderLayout());
         showGH.setBorder(new TitledBorder("Show Greenhouse"));
@@ -101,7 +101,10 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         manage.setBorder(new TitledBorder("Manage plants"));
         final JLabel info3 = new JLabel("Select a space, then click the button to add a plant.");
         this.addPlant = new JButton("Add Plant");
-        this.addPlant.addActionListener(l -> this.addPlantFrame.setVisible(true));
+        this.addPlant.addActionListener(l -> {
+            this.addPlantFrame = new PlantingGeneratorView(employeeController.getEmployeeTable());
+            this.addPlantFrame.setVisible(true);
+        });
         this.addPlant.setBackground(Colors.getDarkGreen());
         this.addPlant.setEnabled(false);
 
@@ -131,6 +134,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
            });
         } catch (NullPointerException e2) {
             System.out.println("NullPointerException GreenhouseView");
+            JToggleButton btn = new JToggleButton();
+            btn.setText("Empty space ");
+            this.plantsBtns.add(btn);
         }
 
 
