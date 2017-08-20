@@ -48,7 +48,7 @@ public class EmployeeManagerImpl implements EmployeeManager {
                 return e;
             }
         }
-        return null;
+        throw new IllegalArgumentException("no employee requested found");
     }
 
 }
