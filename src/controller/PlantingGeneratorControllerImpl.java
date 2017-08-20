@@ -31,23 +31,14 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     /**
      * A simple builder for {@link PlantingGeneratorControllerImpl}.
      * 
-     * @param from
-     *            {@link LocalDate}
-     * @param to
-     *            {@link LocalDate}
-     * @param p
-     *            {@link Plant} to plant.
      */
-    public PlantingGeneratorControllerImpl(final LocalDate from, final LocalDate to, final PlantImpl p) {
-        this.from = from;
-        this.to = to;
-        this.plantPosition = p;
+    public PlantingGeneratorControllerImpl() {
+        this.plantPosition = null;
+        this.from = LocalDate.now();
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
-        Object[][] table = EmployeeControllerImpl.getInstance().getEmployeeTable();
         // make all that i do effectives on {@link PlantingGeneratorView}
-        this.view = new PlantingGeneratorView(table);
-        this.view.setController(this);
+        this.view = new PlantingGeneratorView(this);
         this.view.init();
     }
 
@@ -65,8 +56,7 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     }
 
     @Override
-    public void updateDates(final LocalDate from, final LocalDate to) {
-        this.from = from;
+    public void updateDate(final LocalDate to) {
         this.to = to;
         this.updatePlanting();
     }

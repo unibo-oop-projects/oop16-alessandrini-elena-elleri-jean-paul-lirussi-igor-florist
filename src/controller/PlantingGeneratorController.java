@@ -30,10 +30,8 @@ public interface PlantingGeneratorController {
      * 
      * @param from
      *      {@link Localdate} from
-     * @param to
-     *      {@link Localdate} to
      */
-    void updateDates(LocalDate from, LocalDate to);
+    void updateDate(LocalDate from);
 
     /**
      * This method update the last selected {@link Employee}.

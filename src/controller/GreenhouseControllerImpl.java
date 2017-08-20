@@ -24,6 +24,8 @@ import model.PlantingManager;
 import model.PlantingManagerImpl;
 import view.GreenhouseView;
 import view.GreenhouseViewImpl;
+import view.PlantingGeneratorView;
+
 import static java.util.stream.Collectors.*;
 
 /**
@@ -39,9 +41,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             + System.getProperty("file.separator")
             + "planting.dat";
 
-
     private static final GreenhouseController SINGLETON = new GreenhouseControllerImpl();
 
+    private int numPlantTot = 0;
     private GreenhouseViewImpl view;
     private final PlantingManagerImpl plantingM;
     private Greenhouse greenhouse;
@@ -119,6 +121,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         this.to = DateUtility.convert(to);
     }
 
+    //TODO da levare?
     @Override
     public void selectPlant(final int pos) {
         try {
@@ -146,14 +149,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         } catch (final NullPointerException e) {
             System.out.println("Empty Greenhouse");
         }
-        
-    }
-
-    @Override
-    public void tryToPlant() {
-        this.checkIfSelection();
-        this.select.ifPresent(p -> 
-                    new PlantingGeneratorControllerImpl(from, to, p));
     }
 
     @Override
@@ -161,7 +156,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         try {
             this.plantingM.addPlanting(select.get(), p);
             store(this.plantingM);
+            this.view.createPlantButton(p);
             this.update();
+            this.numPlantTot++;
             this.view.setPlantable(false);
         } catch (IOException e) {
             this.view.showError(this.view, "File planting.dat not found");
@@ -176,6 +173,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             this.plantingM.removePlanting(p);
             store(this.plantingM);
             this.update();
+            this.numPlantTot--;
             this.view.setPlantable(true);
         } catch (IOException e) {
             this.view.showError(this.view, "File planting.dat not found");
@@ -229,6 +227,11 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      */
     public static GreenhouseController getInstance() {
         return SINGLETON;
+    }
+
+    @Override
+    public boolean isGreenhousefull() {
+        return this.numPlantTot == MAXNUMPLANT ? true : false;
     }
 
     @Override

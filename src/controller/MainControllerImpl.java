@@ -20,6 +20,7 @@ import org.apache.commons.io.IOUtils;
 import view.GreenhouseView;
 import view.IconsConfiguration;
 import view.MainTabbedPaneImpl;
+import view.PlantingGeneratorView;
 import view.View;
 
 /**

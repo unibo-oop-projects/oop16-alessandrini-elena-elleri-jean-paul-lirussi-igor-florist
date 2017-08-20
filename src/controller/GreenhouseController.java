@@ -49,12 +49,6 @@ public interface GreenhouseController {
     void update();
 
     /**
-     * This method is used when trying to plant a {@link Plant}.
-     * 
-     */
-    void tryToPlant();
-
-    /**
      * This method add to the model a new planted {@link Plant}.
      * 
      * @param p
@@ -79,6 +73,13 @@ public interface GreenhouseController {
      *          that represents a list of {@link Plant} informations
      */
     List<String> getAllPlantAsString();
+
+    /**
+     * This method return true if {@link Greenhouse} is Full.
+     * 
+     * @return true or false
+     */
+    boolean isGreenhousefull();
 
     /**
      * This method returns the {@link GreenhouseView}.
