@@ -26,12 +26,12 @@ public class GreenhouseImpl implements Greenhouse {
     GreenhouseImpl() {
         this.listapiante = new ArrayList<>();
         //piante iniziali
-        this.numFlowers = 1;
-        this.numRose = 1;
-        this.numTulip = 1;
-        this.numSunflower = 1;
-        this.numLily = 1;
-        this.numGenericPT = 1;
+        this.numFlowers = 0;
+        this.numRose = 0;
+        this.numTulip = 0;
+        this.numSunflower = 0;
+        this.numLily = 0;
+        this.numGenericPT = 0;
         //update
         this.updateGreenHouseImpl();
     }
