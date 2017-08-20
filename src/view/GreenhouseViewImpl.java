@@ -104,7 +104,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         final JLabel info3 = new JLabel("Select a space, then click the button to add a plant.");
         this.addPlant = new JButton("Add Plant");
         this.addPlant.addActionListener(l -> {
-            new PlantingGeneratorControllerImpl(null, null, null);
+            new PlantingGeneratorControllerImpl();
         });
         this.addPlant.setBackground(Colors.getDarkGreen());
 
@@ -231,5 +231,6 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.plantsBtns.add(button);
 
     }
+    
 
 }

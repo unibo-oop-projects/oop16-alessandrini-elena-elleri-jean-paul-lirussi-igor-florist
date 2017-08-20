@@ -160,7 +160,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         JPanel chooseDate = new JPanel();
         chooseDate.setBorder(new TitledBorder("Choose date to pick it up:"));
         JCalendar calendar = new JCalendar();
-        calendar.addPropertyChangeListener(l -> this.controller.updateDates(LocalDate.now(), DateUtility.convert(calendar.getDate())));
+        calendar.addPropertyChangeListener(l -> this.controller.updateDate(DateUtility.convert(calendar.getDate())));
         chooseDate.add(calendar);
         chooseDate.setBackground(Colors.getBackgroundColor());
 
