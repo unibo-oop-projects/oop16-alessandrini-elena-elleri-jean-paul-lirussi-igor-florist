@@ -15,12 +15,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import model.Employee;
 import model.Greenhouse;
 import model.Plant;
 import model.PlantImpl;
+import model.Planting;
 import model.PlantingImpl;
 import model.PlantingManager;
 import model.PlantingManagerImpl;
+import model.Rose;
 import view.GreenhouseView;
 import view.GreenhouseViewImpl;
 import static java.util.stream.Collectors.*;
@@ -37,6 +40,24 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
             + ".thebloomingflorist"
             + System.getProperty("file.separator")
             + "planting.dat";
+
+    /*
+    static {
+        PlantingManagerImpl toWrite = new PlantingManagerImpl();
+        Rose rose1 = new Rose();
+        Employee empl1 = new Employee("Pippo", "Pluto", "ASDFGH56JKLEUR7T", "qui", "quo", "336545874", "qua@gmail.com");
+        PlantingImpl planting1 = new PlantingImpl(rose1, empl1, LocalDate.now(), LocalDate.now());
+
+        toWrite.addPlanting(rose1, planting1);
+        try {
+            store(toWrite);
+        } catch (IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+    }
+*/
+
     private static final GreenhouseController SINGLETON = new GreenhouseControllerImpl();
 
     private GreenhouseViewImpl view;
@@ -74,6 +95,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * @throws IOException,
      *             ClassNotFoundException
      */
+
     private static PlantingManagerImpl load() throws IOException, ClassNotFoundException {
         try (ObjectInputStream input = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(PATH)))) {
@@ -81,6 +103,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
+    
+    
+    
     /**
      * This method store the {@link PlantingManager} passed on planting.dat file
      * 
@@ -88,6 +113,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      *            {@link PlantingManager} stored
      * @throws IOException
      */
+
     private static void store(final PlantingManager toWrite) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(PATH)))) {
