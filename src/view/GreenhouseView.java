@@ -16,6 +16,7 @@ public interface GreenhouseView {
     /**
      * sets the visibility of the option to plant a flower.
      * @param status
+     *              status of the plant
      */
     void setPlantable(boolean status);
 }

@@ -39,6 +39,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
      */
     private static final long serialVersionUID = 325895284120010040L;
     private static final String[] TABLE_COLUMNS = { "Nome", "Cognome" };
+    private static final int NUM_FLOWER_TYPE = 5;
     private static final int DIMENSION = 70;
     private JTable employeeTable;
     private JPanel employeePnl;
@@ -56,13 +57,13 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
      * @param ctrl
      *              controller
      */
-    public PlantingGeneratorView(PlantingGeneratorControllerImpl ctrl) {
+    public PlantingGeneratorView(final PlantingGeneratorControllerImpl ctrl) {
         this.controller = ctrl;
         Object[][] table = EmployeeControllerImpl.getInstance().getEmployeeTable();
         //panel to select type of plant
         JPanel selectType = new JPanel();
         selectType.setBorder(new TitledBorder("Select type of plant:"));
-        selectType.setLayout(new GridLayout(1, 5));
+        selectType.setLayout(new GridLayout(1, NUM_FLOWER_TYPE));
 
         ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, 
                 Image.SCALE_DEFAULT));
@@ -71,8 +72,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         sunflowerBtn.setText("Sunflower");
         sunflowerBtn.setBackground(Colors.getDarkGreen());
         sunflowerBtn.addActionListener(l -> {
-            //////////////////////////////////////////////////////////////////////////////////
-            PlantImpl sunflower = new Sunflower(0);
             try {
                 this.controller.updatePlant(1);
             } catch (NullPointerException e) {
@@ -87,8 +86,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         roseBtn.setText("Rose");
         roseBtn.setBackground(Colors.getDarkGreen());
         roseBtn.addActionListener(l -> {
-            ////////////////////////////////////////////////////////////////////////////////////
-            PlantImpl rose = new Rose(0);
             try {
                 this.controller.updatePlant(0);
             } catch (NullPointerException e) {
@@ -103,7 +100,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         lilyBtn.setText("Lily");
         lilyBtn.setBackground(Colors.getDarkGreen());
         lilyBtn.addActionListener(l -> {
-            PlantImpl lily = new Lily(0);
             try {
                 this.controller.updatePlant(3);
             } catch (NullPointerException e) {
@@ -118,7 +114,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         tulipBtn.setText("Tulip");
         tulipBtn.setBackground(Colors.getDarkGreen());
         tulipBtn.addActionListener(l -> {
-            PlantImpl tulip = new Tulip(0);
             try {
                 this.controller.updatePlant(2);
             } catch (NullPointerException e) {
@@ -133,7 +128,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         genericBtn.setText("Generic");
         genericBtn.setBackground(Colors.getDarkGreen());
         genericBtn.addActionListener(l -> {
-            PlantImpl generic = new GenericPT(0);
             try {
                 this.controller.updatePlant(4);
             } catch (NullPointerException e) {
@@ -157,9 +151,9 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
 
         selectType.setBackground(Colors.getBackgroundColor());
 
-        //panel to choose date to pick up the plant
+        //panel to choose date to pick the plant
         JPanel chooseDate = new JPanel();
-        chooseDate.setBorder(new TitledBorder("Choose date to pick it up:"));
+        chooseDate.setBorder(new TitledBorder("Choose date to pick it:"));
         JCalendar calendar = new JCalendar();
         calendar.addPropertyChangeListener(l -> this.controller.updateDate(DateUtility.convert(calendar.getDate())));
         chooseDate.add(calendar);
@@ -184,7 +178,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
             } catch (NullPointerException e2) {
                 showError(this, "No plant type selected");
             }
-            
+
         });
         confirm.setBackground(Colors.getDarkGreen());
         JButton cancel = new JButton("Cancel");
@@ -271,7 +265,6 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
 
     @Override
     public void init() {
-        //this.confirm.setEnabled(false);
         this.setVisible(true);
     }
 
