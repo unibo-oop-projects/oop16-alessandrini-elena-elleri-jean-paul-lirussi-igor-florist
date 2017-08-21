@@ -120,10 +120,15 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
                 }
             }
         }
+<<<<<<< HEAD
+        System.out.println(picktoday.toString() + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
+        return picktoday;
+=======
         if (pickdate.isEmpty()) {
             throw new IllegalArgumentException("no plantings to pick in this date!");
         }
         return pickdate;
+>>>>>>> 259262297f99529d9ab37eda5c95fbddedbe10bb
     }
 
 
