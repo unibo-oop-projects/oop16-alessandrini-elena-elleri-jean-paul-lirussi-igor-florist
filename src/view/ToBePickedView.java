@@ -45,13 +45,13 @@ public class ToBePickedView extends JFrame {
     private static final String[] TABLE_COLUMNS = { "Name", "Picking Date"};
     private JTable table;
     private final JPanel tablePnl;
-    private PlantsToPickTodayTable plantsToPickTodayTable;
+    //private PlantsToPickTodayTable plantsToPickTodayTable;
 
     /**
      * 
      */
     public ToBePickedView() {
-        this.plantsToPickTodayTable = this.controller.getPlantsToPickToday();
+        //this.plantsToPickTodayTable = this.controller.getPlantsToPickToday();
         JPanel content = new JPanel();
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         content.setBorder(new TitledBorder("Plants to pick today"));
@@ -114,7 +114,7 @@ public class ToBePickedView extends JFrame {
         this.pack();
         this.setVisible(false);
         try {
-            this.rebuildTable(this.plantsToPickTodayTable.getToPickTable());
+            this.rebuildTable(GreenhouseControllerImpl.getInstance().getPlantsToPickToday().getToPickTable());
         } catch (NullPointerException e) {
             JToggleButton btn = new JToggleButton();
             btn.setText("There are no plants to pick");
