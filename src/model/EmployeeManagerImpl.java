@@ -57,4 +57,9 @@ public class EmployeeManagerImpl implements EmployeeManager, Serializable {
         throw new IllegalArgumentException("no employee requested found");
     }
 
+    @Override
+    public int numEmp() {
+        return this.setdipendenti.size();
+    }
+
 }

@@ -17,7 +17,6 @@ import java.time.Period;
 import java.util.Iterator;
 import java.util.List;
 
-
 /**
  * class for model test v15.
  */
@@ -35,7 +34,7 @@ public class ModelTest {
      * test periodi trascorsi e colori
      */
     @Test
-    public void test() {
+    public void test1() {
         System.out.println("\n>>Test1");
         //test funzionamento date
         final LocalDate primasemina = LocalDate.of(2017, 05, 20);
@@ -275,13 +274,45 @@ public class ModelTest {
 
     /**
      * Test 8.
+     * test EmployeeManager
+     */
+    @Test
+    public void test8() {
+        System.out.println("\n>>Test8");
+        //creo emp
+        final Employee emp1 = new Employee("gigi", "chino", "GGFCC45", "Padova", "via mont", "33187676", "gigi@gmial.ccc");
+        emp1.setEmpCode(ANNO);
+        emp1.setDuty(Duty.SELLER);
+        final Employee emp2 = new Employee("gigio", "jhino", "GGjFCC45", "Tarvisio", "vie taj greps", "37676", "gigo@gmiao.ccc");
+        emp2.setEmpCode(ANNO2);
+        emp2.setDuty(Duty.FLORIST);
+
+        final EmployeeManagerImpl empman = new EmployeeManagerImpl();
+
+        //aggiunta
+        empman.add(emp2);
+        empman.add(emp1);
+
+        assertEquals(2, empman.numEmp());
+
+        //rimozione
+        empman.remove(emp2);
+
+        assertEquals(1, empman.numEmp());
+
+        //stampe
+        System.out.println("num dipendenti: " + empman.numEmp());
+    }
+
+    /**
+     * Test 9.
      * Planting.
      * creazione piantata: Planting
      * ottenimento pianta, chi l'ha piantata e date dalla planting
      */
     @Test
-    public void test8() {
-        System.out.println("\n>>Test8");
+    public void test9() {
+        System.out.println("\n>>Test9");
         //nuova piante
         final Rose r1 = new Rose(1);
         final Narcissus n1 = new Narcissus();
@@ -339,15 +370,16 @@ public class ModelTest {
     }
 
     /**
-     * Test 9.
+     * Test 10. Finale.
      * test Planting Manager.
      */
     @Test
-    public void test9() {
-        System.out.println("\n>>Test9");
+    public void testFinale() {
+        System.out.println("\n>>TestFinale");
         //nuova piante
         final Rose r1 = new Rose(1);
         final Narcissus n1 = new Narcissus();
+        final Narcissus n2 = new Narcissus();
         n1.setCondition(Condition.BUD);
         n1.setWatered(true);
         n1.setDate(LocalDate.now().minusDays(INTERO)); //semina 5 giorni fa
@@ -377,25 +409,73 @@ public class ModelTest {
         //nuove planting.
         final PlantingImpl pl1 = new PlantingImpl(n1, emp1, LocalDate.of(ANNO, INTERO, INTERO), LocalDate.of(ANNO4, INTERO, INTERO2));
         final PlantingImpl pl2 = new PlantingImpl(n1, emp2, LocalDate.of(ANNO2, INTERO, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO2));
-        final PlantingImpl pl3 = new PlantingImpl(r1, emp2, LocalDate.of(ANNO3, INTERO, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO));
+        final PlantingImpl pl3 = new PlantingImpl(r1, emp2, LocalDate.of(ANNO3, INTERO2, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO));
+        final PlantingImpl pl4 = new PlantingImpl(n2, emp2, LocalDate.of(ANNO3, INTERO, INTERO), LocalDate.now()); //pl4 termina sempre oggi
 
         //PLANTING MANAGER
         final PlantingManagerImpl plantingmanager = new PlantingManagerImpl();
 
+        //controllo vuoto
         assertTrue(plantingmanager.isMapEmpty());
 
         plantingmanager.addPlanting(r1, pl3);
 
+        //controllo pieno
         assertFalse(plantingmanager.isMapEmpty());
 
         plantingmanager.addPlanting((PlantImpl) pl1.getPlant(), pl1);
+
         try {
         plantingmanager.addPlanting((PlantImpl) pl2.getPlant(), pl2);
         } catch (IllegalArgumentException e) {
             System.out.println("\npiantata sovrasctitta rifiutata! ok");
         }
         System.out.println("fiori nella mappa: " + plantingmanager.getNumFlowersinthemap());
-        //stampe
+        //controllo numero piante
+        assertEquals(2, plantingmanager.getNumFlowersinthemap());
+        //controllo Planting Available
+        assertTrue(plantingmanager.isPlantingAvaiable(r1, LocalDate.of(ANNO2, INTERO, INTERO), LocalDate.of(ANNO, INTERO, INTERO))); //data del pl1
+        assertFalse(plantingmanager.isPlantingAvaiable(r1, LocalDate.of(ANNO, INTERO, INTERO), LocalDate.of(ANNO3, INTERO2, INTERO2))); //data del pl1
+        //controllo Planting Available scambio date
+        try {
+            plantingmanager.isPlantingAvaiable(r1, LocalDate.of(ANNO, INTERO, INTERO), LocalDate.of(ANNO2, INTERO, INTERO));
+        } catch (IllegalArgumentException e) {
+            System.out.println("\npiantata con date invertite rifiutata! ok");
+        }
+        //controllo remove
+        assertTrue(plantingmanager.removePlanting((PlantImpl) pl1.getPlant(), pl1));
+        //dopo aver rimosso la piantata da false
+        assertFalse(plantingmanager.removePlanting((PlantImpl) pl1.getPlant(), pl1));
+        assertFalse(plantingmanager.removePlanting((PlantImpl) pl1.getPlant(), pl1));
+        //sono ancora 2
+        assertEquals(2, plantingmanager.getNumFlowersinthemap());
 
+        plantingmanager.removePlant((PlantImpl) pl1.getPlant());
+        //sono 1
+        assertEquals(1, plantingmanager.getNumFlowersinthemap());
+
+        plantingmanager.addPlanting((PlantImpl) pl4.getPlant(), pl4);
+
+        assertEquals(2, plantingmanager.getNumFlowersinthemap());
+        assertTrue(plantingmanager.getAll().get(pl4.getPlant()).contains(pl4));
+        assertEquals(1, plantingmanager.getAll().get(pl4.getPlant()).size()); //c'è solo una piantata
+
+
+        //stampa tutta la mappa
+        System.out.println("ALL THE MAP before");
+        plantingmanager.printExtendedMap();
+
+
+        //aggiungo piantata nel narciso
+        plantingmanager.addPlanting(n2, pl3);
+        System.out.println();
+
+        //ristampo
+        System.out.println("ALL THE MAP after");
+        plantingmanager.printExtendedMap();
+
+        plantingmanager.getSummaryToPickDate(LocalDate.now());
+
+        assertEquals(plantingmanager.getNumFlowersinthemap(), 2);
     }
 }

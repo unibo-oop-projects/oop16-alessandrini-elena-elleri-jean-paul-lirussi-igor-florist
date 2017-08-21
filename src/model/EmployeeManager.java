@@ -41,4 +41,10 @@ public interface EmployeeManager {
      */
     Employee getEmployee(Employee emp);
 
+    /**
+     * number employees.
+     * @return the number of employees
+     */
+    int numEmp();
+
 }

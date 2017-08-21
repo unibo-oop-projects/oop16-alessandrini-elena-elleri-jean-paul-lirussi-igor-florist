@@ -60,9 +60,12 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
         throw new IllegalArgumentException("no plant find where remove the planting");
     }
 
-    //la chiave rimane la stessa nella mappa quindi funziona
+
     @Override
     public boolean isPlantingAvaiable(final PlantImpl plant, final LocalDate from, final LocalDate to) {
+        if (to.isBefore(from)) {
+            throw new IllegalArgumentException("date can't end before start");
+        }
         final Iterator<PlantingImpl> iterator = map.get(plant).iterator();
         while (iterator.hasNext()) {
             final PlantingImpl planting = iterator.next();
@@ -92,8 +95,8 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
             //potevo utilizzare anche un while creando l'iteratore prima
             for (final Iterator<PlantingImpl> iteratore = setpianta.iterator(); iteratore.hasNext();) {
                 final PlantingImpl planting = iteratore.next();
-                if (planting.getDates().getSecond() == LocalDate.now()) {
-                    picktoday.put(key, setpianta);
+                if (planting.getDates().getSecond().equals(LocalDate.now())) {
+                    picktoday.put(key, setpianta); //passa tutto il set delle piantate
                 }
             }
         }
@@ -102,30 +105,27 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
 
     @Override
     public List<PlantingImpl> getSummaryToPickDate(final LocalDate date) {
-        //new map, search every plant if in the set a planting ends the date
+        //new list, search for every plant if in the set a planting ends the date passed
         final List<PlantingImpl> pickdate = new LinkedList<>();
         //ciclo le chiavi
         for (final PlantImpl key : map.keySet()) {
-            for (final PlantingImpl planting : map.get(key)) {
-                if (planting.getDates().getSecond() == date) {
+            //ciclo nel set di ogni chiave
+            for (final Iterator<PlantingImpl> iteratore = map.get(key).iterator(); iteratore.hasNext();) {
+                final PlantingImpl planting = iteratore.next();
+                //System.out.println("piantata: " + planting.getDates().getFirst() + " - " + planting.getDates().getSecond());
+                //System.out.println("data passata: " + date);
+                //System.out.println(planting.getDates().getSecond().equals(date));
+                if (planting.getDates().getSecond().equals(date)) {
                     pickdate.add(planting);
                 }
             }
-            /*final Set<PlantingImpl> setpianta = map.get(key);
-            //devo iterare il set alla ricerca di una piantata che termina il giorno passato
-            //potevo utilizzare anche un while creando l'iteratore prima
-            for (final Iterator<PlantingImpl> iteratore = setpianta.iterator(); iteratore.hasNext();) {
-                final PlantingImpl planting = iteratore.next();
-                if (planting.getDates().getSecond() == date) {
-                    picktoday.put(key, setpianta);
-                }
-            }*/
         }
         if (pickdate.isEmpty()) {
             throw new IllegalArgumentException("no plantings to pick in this date!");
         }
         return pickdate;
     }
+
 
     @Override
     public int getNumFlowersinthemap() {
@@ -145,4 +145,27 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
         }
         return listapiante;
     }
+
+    @Override
+    public boolean removePlant(final PlantImpl pos) {
+        this.map.remove(pos);
+        return true;
+    }
+
+
+    /**
+     * prints all the map in extended format.
+     * very useful.
+     */
+    public void printExtendedMap() {
+        for (final PlantImpl key : this.map.keySet()) {
+            System.out.println("\n>>>PIANTA:" + key.getName());
+             final Set<PlantingImpl> setpiantate = this.map.get(key);
+             for (final Iterator<PlantingImpl> iteratore = setpiantate.iterator(); iteratore.hasNext();) {
+                 final PlantingImpl planting = iteratore.next();
+                 System.out.println("piantata: " + planting.getDates().getFirst() + " - " + planting.getDates().getSecond());
+             }
+        }
+    }
+
 }

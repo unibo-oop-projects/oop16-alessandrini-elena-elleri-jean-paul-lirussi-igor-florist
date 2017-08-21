@@ -34,6 +34,13 @@ public interface PlantingManager {
     boolean removePlanting(PlantImpl pos, PlantingImpl planting);
 
     /**
+     * remove a plant.
+     * @param pos the plant
+     * @return if it's OK the operation
+     */
+    boolean removePlant(PlantImpl pos);
+
+    /**
      * checks if a planting can be made in a period.
      * @param plant the plant chosen
      * @param from the date the planting starts
