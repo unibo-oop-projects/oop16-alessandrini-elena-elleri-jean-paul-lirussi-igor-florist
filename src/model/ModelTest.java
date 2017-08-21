@@ -296,7 +296,7 @@ public class ModelTest {
                 .surname("verdi")
                 .cf("FBVR234")
                 .address("via gennaio")
-                .city("rome")
+                .city("come")
                 .phonenumber("987987")
                 .mail("fverdi@yahoo.it")
                 .build();
@@ -305,7 +305,7 @@ public class ModelTest {
                 .surname("bianchi")
                 .cf("FBBNCH4")
                 .address("via febbbraio")
-                .city("rome")
+                .city("come")
                 .phonenumber("798798798")
                 .mail("fabianchi@yahoo.it")
                 .build();
@@ -338,4 +338,64 @@ public class ModelTest {
         System.out.println("mesi pianta a ora: " + pl3.getTime().toTotalMonths());
     }
 
+    /**
+     * Test 9.
+     * test Planting Manager.
+     */
+    @Test
+    public void test9() {
+        System.out.println("\n>>Test9");
+        //nuova piante
+        final Rose r1 = new Rose(1);
+        final Narcissus n1 = new Narcissus();
+        n1.setCondition(Condition.BUD);
+        n1.setWatered(true);
+        n1.setDate(LocalDate.now().minusDays(INTERO)); //semina 5 giorni fa
+        r1.setCondition(Condition.FLOWER);
+        r1.setWatered(false);
+        r1.setDate(LocalDate.now().minusDays(INTERO2)); //semina 9 giorni fa
+        //nuovi piantatori
+        final Employee emp1 = new EmployeeBuilder().name("fabrizio")
+                .surname("verdi")
+                .cf("FBVR234")
+                .address("via gennaio")
+                .city("rome")
+                .phonenumber("987987")
+                .mail("fverdi@yahoo.it")
+                .build();
+        emp1.setDuty(Duty.FLORIST);
+        final Employee emp2 = new EmployeeBuilder().name("fabia")
+                .surname("bianchi")
+                .cf("FBBNCH4")
+                .address("via febbbraio")
+                .city("rome")
+                .phonenumber("798798798")
+                .mail("fabianchi@yahoo.it")
+                .build();
+        emp2.setPhonenumber("9987987");
+        emp2.setDuty(Duty.FLORIST);
+        //nuove planting.
+        final PlantingImpl pl1 = new PlantingImpl(n1, emp1, LocalDate.of(ANNO, INTERO, INTERO), LocalDate.of(ANNO4, INTERO, INTERO2));
+        final PlantingImpl pl2 = new PlantingImpl(n1, emp2, LocalDate.of(ANNO2, INTERO, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO2));
+        final PlantingImpl pl3 = new PlantingImpl(r1, emp2, LocalDate.of(ANNO3, INTERO, INTERO), LocalDate.of(ANNO4, INTERO2, INTERO));
+
+        //PLANTING MANAGER
+        final PlantingManagerImpl plantingmanager = new PlantingManagerImpl();
+
+        assertTrue(plantingmanager.isMapEmpty());
+
+        plantingmanager.addPlanting(r1, pl3);
+
+        assertFalse(plantingmanager.isMapEmpty());
+
+        plantingmanager.addPlanting((PlantImpl) pl1.getPlant(), pl1);
+        try {
+        plantingmanager.addPlanting((PlantImpl) pl2.getPlant(), pl2);
+        } catch (IllegalArgumentException e) {
+            System.out.println("\npiantata sovrasctitta rifiutata! ok");
+        }
+        System.out.println("fiori nella mappa: " + plantingmanager.getNumFlowersinthemap());
+        //stampe
+
+    }
 }

@@ -8,35 +8,42 @@ package model;
 final class Regex {
 
     /**
+     * NAME
      * name only alphanumeric+"_"+"-" length minimum 2 and max 14
      */
     private static final String NAME = "^[a-zA-Z0-9_-]{2,14}$";
     private static final String NAMEEXEPTION = "Invalid name, only alfanumeric from 2 to 14 permitted";
 
     /**
+     * EMAIL
      * email only string+@+string+.+2or3or4letters
      */
     private static final String EMAIL = "[a-zA-Z0-9._%-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,4}";
     private static final String EMAILEXEPTION = "Invalid email, only string+@+string+.+2or3or4letters permitted";
 
     /**
+     * PHONE
      * all numbers [0-9], more than 0
      */
     private static final String PHONENUMBER = "\\d*";
     private static final String PHONENUMBEREXEPTION = "Invalid phone number, only numbers permitted";
 
     /**
+     * FISCAL CODE
      * only alphanumeric a-z,A-Z,0-9
      */
     private static final String FISCALCODE = "\\w*";
+    //private static final String FISCALCODEAGGRESSIVE = "[a-zA-Z]{6}\d\d[a-zA-Z]\d\d[a-zA-Z]\d\d\d[a-zA-Z]";
     private static final String FISCALCODEEXEPTION = "Invalid fiscal code, only alphanumeric a-z,A-Z,0-9 permitted";
 
     /**
+     * BLANK LINE
      * only blank line 
      */
     private static final String BLANKLINE = "^$";
     private static final String BLANKLINEEXEPTION = "Invalid blank line, no void permitted";
 
+    //FUNCTIONS
     /**
      * the restrictions for the name/surname.
      * @return the string with the restrictions

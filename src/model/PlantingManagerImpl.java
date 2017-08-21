@@ -103,12 +103,12 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     @Override
     public List<PlantingImpl> getSummaryToPickDate(final LocalDate date) {
         //new map, search every plant if in the set a planting ends the date
-        final List<PlantingImpl> picktoday = new LinkedList<>();
+        final List<PlantingImpl> pickdate = new LinkedList<>();
         //ciclo le chiavi
         for (final PlantImpl key : map.keySet()) {
             for (final PlantingImpl planting : map.get(key)) {
                 if (planting.getDates().getSecond() == date) {
-                    picktoday.add(planting);
+                    pickdate.add(planting);
                 }
             }
             /*final Set<PlantingImpl> setpianta = map.get(key);
@@ -121,8 +121,15 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
                 }
             }*/
         }
+<<<<<<< HEAD
         System.out.println(picktoday.toString() + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
         return picktoday;
+=======
+        if (pickdate.isEmpty()) {
+            throw new IllegalArgumentException("no plantings to pick in this date!");
+        }
+        return pickdate;
+>>>>>>> 259262297f99529d9ab37eda5c95fbddedbe10bb
     }
 
     @Override
@@ -133,5 +140,14 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     @Override
     public boolean isMapEmpty() {
         return map.isEmpty();
+    }
+
+    @Override
+    public List<PlantImpl> getPlantsInMap() {
+        final List<PlantImpl> listapiante = new LinkedList<>();
+        for (final PlantImpl key : map.keySet()) {
+            listapiante.add(key);
+        }
+        return listapiante;
     }
 }

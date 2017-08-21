@@ -6,24 +6,48 @@ package model;
 public interface Warehouse {
 
     //water
+    /**
+     * increments the liters user for flowers.
+     * @param liters the number used
+     */
     void addWaterUsed(int liters);
 
-    int getWaterUsed();
+    /**
+     * gets the water used.
+     * @return the total liters used
+     */
+    long getWaterUsed();
 
+    /**
+     * resets the water used.
+     * @return if the action is OK.
+     */
     boolean resetWaterUsed();
 
     //fertilizer
-    void addFertilizerUsed(int liters);
+    /**
+     * increments the Kg of fertilizer used.
+     * @param kg the Kg of fertilized used for the plants.
+     */
+    void addFertilizerUsed(int kg);
 
-    int getFertilizerUsed();
+    /**
+     * returns the fertilizer used in total.
+     * @return the kg of fertilizer totally used.
+     */
+    long getFertilizerUsed();
 
+    /**
+     * resets the amount of fertilizer used.
+     * @return if the action is OK.
+     */
     boolean resetFertilizerUsed();
 
     /**
      * 
      * @return the total plants picked.
      */
-    int getTotalPlantsPicked();
+    long getTotalPlantsPicked();
 
     //ADD plants picked
     /**
@@ -39,7 +63,7 @@ public interface Warehouse {
     /**
      * @param num the number of flower of this type picked.
      */
-    void addSunfloewrPicked(int num);
+    void addSunflowerPicked(int num);
 
     /**
      * @param num the number of flower of this type picked.
@@ -51,36 +75,36 @@ public interface Warehouse {
      */
     void addGenericPicked(int num);
 
-    
+
     //GETTER plants picked
     /**
      * gets the total number of this flower picked.
      * @return number of flowers picked
      */
-    int getRosePicked();
+    long getRosePicked();
 
     /**
      * gets the total number of this flower picked.
      * @return number of flowers picked
      */
-    int getTulipPicked();
+    long getTulipPicked();
 
     /**
      * gets the total number of this flower picked.
      * @return number of flowers picked
      */
-    int getSunflowerPicked();
+    long getSunflowerPicked();
 
     /**
      * gets the total number of this flower picked.
      * @return number of flowers picked
      */
-    int getLilyPicked();
+    long getLilyPicked();
 
     /**
      * gets the total number of this flower picked.
      * @return number of flowers picked
      */
-    int getGenericPicked();
+    long getGenericPicked();
 
 }
