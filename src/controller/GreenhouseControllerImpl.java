@@ -11,15 +11,10 @@ import java.io.ObjectOutputStream;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 
 import model.Greenhouse;
 import model.Pair;
@@ -49,19 +44,18 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     private int numPlantTot = 0;
     private GreenhouseViewImpl view;
-    private final PlantingManager plantingM;
+    private final PlantingManagerImpl plantingM;
     private Greenhouse greenhouse;
     private Optional<PlantImpl> select;
     private LocalDate from;
     private LocalDate to;
-    private List<Boolean> lastGreenhouseStatus;
 
     /**
      * Builder without parameters.
      * 
      */
     public GreenhouseControllerImpl() {
-        PlantingManager model = null;
+        PlantingManagerImpl model = null;
         try {
             model = load();
             System.out.println("planting.dat was loaded");
@@ -70,12 +64,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
         this.view = new GreenhouseViewImpl(this);
         this.plantingM = Optional.ofNullable(model).orElse(new PlantingManagerImpl());
-        this.lastGreenhouseStatus = new ArrayList<>(MAXNUMPLANT);
-        for (int i = 0; i < this.lastGreenhouseStatus.size(); i++) {
-            this.lastGreenhouseStatus.set(i, true);
-        }
         this.select = Optional.empty();
-        this.update();
     }
 
     /**
@@ -85,10 +74,10 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * @throws IOException,
      *             ClassNotFoundException
      */
-    private static PlantingManager load() throws IOException, ClassNotFoundException {
+    private static PlantingManagerImpl load() throws IOException, ClassNotFoundException {
         try (ObjectInputStream input = new ObjectInputStream(
                 new BufferedInputStream(new FileInputStream(PATH)));) {
-            return (PlantingManager) input.readObject();
+            return (PlantingManagerImpl) input.readObject();
         }
     }
 
@@ -99,7 +88,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      *            {@link PlantingManager} stored
      * @throws IOException
      */
-    private static void store(final PlantingManager toWrite) throws IOException {
+    private static void store(final PlantingManagerImpl toWrite) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(
                 new BufferedOutputStream(new FileOutputStream(PATH)))) {
             System.out.println("Debug string in store() " + toWrite);
@@ -114,7 +103,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     public void openPlantingGenerator() {
         int posFree;
         try {
-        posFree = this.greenhouse.minPosFree();
+            posFree = this.greenhouse.minPosFree();
         } catch (NullPointerException e) {
             posFree = 0;
         }
@@ -125,7 +114,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     public List<PlantImpl> getAllPlant() {
         if (!this.greenhouse.isEmpty()) {
             try {
-                return this.greenhouse.getGreenHouse().stream().collect(toList());
+                return this.plantingM.getPlantsInMap().stream().collect(toList());
             } catch (final NullPointerException e) {
                 System.out.println("Error in getAllPlant");
             }
@@ -141,27 +130,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void selectPlant(final int pos) {
-        this.select = Optional.of(this.greenhouse.getGreenHouse().get(pos));
-        if (this.lastGreenhouseStatus.get(pos)) {
-            this.view.setPlantable(true);
-        } else {
-            this.view.setPlantable(false);
-        }
-    }
-
-    @Override
-    public void update() {
-        this.lastGreenhouseStatus = new ArrayList<>(MAXNUMPLANT); 
-        try {
-            List<PlantImpl> slots = this.greenhouse.getGreenHouse();
-            for (PlantImpl b : slots) {
-                final boolean state = this.plantingM.isPlantingAvaiable(b, LocalDate.now(), LocalDate.now());
-                System.out.println(state);
-                this.lastGreenhouseStatus.add(state);
-            }
-        } catch (final NullPointerException e) {
-            System.out.println("Empty Greenhouse");
-        }
+        this.select = Optional.of(this.plantingM.getPlantsInMap().get(pos));
     }
 
     /**
@@ -184,7 +153,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
                 //System.out.println("1 - Debug string in GreenhouseControllerImpl - addPlanting");
                 store(this.plantingM);
                 //System.out.println("2 - Debug string in GreenhouseControllerImpl - addPlanting");
-                this.update();
                 this.view.createPlantButton(p, numPlantTot);
                 //System.out.println("3 - Debug string in GreenhouseControllerImpl - addPlanting");
                 //System.out.println("4 - Debug string in GreenhouseControllerImpl - addPlanting");
@@ -204,7 +172,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         try {
             this.plantingM.removePlanting(this.select.get(), p);
             store(this.plantingM);
-            this.update();
             this.numPlantTot--;
             //this.removePlantButton(pos);
         } catch (IOException e) {
@@ -273,7 +240,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
         try {
             store(this.plantingM);
-            this.update();
             this.view.setPlantable(false);
         } catch (IOException e) {
             this.view.showError(this.view, "File planting.dat not found");
@@ -306,8 +272,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * @return
      */
     public void getPlantsToPickInDate(LocalDate date) {
-        System.out.println(this.plantingM.toString() + "BBBBBBBBBBBBBBBBBB");
-        System.out.println(this.greenhouse.getGreenHouse().toString() + "CCCCCCCCCCCCCCCCCCC");
         List<PlantingImpl> list = this.plantingM.getSummaryToPickDate(date);
         new PlantsToPickTodayTableImpl(list);
 

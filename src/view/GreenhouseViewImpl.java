@@ -251,7 +251,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         try {
             plantsBtns[pos].setLayout(new BorderLayout());
             plantsBtns[pos].setIcon(getPlantIcon(plant.getPlant().getName())); 
-            plantsBtns[pos].setText(plant.getPlant().getName() + " - Picking Date: " + plant.getPlant().getDate());
+            plantsBtns[pos].setText(plant.getPlant().getName() + " - Picking Date: " + plant.getDates().getSecond());
             plantsBtns[pos].setBackground(Colors.getPlantedStatusColor());
 
         } catch (NullPointerException e) {

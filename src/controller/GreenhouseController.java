@@ -43,12 +43,6 @@ public interface GreenhouseController {
     void selectPlant(int pos);
 
     /**
-     * This method updates {@link Greenhouse} and {@link GreenhouseView}.
-     * 
-     */
-    void update();
-
-    /**
      * This method add to the model a new planted {@link Plant}.
      * 
      * @param p
