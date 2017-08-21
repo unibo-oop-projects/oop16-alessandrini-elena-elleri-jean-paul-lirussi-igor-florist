@@ -253,27 +253,16 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         return this.plantingM;
     }
 
-    @Override
-    public void getPlantsToPickToday() {
-        //new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday().values().stream().flatMap(Set :: stream).collect(toList()));
-        //.map(p->p.getValue()).collect(Collectors.toList()
-        //Map<PlantImpl, Set<PlantingImpl>> map = this.plantingM.getSummaryToPickToday();
-        //List<PlantingImpl> list = null;
-        //map.values().forEach(p->list.add((PlantingImpl) p.stream()));
-
-
-        //new PlantsToPickTodayTableImpl(list);
-
-    }
-
     /**
+     * This method get Plants To Pick in a selected day.
      * 
      * @param date
+     *      to check
      * @return
      */
-    public void getPlantsToPickInDate(LocalDate date) {
+    public void getPlantsToPickInDate(final LocalDate date) {
         List<PlantingImpl> list = this.plantingM.getSummaryToPickDate(date);
-        new PlantsToPickTodayTableImpl(list);
+        new PlantsToPickTableImpl(list);
 
     }
 }

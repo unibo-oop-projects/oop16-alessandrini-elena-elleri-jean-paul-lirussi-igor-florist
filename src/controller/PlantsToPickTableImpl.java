@@ -9,10 +9,10 @@ import view.ToBePickedView;
 
 /**
  * 
- * This class implements {@link PlantsToPickTodayTable} interface.
+ * This class implements {@link PlantsToPickTable} interface.
  *
  */
-public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
+public class PlantsToPickTableImpl implements PlantsToPickTable {
 
     private final int numCol = 3;
     private final List<PlantingImpl> plantingList;
@@ -21,12 +21,12 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
     private Object[][] plantingTable;
 
     /**
-     * Builder for {@link PlantsToPickTodayTableImpl}.
+     * Builder for {@link PlantsToPickTableImpl}.
      * 
      * @param plantingList
      *      {@link PlantingImpl}
      */
-    public PlantsToPickTodayTableImpl(final List<PlantingImpl> plantingList) {
+    public PlantsToPickTableImpl(final List<PlantingImpl> plantingList) {
         this.plantingList = plantingList;
         try {
             plantingTable = new Object[plantingList.size()][numCol];

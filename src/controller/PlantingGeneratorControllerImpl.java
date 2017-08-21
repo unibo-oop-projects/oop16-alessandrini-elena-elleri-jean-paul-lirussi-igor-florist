@@ -34,13 +34,16 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     private PlantingImpl planting;
     private LocalDate from;
     private LocalDate to;
+    final int pos;
 
     /**
      * A simple builder for {@link PlantingGeneratorControllerImpl}.
      * 
+     * @param posFree
+     *      first free position
      */
     public PlantingGeneratorControllerImpl(final int posFree) {
-        final int pos = posFree;
+        pos = posFree;
         this.from = LocalDate.now();
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
@@ -71,8 +74,6 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
 
     @Override
     public void updateDate(final LocalDate to) {
-        //System.out.println(this.to + "EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE");
-        //System.out.println(to + "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD");
         this.to = to;
         this.updatePlanting();
     }

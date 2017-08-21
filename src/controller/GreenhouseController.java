@@ -1,8 +1,8 @@
 package controller;
 
 import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
-import java.util.Set;
 
 import model.Plant;
 import model.PlantImpl;
@@ -97,13 +97,9 @@ public interface GreenhouseController {
 
     /**
      * This method open new frame with all the {@link Plant} that have to pick
-     * today.
-     */
-    /**
-     * This method open new frame with all the {@link Plant} that have to pick
-     * today.
+     * in a passed Date.
      * 
-     * @return {@link PlantsToPickTodayTable}.
+     * @param date to check
      */
-    void getPlantsToPickToday();
+    void getPlantsToPickInDate(LocalDate date);
 }
