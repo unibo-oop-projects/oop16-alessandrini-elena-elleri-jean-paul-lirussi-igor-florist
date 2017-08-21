@@ -2,9 +2,9 @@ package model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
-import javax.imageio.ImageTypeSpecifier;
 
 /**
  * implementation of greenhouse.
@@ -12,7 +12,7 @@ import javax.imageio.ImageTypeSpecifier;
 public class GreenhouseImpl implements Greenhouse, Serializable {
 
     /**
-     * UID gerated.
+     * UID generated.
      */
     private static final long serialVersionUID = 8280087398791566092L;
 
@@ -25,8 +25,8 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
 
     private final List<PlantImpl> listapiante;
 
-    private static final int ROWS = 5; //rows available in the greenhouse
-    private static final int COLUMNS = 8; //columns available in the greenhouse
+    private static final int ROWS = 20; //rows available in the greenhouse
+    private static final int COLUMNS = 2; //columns available in the greenhouse
 
     private static final int SPACEAVAILABLE = COLUMNS * ROWS; //lots available in the greenhouse
 
@@ -36,14 +36,12 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
     GreenhouseImpl() {
         this.listapiante = new ArrayList<>();
         //piante iniziali
-        this.numFlowers = 0;
         this.numRose = 0;
         this.numTulip = 0;
         this.numSunflower = 0;
         this.numLily = 0;
         this.numGenericPT = 0;
-        //update
-        //this.updateGreenHouseImpl();
+        this.updateTotalFlowersNum();
     }
 
     //metodi
@@ -65,8 +63,8 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
      */
     @Override
     public boolean isEmpty() {
-        //TODO commentata riga qui sotto
-        //this.updateGreenHouseImpl();
+        //necessaria per tenere la lista aggiornata e non fare controlli su numeri vecchi
+        this.updateGreenHouseImpl();
         if (this.getNumFlowers() < 0) {
             throw new IllegalArgumentException();
         }
@@ -74,28 +72,25 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
     }
 
     //gli update private
-//TODO funzione inutilizzata nel programma, non debuggo per non perdere tempo
-    
-    
-    /*
+
     private boolean updateGreenHouseImpl() {
         this.updateTotalFlowersNum();
         if (this.listapiante.size() != this.numFlowers) {
             this.listapiante.clear();
             for (int i = 0; i < numRose; i++) {
-                listapiante.add(new Rose());
+                listapiante.add(new Rose(this.minPosFree()));
             }
             for (int i = 0; i < numTulip; i++) {
-                listapiante.add(new Tulip());
+                listapiante.add(new Tulip(this.minPosFree()));
             }
             for (int i = 0; i < numSunflower; i++) {
-                listapiante.add(new Sunflower());
+                listapiante.add(new Sunflower(this.minPosFree()));
             }
             for (int i = 0; i < numLily; i++) {
-                listapiante.add(new Lily());
+                listapiante.add(new Lily(this.minPosFree()));
             }
             for (int i = 0; i < numGenericPT; i++) {
-                listapiante.add(new GenericPT());
+                listapiante.add(new GenericPT(this.minPosFree()));
             }
         }
         if (this.listapiante.size() != this.numFlowers) {
@@ -103,36 +98,22 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         }
         return true;
     }
-    */
 
-    
-    
-    
-    /**
-     * 
-     * @return
-     */
+
+
+    @Override
     public int minPosFree() {
-        int i;
-        for (i = 0; i <= this.listapiante.size(); i++) {
-            if (this.listapiante.get(i) == null) {
-                return i;
-            }
+        if (this.listapiante.isEmpty()) {
+            return 0;
         }
-        if (i < 40) {
-            return i;
+        if (listapiante.size() < SPACEAVAILABLE) {
+            return listapiante.size();
         } else {
             return -1;
         }
     }
-    
-    
-    
-    
-    
-    
-    
-    
+
+
     private int updateTotalFlowersNum() {
         numFlowers = (numRose + numTulip + numSunflower + numLily + numGenericPT);
         return numFlowers;
@@ -158,7 +139,7 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         this.numLily = lilyNum;
         this.numGenericPT = genericPTNum;
 
-        //this.updateGreenHouseImpl();
+        this.updateGreenHouseImpl();
     }
 
 
@@ -173,7 +154,7 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         }
         this.numRose = roseNum;
 
-        //this.updateGreenHouseImpl();
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -187,7 +168,7 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         }
         this.numTulip = tulipNum;
 
-        //this.updateGreenHouseImpl();
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -200,7 +181,7 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         }
         this.numSunflower = sunflowerNum;
 
-        //this.updateGreenHouseImpl();
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -213,7 +194,7 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         }
         this.numLily = lilyNum;
 
-        //this.updateGreenHouseImpl();
+        this.updateGreenHouseImpl();
     }
 
     @Override
@@ -226,7 +207,7 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
         }
         this.numGenericPT = genericPTNum;
 
-        //this.updateGreenHouseImpl();
+        this.updateGreenHouseImpl();
     }
 
     //getter fiori

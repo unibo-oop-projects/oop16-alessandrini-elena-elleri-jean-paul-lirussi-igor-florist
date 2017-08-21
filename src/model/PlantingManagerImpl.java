@@ -6,11 +6,9 @@ import java.time.Period;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import com.google.common.base.FinalizablePhantomReference;
 
 /**
  *  the class which manages the plantings for every plant.
@@ -36,29 +34,31 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     }
 
     @Override
-    public boolean addPlanting(final PlantImpl pos, final PlantingImpl planting) {
-        if (map.containsKey(pos)) {
-            this.map.get(pos).add(planting);
-        } else {
-            final Set<PlantingImpl> setperpianta = new HashSet<>();
-            //isPlantingAvaiable(pos, planting.getDates().getFirst(), planting.getDates().getSecond());
-            setperpianta.add(planting);
-            this.map.put(pos, setperpianta);
+    public boolean addPlanting(final PlantImpl plant, final PlantingImpl planting) {
+        if (map.containsKey(plant)) { //se la mappa contiene la pianta
+            if (isPlantingAvaiable(plant, planting.getDates().getFirst(), planting.getDates().getSecond())) {
+                //se si pu√≤ piantare
+                this.map.get(plant).add(planting);
+            } else {
+                throw new IllegalArgumentException("no planting available.");
+            }
+        } else {    //se la mappa non contiene la pianta
+            final Set<PlantingImpl> setperpianta = new HashSet<>(); //nuovo set
+            setperpianta.add(planting); //ci aggiungo la piantata
+            this.map.put(plant, setperpianta);  //metto la nuova pianta con il set nella mappa
         }
         return true;
     }
 
     @Override
-    public boolean removePlanting(final PlantImpl pos, final PlantingImpl planting) {
-        if (map.containsKey(pos)) {
-            return this.map.get(pos).remove(planting);
+    public boolean removePlanting(final PlantImpl plant, final PlantingImpl planting) {
+        if (map.containsKey(plant)) {
+            return this.map.get(plant).remove(planting);
         }
         throw new IllegalArgumentException("no plant find where remove the planting");
     }
 
-    //TODO da scrivere meglio, questo non penso faccia il suo dovere, mettiamo solo piante oggi, non in futuro o nel passato
-    //quindi basta controllare se oggi quel posto Ë libero, senza pos si fa fatica a fare anche questo
-    //con pos Ë un attimo
+    //la chiave rimane la stessa nella mappa quindi funziona
     @Override
     public boolean isPlantingAvaiable(final PlantImpl plant, final LocalDate from, final LocalDate to) {
         final Iterator<PlantingImpl> iterator = map.get(plant).iterator();

@@ -26,6 +26,7 @@ public class Lily extends PlantImpl {
 
     /**
      * costruttore.
+     * @param pos the position of the plant.
      */
     public Lily(final int pos) {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
@@ -33,8 +34,8 @@ public class Lily extends PlantImpl {
     }
 
     /**
-     * 
-     * @return
+     * the position of the plant.
+     * @return the position of the plant.
      */
     public int getPosition() {
         return this.pos;

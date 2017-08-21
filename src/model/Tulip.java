@@ -26,15 +26,16 @@ public class Tulip extends PlantImpl {
 
     /**
      * costruttore.
+     * @param pos the position of the plant.
      */
     public Tulip(final int pos) {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
         this.pos = pos;
     }
-    
+
     /**
-     * 
-     * @return
+     * the position of the plant.
+     * @return the position of the plant.
      */
     public int getPosition() {
         return this.pos;

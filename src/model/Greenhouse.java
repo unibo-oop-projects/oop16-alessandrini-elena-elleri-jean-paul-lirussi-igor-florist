@@ -38,7 +38,7 @@ public interface Greenhouse {
     /**
      * This method return the minimum free position in the list.
      * 
-     * @return a int that represent the spot
+     * @return a integer that represent the spot free in the list.
      */
     int minPosFree();
 

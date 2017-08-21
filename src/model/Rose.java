@@ -26,15 +26,16 @@ public class Rose extends PlantImpl {
 
     /**
      * costruttore.
+     * @param pos the position of the plant.
      */
     public Rose(final int pos) {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
         this.pos = pos;
     }
-    
+
     /**
-     * 
-     * @return
+     * the position of the plant.
+     * @return the position of the plant.
      */
     public int getPosition() {
         return this.pos;

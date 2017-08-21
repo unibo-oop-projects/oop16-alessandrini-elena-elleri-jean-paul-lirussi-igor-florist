@@ -236,7 +236,7 @@ public class ModelTest {
         greenH.setRoseNum(INTERO2);
         greenH.setTulipNum(INTERO);
 
-        assertEquals(INTERO, greenH2.getNumFlowers());
+        assertEquals(0, greenH2.getNumFlowers());
         assertEquals(greenH.getTulipNum(), greenH.getSunflowerNum());
         assertEquals(greenH.getSunflowerNum() - greenH.getRoseNum(), INTERO - INTERO2);
 

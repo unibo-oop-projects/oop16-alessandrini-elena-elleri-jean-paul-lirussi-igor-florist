@@ -18,6 +18,7 @@ public interface PlantingManager {
 
     /**
      * add a planting.
+     * @param pos the position of the plant
      * @param planting the new planting
      * @return if it's OK the operation
      */
@@ -25,6 +26,7 @@ public interface PlantingManager {
 
     /**
      * remove a planting.
+     * @param pos the position of the plant
      * @param planting the planting to delete
      * @return if it's OK the operation
      */
