@@ -7,6 +7,7 @@ import java.awt.Image;
 import java.awt.ScrollPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -26,6 +27,7 @@ import javax.swing.border.TitledBorder;
 
 import com.toedter.calendar.JCalendar;
 
+import controller.DateUtility;
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
 import controller.PlantingGeneratorControllerImpl;
@@ -75,7 +77,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.employeeController = EmployeeControllerImpl.getInstance();
         //panel to show greenhouse status
         JPanel showGH = new JPanel(new BorderLayout());
-        showGH.setBorder(new TitledBorder("Show Greenhouse"));
+        showGH.setBorder(new TitledBorder("Show Plants to pick on this date"));
         showGH.setBackground(Colors.getBackgroundColor());
 
         //jcalendar to choose date
@@ -87,8 +89,8 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
         //button to update view
         JPanel updatePnl = new JPanel();
-        JButton update = new JButton("Update View");
-        update.addActionListener(l -> this.controller.update());
+        JButton update = new JButton("Show Plants");
+        update.addActionListener(l -> this.controller.getPlantsToPickInDate(DateUtility.convert(calendar.getDate())));
         update.setBackground(Colors.getDarkGreen());
         updatePnl.add(update);
         updatePnl.setBackground(Colors.getBackgroundColor());
@@ -99,23 +101,10 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         showGH.add(update, BorderLayout.AFTER_LAST_LINE);
         showGH.setMaximumSize(new Dimension(Integer.MAX_VALUE, showGH.getMinimumSize().height));
 
-        //panel to show plants that need to be picked up today
-        JPanel toPick = new JPanel(new GridLayout(2, 1));
-        toPick.setBorder(new TitledBorder("Show plants to pick today"));
-        JLabel info = new JLabel("Click on the button if you want to see the plants to be picked today.");
-        JButton show = new JButton("Show Plants");
-        show.addActionListener(l -> this.controller.getPlantsToPickToday());
-        show.setBackground(Colors.getDarkGreen());
-        toPick.add(info);
-        toPick.add(show);
-        toPick.setBackground(Colors.getBackgroundColor());
-        toPick.setVisible(true);
-        toPick.setMaximumSize(new Dimension(Integer.MAX_VALUE, toPick.getMinimumSize().height));
-
         //panel to manage plants
         final JPanel manage = new JPanel(new GridLayout(2, 1));
         manage.setBorder(new TitledBorder("Manage plants"));
-        final JLabel info3 = new JLabel("Click the button to add a plant.");
+        final JLabel info3 = new JLabel("Click the button if you want to add a plant.                              ");
         this.addPlant = new JButton("Add Plant");
         this.addPlant.addActionListener(l -> {
             ctrl.openPlantingGenerator();
@@ -129,24 +118,10 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         manage.setVisible(true);
         manage.setMaximumSize(new Dimension(Integer.MAX_VALUE, manage.getMinimumSize().height));
 
-        final JPanel remove = new JPanel(new GridLayout(2, 1));
-        remove.setBorder(new TitledBorder("Remove plant"));
-        final JLabel info4 = new JLabel("Click the button to remove a plant.");
-        JButton removePlant = new JButton("Remove Plant");
-        removePlant.setBackground(Colors.getDarkGreen());
-
-        remove.add(info4);
-        remove.add(removePlant);
-
-        remove.setBackground(Colors.getBackgroundColor());
-        remove.setVisible(true);
-        remove.setMaximumSize(new Dimension(Integer.MAX_VALUE, remove.getMinimumSize().height));
-
 
         this.cPanel.add(showGH);
         this.cPanel.add(manage);
-        this.cPanel.add(toPick);
-        this.cPanel.add(remove);
+        
 
 
         //create scrollpane to add plants

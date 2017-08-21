@@ -18,7 +18,7 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
     private final List<PlantingImpl> plantingList;
     private ToBePickedView view;
     private int select;
-    private final Object[][] plantingTable;
+    private Object[][] plantingTable;
 
     /**
      * Builder for {@link PlantsToPickTodayTableImpl}.
@@ -28,19 +28,21 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
      */
     public PlantsToPickTodayTableImpl(final List<PlantingImpl> plantingList) {
         this.plantingList = plantingList;
-
-        plantingTable = new Object[plantingList.size()][numCol];
-        for (int i = 0; i < plantingList.size(); i++) {
-            PlantingImpl p = plantingList.get(i);
-            plantingTable[i][0] = p.getPlant().getName();
-            //TODO bisogna riguardarci aggiungendo getPos() in PlantImpl
-            plantingTable[i][1] = p.getDates().
-                    getSecond().
-                    format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
+        try {
+            plantingTable = new Object[plantingList.size()][numCol];
+            for (int i = 0; i < plantingList.size(); i++) {
+                PlantingImpl p = plantingList.get(i);
+                plantingTable[i][0] = p.getPlant().getName();
+                //TODO bisogna riguardarci aggiungendo getPos() in PlantImpl
+                plantingTable[i][1] = p.getDates().
+                        getSecond().
+                        format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
+            }
+            this.view = new ToBePickedView(plantingTable, this);
+            this.view.init();
+        } catch (NullPointerException e) {
+            System.out.println("NullPointerException in PlantToPickTodayTable");
         }
-        this.view = new ToBePickedView(plantingTable, this);
-        this.view.init();
-        
     }
 
     @Override

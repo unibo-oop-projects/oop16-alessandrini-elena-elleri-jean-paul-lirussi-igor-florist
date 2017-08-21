@@ -261,12 +261,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void clearAll() {
-            final List<PlantingImpl> list = /*this.plantingM
-                    .getAll()
-                    .getOrDefault(this.select.get(), Collections.emptySet())
-                    .stream()
-                    .collect(toList());*/
-
+            final List<PlantingImpl> list = 
                     this.plantingM.getSummaryToPickToday()
                     .getOrDefault(this.select.get(), Collections.emptySet())
                     .stream()
@@ -296,12 +291,12 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     public void getPlantsToPickToday() {
         //new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday().values().stream().flatMap(Set :: stream).collect(toList()));
         //.map(p->p.getValue()).collect(Collectors.toList()
-        Map<PlantImpl, Set<PlantingImpl>> map = this.plantingM.getSummaryToPickToday();
-        List<PlantingImpl> list = null;
-        map.values().forEach(p->list.add((PlantingImpl) p.stream()));
-        
+        //Map<PlantImpl, Set<PlantingImpl>> map = this.plantingM.getSummaryToPickToday();
+        //List<PlantingImpl> list = null;
+        //map.values().forEach(p->list.add((PlantingImpl) p.stream()));
 
-        new PlantsToPickTodayTableImpl(list);
+
+        //new PlantsToPickTodayTableImpl(list);
 
     }
 
@@ -310,7 +305,11 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * @param date
      * @return
      */
-    //public PlantsToPickTodayTable getPlantsToPickInDate(LocalDate date) {
-        //TODO, is this method usefull?
-    //}
+    public void getPlantsToPickInDate(LocalDate date) {
+        System.out.println(this.plantingM.toString() + "BBBBBBBBBBBBBBBBBB");
+        System.out.println(this.greenhouse.getGreenHouse().toString() + "CCCCCCCCCCCCCCCCCCC");
+        List<PlantingImpl> list = this.plantingM.getSummaryToPickDate(date);
+        new PlantsToPickTodayTableImpl(list);
+
+    }
 }

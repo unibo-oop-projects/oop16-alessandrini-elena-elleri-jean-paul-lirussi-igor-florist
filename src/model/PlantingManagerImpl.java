@@ -121,6 +121,7 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
                 }
             }*/
         }
+        System.out.println(picktoday.toString() + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAA");
         return picktoday;
     }
 

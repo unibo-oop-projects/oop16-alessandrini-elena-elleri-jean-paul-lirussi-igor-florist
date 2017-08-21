@@ -56,7 +56,8 @@ public class ToBePickedView extends JFrame implements View{
         this.controller = controller;
         
         this.pickPnl.setLayout(new BorderLayout());
-        JButton pickPlant = new JButton("Pick All");
+        JButton pickPlant = new JButton("Pick");
+        pickPlant.setBackground(Colors.getDarkGreen());
         pickPlant.addActionListener(l -> this.controller.removePlating());
         this.pickPnl.add(pickPlant);
         this.setLayout(new GridLayout(0, 1));
@@ -85,6 +86,7 @@ public class ToBePickedView extends JFrame implements View{
         scrollPane.setViewportView(this.table);
         
         JPanel content = new JPanel();
+        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         this.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         content.setBorder(new TitledBorder("Plants to pick today"));
         content.setBackground(Colors.getBackgroundColor());
