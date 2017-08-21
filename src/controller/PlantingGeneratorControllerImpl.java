@@ -47,11 +47,11 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     @Override
     public void updatePlant(final int pos) {
         switch (pos) {
-        case 0: this.selectedPlant = new Rose();break;
-        case 1: this.selectedPlant = new Sunflower();break;
-        case 2: this.selectedPlant = new Tulip();break;
-        case 3: this.selectedPlant = new Lily();break;
-        case 4: this.selectedPlant = new GenericPT();break;
+        case 0: this.selectedPlant = new Rose(); break;
+        case 1: this.selectedPlant = new Sunflower(); break;
+        case 2: this.selectedPlant = new Tulip(); break;
+        case 3: this.selectedPlant = new Lily(); break;
+        case 4: this.selectedPlant = new GenericPT(); break;
         default: System.out.println("Error occured");
     }
         this.updatePlanting();

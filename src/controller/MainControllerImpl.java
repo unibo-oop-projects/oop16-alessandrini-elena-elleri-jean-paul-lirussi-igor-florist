@@ -1,13 +1,10 @@
  package controller;
 
 import java.awt.Image;
-import java.io.BufferedInputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.ObjectInputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -18,9 +15,7 @@ import javax.swing.JPanel;
 import org.apache.commons.io.IOUtils;
 
 import view.GreenhouseView;
-import view.IconsConfiguration;
 import view.MainTabbedPaneImpl;
-import view.PlantingGeneratorView;
 import view.View;
 
 /**
@@ -35,7 +30,7 @@ public final class MainControllerImpl implements MainController {
                                                 + System.getProperty("file.separator")
                                                 + ".thebloomingflorist";
     private static final List<String> CONF_FILES = Arrays.asList("planting.dat", 
-                                                                  "employee.dat");
+                                                                 "employee.dat");
 
     private static final  MainController SINGLETON = new MainControllerImpl();
     private MainTabbedPaneImpl frame;
@@ -97,7 +92,7 @@ public final class MainControllerImpl implements MainController {
             final String path = MAIN_DIRECTORY + System.getProperty("file.separator") + s;
             if (!Files.exists(Paths.get(path))) {
                 try {
-                    InputStream input = this.getClass().getResourceAsStream("/" + s);
+                    InputStream input = this.getClass().getResourceAsStream(System.getProperty("file.separator") + s);
                     IOUtils.copy(input, new FileOutputStream(path));
                     System.out.println(s + " created");
                 } catch (final NullPointerException exc) {

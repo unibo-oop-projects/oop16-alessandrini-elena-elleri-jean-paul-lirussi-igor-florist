@@ -152,7 +152,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @Override
     public void selectEmployee(final int pos) {
         this.select = Optional.of(this.getAllEmployee().get(pos));
-        System.out.println("CCCCCCCCCCCCCCCCCCCCC" + select.toString());
+        System.out.println("Debug string in EmployeeControllerImpl - selectEmployee" + select.toString());
     }
 
     @Override
@@ -166,7 +166,7 @@ public final class EmployeeControllerImpl implements EmployeeController {
 
     @Override
     public List<Employee> getAllEmployee() {
-        System.out.println("getAllEmployee - EmployeeControllerImpl");
+        System.out.println("Debug string in getAllEmployee - EmployeeControllerImpl");
         final List<Employee> list = new ArrayList<>();
         System.out.println("Print all Employee " + employeeM.getAll().toString());
         for (Employee e : employeeM.getAll()) {
