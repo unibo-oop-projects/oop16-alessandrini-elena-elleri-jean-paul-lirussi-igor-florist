@@ -11,10 +11,15 @@ import java.io.ObjectOutputStream;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import model.Greenhouse;
 import model.Pair;
@@ -163,11 +168,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      * This method shows an error if nothing is selected.
      * 
      */
-    private void checkIfSelection() {
-        if (!this.select.isPresent()) {
-            this.view.showError(this.view, "Nothing selected");
-        }
-    }
 
     @Override
     public void addAPlant(final PlantingImpl p) {
@@ -293,11 +293,16 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     }
 
     @Override
-    public PlantsToPickTodayTable getPlantsToPickToday() {
-        return (new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday()
-                .getOrDefault(this.select.get(), Collections.emptySet())
-                .stream()
-                .collect(toList())));
+    public void getPlantsToPickToday() {
+        //new PlantsToPickTodayTableImpl(this.plantingM.getSummaryToPickToday().values().stream().flatMap(Set :: stream).collect(toList()));
+        //.map(p->p.getValue()).collect(Collectors.toList()
+        Map<PlantImpl, Set<PlantingImpl>> map = this.plantingM.getSummaryToPickToday();
+        List<PlantingImpl> list = null;
+        map.values().forEach(p->list.add((PlantingImpl) p.stream()));
+        
+
+        new PlantsToPickTodayTableImpl(list);
+
     }
 
     /**

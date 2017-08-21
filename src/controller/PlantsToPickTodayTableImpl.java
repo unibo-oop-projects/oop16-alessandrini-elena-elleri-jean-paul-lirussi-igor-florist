@@ -2,12 +2,10 @@ package controller;
 
 import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
-import java.util.ArrayList;
 import java.util.List;
 
-import org.omg.CORBA.PUBLIC_MEMBER;
-
 import model.PlantingImpl;
+import view.ToBePickedView;
 
 /**
  * 
@@ -18,6 +16,7 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
 
     private final int numCol = 3;
     private final List<PlantingImpl> plantingList;
+    private ToBePickedView view;
     private int select;
     private final Object[][] plantingTable;
 
@@ -39,15 +38,9 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
                     getSecond().
                     format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
         }
-
-        List<String> list = new ArrayList<>();
-        for (PlantingImpl p : this.plantingList) {
-            list.add("Plant type: " 
-                    + p.getPlant().getName() 
-                    + " To Pick Date: " 
-                    + p.getDates().getSecond().
-                        format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT)));
-        }
+        this.view = new ToBePickedView(plantingTable, this);
+        this.view.init();
+        
     }
 
     @Override

@@ -2,6 +2,8 @@ package controller;
 
 import java.sql.Date;
 import java.util.List;
+import java.util.Set;
+
 import model.Plant;
 import model.PlantImpl;
 import model.Planting;
@@ -109,5 +111,5 @@ public interface GreenhouseController {
      * 
      * @return {@link PlantsToPickTodayTable}.
      */
-    PlantsToPickTodayTable getPlantsToPickToday();
+    void getPlantsToPickToday();
 }

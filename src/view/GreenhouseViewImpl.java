@@ -61,7 +61,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private GreenhouseControllerImpl controller;
     private EmployeeControllerImpl employeeController;
     private PlantingGeneratorView addPlantFrame;
-    private ToBePickedView toBePickedFrame = new ToBePickedView();
+    //private ToBePickedView toBePickedFrame = new ToBePickedView();
     private PlantImpl select;
     /**
      * builder.
@@ -104,7 +104,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         toPick.setBorder(new TitledBorder("Show plants to pick today"));
         JLabel info = new JLabel("Click on the button if you want to see the plants to be picked today.");
         JButton show = new JButton("Show Plants");
-        show.addActionListener(l -> this.toBePickedFrame.setVisible(true));
+        show.addActionListener(l -> this.controller.getPlantsToPickToday());
         show.setBackground(Colors.getDarkGreen());
         toPick.add(info);
         toPick.add(show);
@@ -128,12 +128,11 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         manage.setBackground(Colors.getBackgroundColor());
         manage.setVisible(true);
         manage.setMaximumSize(new Dimension(Integer.MAX_VALUE, manage.getMinimumSize().height));
-        
+
         final JPanel remove = new JPanel(new GridLayout(2, 1));
         remove.setBorder(new TitledBorder("Remove plant"));
         final JLabel info4 = new JLabel("Click the button to remove a plant.");
         JButton removePlant = new JButton("Remove Plant");
-        removePlant.addActionListener(l -> this.controller.deletePlant(controller.getInstance().getPlantingManager().getAll().get(select)));
         removePlant.setBackground(Colors.getDarkGreen());
 
         remove.add(info4);
@@ -205,7 +204,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
        // this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
         
-        this.plants.setBackground(Colors.getPlantedStatusColor());
+        this.plants.setBackground(Colors.getBackgroundColor());
 
         this.greenhouse.add(scrollPane);
         this.greenhouse.setBorder(new TitledBorder("Greenhouse"));
