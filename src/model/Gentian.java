@@ -10,10 +10,10 @@ public class Gentian extends PlantImpl {
 
     private static final int FIORITURA = 5; //giorni di fioritura
 
-    private static final String NAME = "Genziana";
+    private static final String NAME = "Gentian";
     private static final Color COLORE = Color.BLUE;
-    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-gentian.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-gentian.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 

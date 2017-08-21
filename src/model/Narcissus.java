@@ -10,10 +10,10 @@ public class Narcissus extends PlantImpl {
 
     private static final int FIORITURA = 12; //giorni di fioritura
 
-    private static final String NAME = "Narciso";
+    private static final String NAME = "Narcissus";
     private static final Color COLORE = Color.YELLOW;
-    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-narcissus.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-narcissus.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 

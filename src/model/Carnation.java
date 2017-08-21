@@ -17,10 +17,10 @@ public class Carnation extends PlantImpl  {
 
     private static final int FIORITURA = 22; //giorni di fioritura
 
-    private static final String NAME = "Garofano";
+    private static final String NAME = "Carnation";
     private static final Color COLORE = Color.PINK;
-    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-carnation.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-carnation.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 

@@ -1,12 +1,18 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * implementation of greenhouse.
  */
-public class GreenhouseImpl implements Greenhouse {
+public class GreenhouseImpl implements Greenhouse, Serializable {
+
+    /**
+     * UID gerated.
+     */
+    private static final long serialVersionUID = 8280087398791566092L;
 
     private int numFlowers;
     private int numRose;
@@ -21,6 +27,8 @@ public class GreenhouseImpl implements Greenhouse {
     private static final int COLUMNS = 8; //columns available in the greenhouse
 
     private static final int SPACEAVAILABLE = COLUMNS * ROWS; //lots available in the greenhouse
+
+    private static final String SPACEEXEPTION = "No such space in greenhouse"; //for exeption
 
     //costruttore
     GreenhouseImpl() {
@@ -105,7 +113,10 @@ public class GreenhouseImpl implements Greenhouse {
     @Override
     public void setAllFlowerNum(final int roseNum, final int tulipNum, final int sunflowerNum, final int lilyNum, final int genericPTNum) {
         if (roseNum < 0 || tulipNum < 0 || sunflowerNum < 0 || lilyNum < 0 ||  genericPTNum < 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("numbers can not be negative");
+        }
+        if (roseNum + tulipNum + sunflowerNum + lilyNum + genericPTNum > SPACEAVAILABLE) {
+            throw new IllegalArgumentException(SPACEEXEPTION);
         }
         this.numRose = roseNum;
         this.numTulip = tulipNum;
@@ -123,6 +134,9 @@ public class GreenhouseImpl implements Greenhouse {
         if (roseNum < 0) {
             throw new IllegalArgumentException();
         }
+        if (roseNum + this.numTulip + this.numSunflower + this.numLily + this.numGenericPT > SPACEAVAILABLE) {
+            throw new IllegalArgumentException(SPACEEXEPTION);
+        }
         this.numRose = roseNum;
 
         this.updateGreenHouseImpl();
@@ -132,6 +146,10 @@ public class GreenhouseImpl implements Greenhouse {
     public void setTulipNum(final int tulipNum) {
         if (tulipNum < 0) {
             throw new IllegalArgumentException();
+        }
+
+        if (this.numRose + tulipNum + this.numSunflower + this.numLily + this.numGenericPT > SPACEAVAILABLE) {
+            throw new IllegalArgumentException(SPACEEXEPTION);
         }
         this.numTulip = tulipNum;
 
@@ -143,6 +161,9 @@ public class GreenhouseImpl implements Greenhouse {
         if (sunflowerNum < 0) {
         throw new IllegalArgumentException();
         }
+        if (this.numRose + this.numTulip + sunflowerNum + this.numLily + this.numGenericPT > SPACEAVAILABLE) {
+            throw new IllegalArgumentException(SPACEEXEPTION);
+        }
         this.numSunflower = sunflowerNum;
 
         this.updateGreenHouseImpl();
@@ -153,6 +174,9 @@ public class GreenhouseImpl implements Greenhouse {
         if (lilyNum < 0) {
             throw new IllegalArgumentException();
         }
+        if (this.numRose + this.numTulip + this.numSunflower + lilyNum + this.numGenericPT > SPACEAVAILABLE) {
+            throw new IllegalArgumentException(SPACEEXEPTION);
+        }
         this.numLily = lilyNum;
 
         this.updateGreenHouseImpl();
@@ -162,6 +186,9 @@ public class GreenhouseImpl implements Greenhouse {
     public void setGenericPTNum(final int genericPTNum) {
         if (genericPTNum < 0) {
             throw new IllegalArgumentException();
+        }
+        if (this.numRose + this.numTulip + this.numSunflower + this.numLily + genericPTNum > SPACEAVAILABLE) {
+            throw new IllegalArgumentException(SPACEEXEPTION);
         }
         this.numGenericPT = genericPTNum;
 

@@ -10,10 +10,10 @@ public class Daisy extends PlantImpl {
 
     private static final int FIORITURA = 8; //giorni di fioritura
 
-    private static final String NAME = "Margherita";
+    private static final String NAME = "Daisy";
     private static final Color COLORE = Color.WHITE;
-    private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
-    private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file
+    private static final String PATHDESCRIPTION = "res/model.descriptions/des-daisy.txt"; // descrizione da file
+    private static final String IMAGEDESCRIPTION = "res/model.images/img-daisy.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
 
 

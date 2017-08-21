@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
@@ -7,7 +8,12 @@ import java.util.Set;
 /**
  * manager for the employees.
  */
-public class EmployeeManagerImpl implements EmployeeManager {
+public class EmployeeManagerImpl implements EmployeeManager, Serializable {
+
+    /**
+     * UID generated
+     */
+    private static final long serialVersionUID = 7516890639802876731L;
 
     private Set<Employee> setdipendenti;
 
