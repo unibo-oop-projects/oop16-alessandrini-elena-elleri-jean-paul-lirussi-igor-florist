@@ -121,6 +121,9 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
                 }
             }*/
         }
+        if (picktoday.isEmpty()) {
+            throw new IllegalArgumentException("no plantings to pick in this date!");
+        }
         return picktoday;
     }
 
