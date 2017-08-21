@@ -13,6 +13,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import model.Greenhouse;
@@ -101,31 +102,20 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         }
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    /**
+     * 
+     * 
+     */
+    public void openPlantingGenerator() {
+        int posFree;
+        try {
+        posFree = this.greenhouse.minPosFree();
+        } catch (NullPointerException e) {
+            posFree = 0;
+        }
+        new PlantingGeneratorControllerImpl(posFree);
+    }
+
     @Override
     public List<PlantImpl> getAllPlant() {
         if (!this.greenhouse.isEmpty()) {
@@ -144,15 +134,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         this.to = DateUtility.convert(date);
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
     @Override
     public void selectPlant(final int pos) {
         this.select = Optional.of(this.greenhouse.getGreenHouse().get(pos));
@@ -190,15 +171,18 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
 
     @Override
     public void addAPlant(final PlantingImpl p) {
-        this.checkIfSelection();
         if (this.isGreenhouseFull()) {
             this.view.showError(this.view, "The Greenhouse is full of plant");
         } else {
             try {
-                this.plantingM.addPlanting(p);
+                try {
+                    this.plantingM.addPlanting(this.select.get(), p);
+                } catch (NoSuchElementException e) {
+
+                }
                 //System.out.println(this.plantingM.getAll().containsKey(p.getPlant()));
                 //System.out.println("1 - Debug string in GreenhouseControllerImpl - addPlanting");
-//store(this.plantingM);
+                store(this.plantingM);
                 //System.out.println("2 - Debug string in GreenhouseControllerImpl - addPlanting");
                 this.update();
                 this.view.createPlantButton(p, numPlantTot);
@@ -206,10 +190,10 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
                 //System.out.println("4 - Debug string in GreenhouseControllerImpl - addPlanting");
                 this.numPlantTot++;
                 //System.out.println("5 - Debug string in GreenhouseControllerImpl - addPlanting");
-            } /*catch (IOException e) {
+            } catch (IOException e) {
                 System.out.println("Debug string in GreenhouseControllerImpl - addPlanting");
                 this.view.showError(this.view, "File planting.dat not found");
-            } */catch (IllegalStateException e) {
+            } catch (IllegalStateException e) {
                 this.view.showError(this.view, "Illegal state exception");
             }
         }
@@ -218,7 +202,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void removePlant(final PlantingImpl p) {
         try {
-            this.plantingM.removePlanting(p);
+            this.plantingM.removePlanting(this.select.get(), p);
             store(this.plantingM);
             this.update();
             this.numPlantTot--;
@@ -289,7 +273,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
                     .collect(toList());
 
         for (PlantingImpl p : list) {
-            this.plantingM.removePlanting(p);
+            this.plantingM.removePlanting((PlantImpl) p.getPlant(), p);
         }
 
         try {

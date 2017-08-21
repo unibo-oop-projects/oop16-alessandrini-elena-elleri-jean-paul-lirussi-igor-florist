@@ -15,7 +15,7 @@ public class Tulip extends PlantImpl {
     private static final String PATHDESCRIPTION = "res/model.descriptions/des-tulip.txt"; // descrizione da file
     private static final String IMAGEDESCRIPTION = "res/model.images/img-tulip.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
-
+    private final int pos;
 
     /**
      * serial number.
@@ -27,7 +27,16 @@ public class Tulip extends PlantImpl {
     /**
      * costruttore.
      */
-    public Tulip() {
+    public Tulip(final int pos) {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
+        this.pos = pos;
+    }
+    
+    /**
+     * 
+     * @return
+     */
+    public int getPosition() {
+        return this.pos;
     }
 }

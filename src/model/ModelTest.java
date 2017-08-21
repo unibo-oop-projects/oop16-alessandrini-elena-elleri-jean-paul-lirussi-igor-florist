@@ -90,7 +90,7 @@ public class ModelTest {
     @Test
     public void test3() {
         System.out.println("\n>>Test3");
-        final Rose r1 = new Rose();
+        final Rose r1 = new Rose(0);
         final Narcissus n1 = new Narcissus();
         final Carnation g1 = new Carnation();
         //controllo colori
@@ -283,7 +283,7 @@ public class ModelTest {
     public void test8() {
         System.out.println("\n>>Test8");
         //nuova piante
-        final Rose r1 = new Rose();
+        final Rose r1 = new Rose(1);
         final Narcissus n1 = new Narcissus();
         n1.setCondition(Condition.BUD);
         n1.setWatered(true);

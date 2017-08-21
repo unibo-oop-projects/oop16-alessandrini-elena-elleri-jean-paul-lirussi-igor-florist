@@ -36,6 +36,13 @@ public interface Greenhouse {
     boolean isEmpty(); 
 
     /**
+     * This method return the minimum free position in the list.
+     * 
+     * @return a int that represent the spot
+     */
+    int minPosFree();
+
+    /**
      * 
      * @return list of plant
      */

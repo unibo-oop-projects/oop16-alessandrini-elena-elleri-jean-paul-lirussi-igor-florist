@@ -21,14 +21,14 @@ public interface PlantingManager {
      * @param planting the new planting
      * @return if it's OK the operation
      */
-    boolean addPlanting(PlantingImpl planting);
+    boolean addPlanting(PlantImpl pos, PlantingImpl planting);
 
     /**
      * remove a planting.
      * @param planting the planting to delete
      * @return if it's OK the operation
      */
-    boolean removePlanting(PlantingImpl planting);
+    boolean removePlanting(PlantImpl pos, PlantingImpl planting);
 
     /**
      * checks if a planting can be made in a period.
