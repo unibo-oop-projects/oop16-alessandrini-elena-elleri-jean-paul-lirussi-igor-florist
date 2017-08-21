@@ -146,7 +146,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
 
         //create scrollpane to add plants
-        this.plants.setLayout(new GridLayout(40, 1));
+        this.plants.setLayout(new GridLayout(20, 2));
         
         for(int i = 0; i < NUM_PLANTS; i++){
             plantsBtns[i] = new JToggleButton("");

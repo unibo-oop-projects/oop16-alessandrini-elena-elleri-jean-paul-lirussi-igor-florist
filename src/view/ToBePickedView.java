@@ -2,6 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Image;
 import java.awt.List;
 import java.awt.Panel;
@@ -16,10 +17,13 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.JToggleButton;
 import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableModel;
 
 import controller.GreenhouseControllerImpl;
+import controller.PlantsToPickTodayTable;
 import model.PlantImpl;
 
 //import controller.GreenhouseControllerImpl;
@@ -38,10 +42,16 @@ public class ToBePickedView extends JFrame {
     private GreenhouseControllerImpl controller;
     private ArrayList<JToggleButton> plantsBtns = new ArrayList<>();
     private ButtonGroup flowersBtnGroup = new ButtonGroup(); 
+    private static final String[] TABLE_COLUMNS = { "Name", "Picking Date"};
+    private JTable table;
+    private final JPanel tablePnl;
+    private PlantsToPickTodayTable plantsToPickTodayTable;
+
     /**
      * 
      */
     public ToBePickedView() {
+        this.plantsToPickTodayTable = this.controller.getPlantsToPickToday();
         JPanel content = new JPanel();
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         content.setBorder(new TitledBorder("Plants to pick today"));
@@ -59,15 +69,15 @@ public class ToBePickedView extends JFrame {
 
         
         this.scrollPane = new JScrollPane(this.plants);
-        this.plants.setLayout(new BoxLayout(this.plants, BoxLayout.Y_AXIS));
-        
+        this.plants.setLayout(new BorderLayout());
+        /*
         try {
             this.controller.getAllPlant().forEach(e -> {
                 if (e.getCondition().equals(true)) {
                     JToggleButton btn = new JToggleButton();
                     btn.setLayout(new BorderLayout());
                     btn.setIcon(getPlantIcon(e.getPlant()));
-                    btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
+                    btn.setText(e.getName());
                     btn.setEnabled(false);
                     this.plantsBtns.add(btn);
                 }
@@ -91,9 +101,11 @@ public class ToBePickedView extends JFrame {
         for (JToggleButton btn : plantsBtns) {
             this.plants.add(btn);
         }
-        
+        */
+        this.tablePnl = new JPanel(new BorderLayout());
+        this.plants.add(tablePnl, BorderLayout.NORTH);
         content.add(textPnl);
-        content.add(plants);
+        content.add(scrollPane);
         content.add(pickBtn);
         pickAll.addActionListener(l -> this.controller.clearAll());
 
@@ -101,31 +113,43 @@ public class ToBePickedView extends JFrame {
         this.setContentPane(content);
         this.pack();
         this.setVisible(false);
+        try {
+            this.rebuildTable(this.plantsToPickTodayTable.getToPickTable());
+        } catch (NullPointerException e) {
+            JToggleButton btn = new JToggleButton();
+            btn.setText("There are no plants to pick");
+            btn.setEnabled(false);
+            this.plants.add(btn);
+            pickAll.setEnabled(false);
+            }
         }
-    /**
-     * 
-     * @param plant
-     * @return
-     */
-    public ImageIcon getPlantIcon(PlantImpl plant) {
-        
-		switch (plant.getName()) {
-		case "Rose":
-			ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
-			return roseIcn;
-		case "Sunflower":
-			ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
-			return sunflowerIcn;
-		case "Tulip":
-			ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
-			return tulipIcn;
-		case "Lily":
-			ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
-			return lilyIcn;
-		default:
-			ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
-			return genericIcn;
-		}
+    
+    
+    public void rebuildTable(final Object[][] plantsToPick) {
+        final DefaultTableModel dtm = new DefaultTableModel(plantsToPick, TABLE_COLUMNS) {
+            /**
+             * 
+             */
+    
+            private static final long serialVersionUID = 1L;
+
+            @Override
+            public boolean isCellEditable(final int row, final int column) {
+                return false;
+            }
+        };
+        this.table = new JTable(dtm);
+        this.table.getSelectionModel().addListSelectionListener(x -> {
+            final int row = this.table.convertRowIndexToModel(this.table.getSelectedRow());
+            this.controller.selectPlant(row);
+        });
+        this.tablePnl.removeAll();
+        JScrollPane tableScrollPane = new JScrollPane(this.table);
+        tableScrollPane.setBackground(Colors.getBackgroundColor());
+        this.tablePnl.add(tableScrollPane, BorderLayout.NORTH);
+        tablePnl.setBackground(Colors.getBackgroundColor());
+        this.validate();
+        this.repaint();
     }
 
 }
