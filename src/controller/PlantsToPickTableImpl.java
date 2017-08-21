@@ -33,7 +33,6 @@ public class PlantsToPickTableImpl implements PlantsToPickTable {
             for (int i = 0; i < plantingList.size(); i++) {
                 PlantingImpl p = plantingList.get(i);
                 plantingTable[i][0] = p.getPlant().getName();
-                //TODO bisogna riguardarci aggiungendo getPos() in PlantImpl
                 plantingTable[i][1] = p.getDates().
                         getSecond().
                         format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
