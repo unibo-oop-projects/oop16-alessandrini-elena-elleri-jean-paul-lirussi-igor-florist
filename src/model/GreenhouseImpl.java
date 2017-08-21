@@ -3,6 +3,8 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.imageio.ImageTypeSpecifier;
+
 /**
  * implementation of greenhouse.
  */
@@ -33,7 +35,7 @@ public class GreenhouseImpl implements Greenhouse {
         this.numLily = 0;
         this.numGenericPT = 0;
         //update
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
     //metodi
@@ -55,7 +57,8 @@ public class GreenhouseImpl implements Greenhouse {
      */
     @Override
     public boolean isEmpty() {
-        this.updateGreenHouseImpl();
+        //TODO commentata riga qui sotto
+        //this.updateGreenHouseImpl();
         if (this.getNumFlowers() < 0) {
             throw new IllegalArgumentException();
         }
@@ -63,7 +66,10 @@ public class GreenhouseImpl implements Greenhouse {
     }
 
     //gli update private
-
+//TODO funzione inutilizzata nel programma, non debuggo per non perdere tempo
+    
+    
+    /*
     private boolean updateGreenHouseImpl() {
         this.updateTotalFlowersNum();
         if (this.listapiante.size() != this.numFlowers) {
@@ -89,8 +95,36 @@ public class GreenhouseImpl implements Greenhouse {
         }
         return true;
     }
+    */
 
-
+    
+    
+    
+    /**
+     * 
+     * @return
+     */
+    public int minPosFree() {
+        int i;
+        for (i = 0; i <= this.listapiante.size(); i++) {
+            if (this.listapiante.get(i) == null) {
+                return i;
+            }
+        }
+        if (i < 40) {
+            return i;
+        } else {
+            return -1;
+        }
+    }
+    
+    
+    
+    
+    
+    
+    
+    
     private int updateTotalFlowersNum() {
         numFlowers = (numRose + numTulip + numSunflower + numLily + numGenericPT);
         return numFlowers;
@@ -113,7 +147,7 @@ public class GreenhouseImpl implements Greenhouse {
         this.numLily = lilyNum;
         this.numGenericPT = genericPTNum;
 
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
 
@@ -125,7 +159,7 @@ public class GreenhouseImpl implements Greenhouse {
         }
         this.numRose = roseNum;
 
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
     @Override
@@ -135,7 +169,7 @@ public class GreenhouseImpl implements Greenhouse {
         }
         this.numTulip = tulipNum;
 
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
     @Override
@@ -145,7 +179,7 @@ public class GreenhouseImpl implements Greenhouse {
         }
         this.numSunflower = sunflowerNum;
 
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
     @Override
@@ -155,7 +189,7 @@ public class GreenhouseImpl implements Greenhouse {
         }
         this.numLily = lilyNum;
 
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
     @Override
@@ -165,7 +199,7 @@ public class GreenhouseImpl implements Greenhouse {
         }
         this.numGenericPT = genericPTNum;
 
-        this.updateGreenHouseImpl();
+        //this.updateGreenHouseImpl();
     }
 
     //getter fiori

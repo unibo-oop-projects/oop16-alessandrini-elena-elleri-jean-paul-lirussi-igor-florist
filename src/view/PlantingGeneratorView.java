@@ -71,13 +71,13 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         sunflowerBtn.setText("Sunflower");
         sunflowerBtn.setBackground(Colors.getDarkGreen());
         sunflowerBtn.addActionListener(l -> {
-            PlantImpl sunflower = new Sunflower();
+            //////////////////////////////////////////////////////////////////////////////////
+            PlantImpl sunflower = new Sunflower(0);
             try {
                 this.controller.updatePlant(1);
             } catch (NullPointerException e) {
                 System.out.println("NullPointerException selectType");
             }
-            
         });
 
         ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
@@ -87,7 +87,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         roseBtn.setText("Rose");
         roseBtn.setBackground(Colors.getDarkGreen());
         roseBtn.addActionListener(l -> {
-            PlantImpl rose = new Rose();
+            ////////////////////////////////////////////////////////////////////////////////////
+            PlantImpl rose = new Rose(0);
             try {
                 this.controller.updatePlant(0);
             } catch (NullPointerException e) {
@@ -102,7 +103,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         lilyBtn.setText("Lily");
         lilyBtn.setBackground(Colors.getDarkGreen());
         lilyBtn.addActionListener(l -> {
-            PlantImpl lily = new Lily();
+            PlantImpl lily = new Lily(0);
             try {
                 this.controller.updatePlant(3);
             } catch (NullPointerException e) {
@@ -117,7 +118,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         tulipBtn.setText("Tulip");
         tulipBtn.setBackground(Colors.getDarkGreen());
         tulipBtn.addActionListener(l -> {
-            PlantImpl tulip = new Tulip();
+            PlantImpl tulip = new Tulip(0);
             try {
                 this.controller.updatePlant(2);
             } catch (NullPointerException e) {
@@ -132,7 +133,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         genericBtn.setText("Generic");
         genericBtn.setBackground(Colors.getDarkGreen());
         genericBtn.addActionListener(l -> {
-            PlantImpl generic = new GenericPT();
+            PlantImpl generic = new GenericPT(0);
             try {
                 this.controller.updatePlant(4);
             } catch (NullPointerException e) {

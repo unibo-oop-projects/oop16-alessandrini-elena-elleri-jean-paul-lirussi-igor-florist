@@ -6,8 +6,11 @@ import java.time.Period;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import com.google.common.base.FinalizablePhantomReference;
 
 /**
  *  the class which manages the plantings for every plant.
@@ -33,25 +36,29 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     }
 
     @Override
-    public boolean addPlanting(final PlantingImpl planting) {
-        if (map.containsKey(planting.getPlant())) {
-            this.map.get(planting.getPlant()).add(planting);
+    public boolean addPlanting(final PlantImpl pos, final PlantingImpl planting) {
+        if (map.containsKey(pos)) {
+            this.map.get(pos).add(planting);
         } else {
             final Set<PlantingImpl> setperpianta = new HashSet<>();
+            //isPlantingAvaiable(pos, planting.getDates().getFirst(), planting.getDates().getSecond());
             setperpianta.add(planting);
-            this.map.put((PlantImpl) planting.getPlant(), setperpianta);
+            this.map.put(pos, setperpianta);
         }
         return true;
     }
 
     @Override
-    public boolean removePlanting(final PlantingImpl planting) {
-        if (map.containsKey(planting.getPlant())) {
-            return this.map.get(planting.getPlant()).remove(planting);
+    public boolean removePlanting(final PlantImpl pos, final PlantingImpl planting) {
+        if (map.containsKey(pos)) {
+            return this.map.get(pos).remove(planting);
         }
         throw new IllegalArgumentException("no plant find where remove the planting");
     }
 
+    //TODO da scrivere meglio, questo non penso faccia il suo dovere, mettiamo solo piante oggi, non in futuro o nel passato
+    //quindi basta controllare se oggi quel posto è libero, senza pos si fa fatica a fare anche questo
+    //con pos è un attimo
     @Override
     public boolean isPlantingAvaiable(final PlantImpl plant, final LocalDate from, final LocalDate to) {
         final Iterator<PlantingImpl> iterator = map.get(plant).iterator();

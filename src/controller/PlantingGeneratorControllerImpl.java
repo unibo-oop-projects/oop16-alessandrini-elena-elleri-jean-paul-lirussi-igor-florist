@@ -35,7 +35,8 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
      * A simple builder for {@link PlantingGeneratorControllerImpl}.
      * 
      */
-    public PlantingGeneratorControllerImpl() {
+    public PlantingGeneratorControllerImpl(final int posFree) {
+        final int pos = posFree;
         this.from = LocalDate.now();
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
@@ -47,11 +48,11 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     @Override
     public void updatePlant(final int pos) {
         switch (pos) {
-        case 0: this.selectedPlant = new Rose(); break;
-        case 1: this.selectedPlant = new Sunflower(); break;
-        case 2: this.selectedPlant = new Tulip(); break;
-        case 3: this.selectedPlant = new Lily(); break;
-        case 4: this.selectedPlant = new GenericPT(); break;
+        case 0: this.selectedPlant = new Rose(pos); break;
+        case 1: this.selectedPlant = new Sunflower(pos); break;
+        case 2: this.selectedPlant = new Tulip(pos); break;
+        case 3: this.selectedPlant = new Lily(pos); break;
+        case 4: this.selectedPlant = new GenericPT(pos); break;
         default: System.out.println("Error occured");
     }
         this.updatePlanting();
@@ -70,6 +71,8 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
         this.to = to;
         this.updatePlanting();
     }
+    
+    
 
     @Override
     public void updateEmployee(final int pos) {

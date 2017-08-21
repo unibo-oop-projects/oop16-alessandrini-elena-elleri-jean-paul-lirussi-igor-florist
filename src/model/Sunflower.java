@@ -15,7 +15,7 @@ public class Sunflower extends PlantImpl {
     private static final String PATHDESCRIPTION = "res/model.descriptions/des-sunflower.txt"; // descrizione da file
     private static final String IMAGEDESCRIPTION = "res/model.images/img-sunflower.jpg"; // immagine da file
     private static final Period BTIME = Period.ofDays(FIORITURA);
-
+    private final int pos;
 
     /**
      * serial number.
@@ -27,7 +27,16 @@ public class Sunflower extends PlantImpl {
     /**
      * costruttore.
      */
-    public Sunflower() {
+    public Sunflower(final int pos) {
         super(NAME, COLORE, PATHDESCRIPTION, IMAGEDESCRIPTION, BTIME);
+        this.pos = pos;
+    }
+    
+    /**
+     * 
+     * @return
+     */
+    public int getPosition() {
+        return this.pos;
     }
 }
