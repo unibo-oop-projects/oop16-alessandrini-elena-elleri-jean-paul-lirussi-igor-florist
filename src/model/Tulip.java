@@ -10,7 +10,7 @@ public class Tulip extends PlantImpl {
 
     private static final int FIORITURA = 21; //giorni di fioritura
 
-    private static final String NAME = "Tulipano";
+    private static final String NAME = "Tulip";
     private static final Color COLORE = Color.RED;
     private static final String PATHDESCRIPTION = "res/model.descriptions/des-tulip.txt"; // descrizione da file
     private static final String IMAGEDESCRIPTION = "res/model.images/img-tulip.jpg"; // immagine da file

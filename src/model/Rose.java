@@ -10,7 +10,7 @@ public class Rose extends PlantImpl {
 
     private static final int FIORITURA = 13; //giorni di fioritura
 
-    private static final String NAME = "Rosa";
+    private static final String NAME = "Rose";
     private static final Color COLORE = Color.RED;
     private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
     private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file

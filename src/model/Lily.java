@@ -10,7 +10,7 @@ public class Lily extends PlantImpl {
 
     private static final int FIORITURA = 3; //giorni di fioritura
 
-    private static final String NAME = "Giglio";
+    private static final String NAME = "Lily";
     private static final Color COLORE = Color.ORANGE;
     private static final String PATHDESCRIPTION = "res/model.descriptions/des-rose.txt"; // descrizione da file
     private static final String IMAGEDESCRIPTION = "res/model.images/img-rose.jpg"; // immagine da file

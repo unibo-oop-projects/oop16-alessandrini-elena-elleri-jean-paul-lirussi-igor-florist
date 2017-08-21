@@ -33,7 +33,7 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
 
         this.tabs = new ArrayList<>(); //new array of tabs
         this.tabbedPane = new JTabbedPane(JTabbedPane.LEFT); //creates the tabbed pane
-        tabbedPane.setBackground(Colors.getBackgroundColor());
+        tabbedPane.setBackground(Colors.getFreeStatusColor());
         this.getContentPane().add(tabbedPane); //adds content to the JTabbedPane
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setTitle("The Blooming Florist");

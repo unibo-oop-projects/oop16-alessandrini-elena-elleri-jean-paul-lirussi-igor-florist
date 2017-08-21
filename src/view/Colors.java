@@ -10,7 +10,7 @@ public class Colors {
     private static final Color DARK_GREEN = new Color(174, 213, 129);
     private static final Color GREENHOUSE_COLOR = new Color(188, 170, 164);
     private static final Color PLANTED_STATUS_COLOR = new Color(255, 202, 40); //cambiare il colore
-    private static final Color FREE_STATUS_COLOR = new Color(174, 213, 129);
+    private static final Color FREE_STATUS_COLOR = new Color(241, 248, 233);
 
 
     public static Color getBackgroundColor() {

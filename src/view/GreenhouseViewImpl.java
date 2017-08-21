@@ -42,8 +42,11 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      * 
      */
     private static final long serialVersionUID = 6568500909251069681L;
-    private static final int DIMENSION = 40;
-    private JToggleButton plantsBtns[] = new JToggleButton[40]; //list of buttons representing the flowers in the greenhouse
+    private static final int DIMENSION = 50;
+    private static final int NUM_PLANTS = 40;
+    private JToggleButton[] plantsBtns = new JToggleButton[NUM_PLANTS]; //list of buttons representing the flowers in the greenhouse
+    private JPanel[] plantsPanels = new JPanel[NUM_PLANTS]; //list of buttons representing the flowers in the greenhouse
+
     private ButtonGroup flowersBtnGroup = new ButtonGroup();
     private JPanel scrollPnl = new JPanel();
     private JPanel plants = new JPanel();
@@ -107,7 +110,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //panel to manage plants
         final JPanel manage = new JPanel(new GridLayout(2, 1));
         manage.setBorder(new TitledBorder("Manage plants"));
-        final JLabel info3 = new JLabel("Select a space, then click the button to add a plant.");
+        final JLabel info3 = new JLabel("Click the button to add a plant.");
         this.addPlant = new JButton("Add Plant");
         this.addPlant.addActionListener(l -> {
             new PlantingGeneratorControllerImpl();
@@ -120,21 +123,39 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         manage.setBackground(Colors.getBackgroundColor());
         manage.setVisible(true);
         manage.setMaximumSize(new Dimension(Integer.MAX_VALUE, manage.getMinimumSize().height));
+        
+        final JPanel remove = new JPanel(new GridLayout(2, 1));
+        remove.setBorder(new TitledBorder("Remove plant"));
+        final JLabel info4 = new JLabel("Click the button to remove a plant.");
+        JButton removePlant = new JButton("Remove Plant");
+        //removePlant.addActionListener(l -> this.controller.removePlant());
+        removePlant.setBackground(Colors.getDarkGreen());
+
+        remove.add(info4);
+        remove.add(removePlant);
+
+        remove.setBackground(Colors.getBackgroundColor());
+        remove.setVisible(true);
+        remove.setMaximumSize(new Dimension(Integer.MAX_VALUE, remove.getMinimumSize().height));
+
 
         this.cPanel.add(showGH);
         this.cPanel.add(manage);
         this.cPanel.add(toPick);
+        this.cPanel.add(remove);
+
 
         //create scrollpane to add plants
-        this.plants.setLayout(new BoxLayout(plants, BoxLayout.Y_AXIS));
-        for(int i = 0; i < 40; i++){
+        this.plants.setLayout(new GridLayout(40, 1));
+        
+        for(int i = 0; i < NUM_PLANTS; i++){
             plantsBtns[i] = new JToggleButton("");
             plantsBtns[i].setText("Empty Space");
-            plantsBtns[i].setBackground(Colors.getBackgroundColor());
+            plantsBtns[i].setBackground(Colors.getFreeStatusColor());
             this.flowersBtnGroup.add(plantsBtns[i]);
         }
 
-
+        
         /*
         //create button and add info of the plant to the button
         try {
@@ -178,10 +199,11 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
        // this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
         
-        
+        this.plants.setBackground(Colors.getPlantedStatusColor());
+
         this.greenhouse.add(scrollPane);
         this.greenhouse.setBorder(new TitledBorder("Greenhouse"));
-        this.greenhouse.setBackground(Colors.getGreenhouseColor());
+        this.greenhouse.setBackground(Colors.getBackgroundColor());
 
         this.setLayout(new BorderLayout());
 
@@ -206,8 +228,8 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     }
     /**
      * gets the right icon associated with the plant.
-     * @param plant
-     *              plant in the greenhouse
+     * @param name
+     *              name of the plant
      * @return
      *          right icon for the plants
      */
@@ -242,18 +264,28 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
      * creates the plant button with the given information.
      * @param plant
      *              plant with its information
+     * @param pos
+     *              index of the button
      */
     public void createPlantButton(final PlantingImpl plant, final int pos) {
         try {
             plantsBtns[pos].setLayout(new BorderLayout());
             plantsBtns[pos].setIcon(getPlantIcon(plant.getPlant().getName())); 
-            plantsBtns[pos].setText(plant.getPlant().getName() /*+ plant.getPlant().getAge() + plant.getPlant().getBloomigTime() 
-                    + plant.getPlant().getCondition() + plant.getPlant().getDate()*/);
+            plantsBtns[pos].setText(plant.getPlant().getName() + " - Picking Date: " + plant.getPlant().getDate());
             plantsBtns[pos].setBackground(Colors.getPlantedStatusColor());
         } catch (NullPointerException e) {
             showError(this, "No plant type selected");
         }
 
+    }
+    /**
+     * removes the plant at the position pos.
+     * @param pos
+     *              index of the plant to remove
+     */
+    public void removePlant(final int pos) {
+        plantsBtns[pos].setText("Empty Space");
+        plantsBtns[pos].setIcon(null);
     }
 
 }

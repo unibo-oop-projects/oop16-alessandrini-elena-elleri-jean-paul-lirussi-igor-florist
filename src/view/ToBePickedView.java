@@ -68,6 +68,7 @@ public class ToBePickedView extends JFrame {
                     btn.setLayout(new BorderLayout());
                     btn.setIcon(getPlantIcon(e.getPlant()));
                     btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
+                    btn.setEnabled(false);
                     this.plantsBtns.add(btn);
                 }
            });
@@ -97,7 +98,6 @@ public class ToBePickedView extends JFrame {
         pickAll.addActionListener(l -> this.controller.clearAll());
 
         this.setBackground(Colors.getGreenhouseColor());
-        
         this.setContentPane(content);
         this.pack();
         this.setVisible(false);
