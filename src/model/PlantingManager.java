@@ -65,6 +65,12 @@ public interface PlantingManager {
   List<PlantingImpl> getSummaryToPickDate(LocalDate date);
 
   /**
+   * the list of plants in the map.
+   * @return all plants in the map
+   */
+  List<PlantImpl> getPlantsInMap();
+
+  /**
    * gets the number of keys (plants) in the map.
    * @return the number of keys
    */
