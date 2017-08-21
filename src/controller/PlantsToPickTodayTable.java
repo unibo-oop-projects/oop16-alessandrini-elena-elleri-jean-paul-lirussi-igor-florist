@@ -20,4 +20,11 @@ public interface PlantsToPickTodayTable {
      * This method remove the selected {@link planting}.
      */
     void removePlating();
+
+    /**
+     * Simple getter of ToPickTable.
+     * 
+     * @return the ToPickTable
+     */
+    Object[][] getToPickTable();
 }
