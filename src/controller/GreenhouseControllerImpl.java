@@ -7,7 +7,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-
+import java.io.Serializable;
 import java.sql.Date;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -23,6 +23,7 @@ import model.PlantImpl;
 import model.PlantingImpl;
 import model.PlantingManager;
 import model.PlantingManagerImpl;
+import model.Rose;
 import view.GreenhouseView;
 import view.GreenhouseViewImpl;
 import static java.util.stream.Collectors.toList;
@@ -139,27 +140,16 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
      */
 
     @Override
-    public void addAPlant(final PlantingImpl p) {
+    public void addAPlant(PlantingImpl p) {
         if (this.isGreenhouseFull()) {
             this.view.showError(this.view, "The Greenhouse is full of plant");
         } else {
             try {
-                try {
-                    this.plantingM.addPlanting(this.select.get(), p);
-                } catch (NoSuchElementException e) {
-
-                }
                 //System.out.println(this.plantingM.getAll().containsKey(p.getPlant()));
-                //System.out.println("1 - Debug string in GreenhouseControllerImpl - addPlanting");
                 store(this.plantingM);
-                //System.out.println("2 - Debug string in GreenhouseControllerImpl - addPlanting");
                 this.view.createPlantButton(p, numPlantTot);
-                //System.out.println("3 - Debug string in GreenhouseControllerImpl - addPlanting");
-                //System.out.println("4 - Debug string in GreenhouseControllerImpl - addPlanting");
                 this.numPlantTot++;
-                //System.out.println("5 - Debug string in GreenhouseControllerImpl - addPlanting");
             } catch (IOException e) {
-                System.out.println("Debug string in GreenhouseControllerImpl - addPlanting");
                 this.view.showError(this.view, "File planting.dat not found");
             } catch (IllegalStateException e) {
                 this.view.showError(this.view, "Illegal state exception");

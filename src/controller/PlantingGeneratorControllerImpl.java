@@ -5,6 +5,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import com.google.common.base.CaseFormat;
+
+import model.Daisy;
 import model.Employee;
 import model.GenericPT;
 import model.Lily;
@@ -34,7 +37,14 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     private PlantingImpl planting;
     private LocalDate from;
     private LocalDate to;
-    final int pos;
+    final int posFree;
+    int pos;
+    
+    private Rose rose;
+    private Sunflower sunflower;
+    private Tulip tulip;
+    private Lily lily;
+    private GenericPT generic;
 
     /**
      * A simple builder for {@link PlantingGeneratorControllerImpl}.
@@ -43,7 +53,7 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
      *      first free position
      */
     public PlantingGeneratorControllerImpl(final int posFree) {
-        pos = posFree;
+        this.posFree = posFree;
         this.from = LocalDate.now();
         this.selectedEmployee = Optional.empty();
         this.empl = EmployeeControllerImpl.getInstance().getAllEmployee();
@@ -54,22 +64,21 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
 
     @Override
     public void updatePlant(final int pos) {
-        switch (pos) {
-            case 0: this.selectedPlant = new Rose(pos); break;
-            case 1: this.selectedPlant = new Sunflower(pos); break;
-            case 2: this.selectedPlant = new Tulip(pos); break;
-            case 3: this.selectedPlant = new Lily(pos); break;
-            case 4: this.selectedPlant = new GenericPT(pos); break;
-            default: System.out.println("Error occured");
-        }
+        this.pos = pos;
         this.updatePlanting();
     }
 
     @Override
     public void updatePlanting() {
         final Employee empl = this.selectedEmployee.orElse(null);
-        PlantImpl plant = this.selectedPlant;
-        this.planting = new PlantingImpl(plant, empl, this.from, this.to);
+        switch(this.pos) {
+            case 0: rose = new Rose(posFree);  this.planting = new PlantingImpl(rose, empl, this.from, this.to); break;
+            case 1: sunflower = new Sunflower(posFree); this.planting = new PlantingImpl(sunflower, empl, this.from, this.to); break;
+            case 2: tulip = new Tulip(posFree); this.planting = new PlantingImpl(tulip, empl, this.from, this.to); break;
+            case 3: lily = new Lily(posFree); this.planting = new PlantingImpl(lily, empl, this.from, this.to); break;
+            case 4: generic = new GenericPT(posFree); this.planting = new PlantingImpl(generic, empl, this.from, this.to); break;
+            default: break;
+        }
     }
 
     @Override
@@ -86,7 +95,14 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
 
     @Override
     public void confirm() {
-        GreenhouseControllerImpl.getInstance().addAPlant(this.planting);
+        switch(this.pos) {
+            case 0: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(rose, this.planting); break;
+            case 1: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(sunflower, this.planting); break;
+            case 2: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(tulip, this.planting); break;
+            case 3: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(lily, this.planting); break;
+            case 4: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(generic, this.planting); break;
+            default: break;
+        }
         this.view.close();
     }
 }
