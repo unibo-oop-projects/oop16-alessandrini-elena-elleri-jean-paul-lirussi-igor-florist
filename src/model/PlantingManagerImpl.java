@@ -25,7 +25,7 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
      * initializing map.
      */
     public PlantingManagerImpl() {
-        this.map = new HashMap<>(); //XXX why? hash can be substituted? also in employeemanager
+        this.map = new HashMap<>();
     }
 
     @Override
