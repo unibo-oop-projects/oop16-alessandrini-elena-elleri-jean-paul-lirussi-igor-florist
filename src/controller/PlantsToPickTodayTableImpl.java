@@ -65,7 +65,7 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
             System.out.println("Null Pointer Exception");
         }
     }
-    
+
     @Override
     public Object[][] getToPickTable() {
         return this.plantingTable;

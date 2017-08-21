@@ -25,13 +25,11 @@ public interface GreenhouseController {
     /**
      * This method sets selected dates.
      * 
-     * @param from 
-     *            {@link Date}
-     * @param  to 
+     * @param date
      *            {@link Date}
      *
      */
-    void selectDates(Date from, Date to);
+    void selectDate(Date date);
 
     /**
      * This method controls click on a button that represents a {@link PlantImpl}.
@@ -79,7 +77,7 @@ public interface GreenhouseController {
      * 
      * @return true or false
      */
-    boolean isGreenhousefull();
+    boolean isGreenhouseFull();
 
     /**
      * This method returns the {@link GreenhouseView}.
