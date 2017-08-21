@@ -4,19 +4,11 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.ScrollPane;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
 
-import javax.sound.midi.VoiceStatus;
 import javax.swing.AbstractButton;
-import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -30,12 +22,8 @@ import com.toedter.calendar.JCalendar;
 import controller.DateUtility;
 import controller.EmployeeControllerImpl;
 import controller.GreenhouseControllerImpl;
-import controller.PlantingGeneratorControllerImpl;
-import model.Plant;
 import model.PlantImpl;
 import model.PlantingImpl;
-import model.Rose;
-
 
 
 /**
@@ -63,7 +51,6 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private GreenhouseControllerImpl controller;
     private EmployeeControllerImpl employeeController;
     private PlantingGeneratorView addPlantFrame;
-    //private ToBePickedView toBePickedFrame = new ToBePickedView();
     private PlantImpl select;
     /**
      * builder.
@@ -75,7 +62,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.scrollPane.setSize(greenhouse.getSize());
         this.controller = ctrl;
         this.employeeController = EmployeeControllerImpl.getInstance();
-        //panel to show greenhouse status
+        //panel to show plants to pick on the chosen day
         JPanel showGH = new JPanel(new BorderLayout());
         showGH.setBorder(new TitledBorder("Show Plants to pick on this date"));
         showGH.setBackground(Colors.getBackgroundColor());
@@ -87,10 +74,13 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         calendarPnl.add(calendar, BorderLayout.CENTER);
         calendarPnl.setBackground(Colors.getBackgroundColor());
 
-        //button to update view
+        //button to show plants
         JPanel updatePnl = new JPanel();
         JButton update = new JButton("Show Plants");
-        update.addActionListener(l -> this.controller.getPlantsToPickInDate(DateUtility.convert(calendar.getDate())));
+        update.addActionListener(l -> {
+            this.controller.getPlantsToPickInDate(DateUtility.convert(calendar.getDate()));
+            System.out.println(DateUtility.convert(calendar.getDate()));
+        });
         update.setBackground(Colors.getDarkGreen());
         updatePnl.add(update);
         updatePnl.setBackground(Colors.getBackgroundColor());
@@ -121,13 +111,12 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
         this.cPanel.add(showGH);
         this.cPanel.add(manage);
-        
 
 
         //create scrollpane to add plants
-        this.plants.setLayout(new GridLayout(20, 2));
+        this.plants.setLayout(new GridLayout(NUM_PLANTS / 2, 2));
 
-        for(int i = 0; i < NUM_PLANTS; i++){
+        for (int i = 0; i < NUM_PLANTS; i++) {
             plantsBtns[i] = new JToggleButton("");
             plantsBtns[i].setText("Empty Space");
             plantsBtns[i].setBackground(Colors.getFreeStatusColor());
@@ -136,49 +125,12 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         }
 
 
-        /*
-        //create button and add info of the plant to the button
-        try {
-            this.controller.getAllPlant().forEach(e -> {
-                JToggleButton btn = new JToggleButton();
-                btn.setLayout(new BorderLayout());
-                //btn.setIcon(getPlantIcon(e.getPlant()));
-                btn.setText(e.getName() + e.getAge() + e.getBloomigTime() + e.getCondition() + e.getDate());
-                this.plantsBtns.add(btn);
-           });
-        } catch (NullPointerException e2) {
-            System.out.println("NullPointerException GreenhouseView");
-            JLabel text = new JLabel("The greenhouse is empty");
-            plants.add(text);
-           // this.plantsBtns.add(btn);
-        }
-    */
-
-        //create button group of plants
-        /*
-        this.plantsBtns.forEach(b -> {
-            this.flowersBtnGroup.add(b);
-            this.plants.add(b);
-        });
-        */
-
         //set plant status color
         for (final JToggleButton btn : plantsBtns) {
-            /*
-            if (btn.getText().equals("Empty Space")) {
-                btn.setBackground(Colors.getFreeStatusColor());
-                }
-            else {
-                btn.setBackground(Colors.getPlantedStatusColor());
-                }
-            * 
-            */
-
             this.plants.add(btn);
         }
 
-       // this.scrollPnl.add(this.scrollPane, BorderLayout.NORTH);
-        
+
         this.plants.setBackground(Colors.getBackgroundColor());
 
         this.greenhouse.add(scrollPane);
@@ -279,8 +231,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
       /**
        * 
        * @param plant
+       *            plant
        */
-      public void setPlantSelected(PlantImpl plant) {
+      public void setPlantSelected(final PlantImpl plant) {
           this.select = plant;
       }
 
