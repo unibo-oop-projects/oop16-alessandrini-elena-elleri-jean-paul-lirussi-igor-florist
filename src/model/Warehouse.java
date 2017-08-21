@@ -25,7 +25,7 @@ public interface Warehouse {
      */
     int getTotalPlantsPicked();
 
-    //add plants picked
+    //ADD plants picked
     /**
      * @param num the number of flower of this type picked.
      */
@@ -51,15 +51,36 @@ public interface Warehouse {
      */
     void addGenericPicked(int num);
 
-    //get plants picked
+    
+    //GETTER plants picked
+    /**
+     * gets the total number of this flower picked.
+     * @return number of flowers picked
+     */
     int getRosePicked();
 
+    /**
+     * gets the total number of this flower picked.
+     * @return number of flowers picked
+     */
     int getTulipPicked();
 
+    /**
+     * gets the total number of this flower picked.
+     * @return number of flowers picked
+     */
     int getSunflowerPicked();
 
+    /**
+     * gets the total number of this flower picked.
+     * @return number of flowers picked
+     */
     int getLilyPicked();
 
+    /**
+     * gets the total number of this flower picked.
+     * @return number of flowers picked
+     */
     int getGenericPicked();
 
 }

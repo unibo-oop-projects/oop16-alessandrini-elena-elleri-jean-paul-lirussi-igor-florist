@@ -6,6 +6,8 @@ import java.time.Period;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -99,12 +101,17 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     }
 
     @Override
-    public Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickDate(final LocalDate date) {
+    public List<PlantingImpl> getSummaryToPickDate(final LocalDate date) {
         //new map, search every plant if in the set a planting ends the date
-        final Map<PlantImpl, Set<PlantingImpl>> picktoday = new HashMap<>();
+        final List<PlantingImpl> picktoday = new LinkedList<>();
         //ciclo le chiavi
         for (final PlantImpl key : map.keySet()) {
-            final Set<PlantingImpl> setpianta = map.get(key);
+            for (final PlantingImpl planting : map.get(key)) {
+                if (planting.getDates().getSecond() == date) {
+                    picktoday.add(planting);
+                }
+            }
+            /*final Set<PlantingImpl> setpianta = map.get(key);
             //devo iterare il set alla ricerca di una piantata che termina il giorno passato
             //potevo utilizzare anche un while creando l'iteratore prima
             for (final Iterator<PlantingImpl> iteratore = setpianta.iterator(); iteratore.hasNext();) {
@@ -112,7 +119,7 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
                 if (planting.getDates().getSecond() == date) {
                     picktoday.put(key, setpianta);
                 }
-            }
+            }*/
         }
         return picktoday;
     }

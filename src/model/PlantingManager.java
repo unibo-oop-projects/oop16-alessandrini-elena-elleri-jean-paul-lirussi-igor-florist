@@ -2,6 +2,7 @@ package model;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -61,7 +62,7 @@ public interface PlantingManager {
    * @param date the date the plants need to be picked
    * @return plants to pickup today
    */
-  Map<PlantImpl, Set<PlantingImpl>> getSummaryToPickDate(LocalDate date);
+  List<PlantingImpl> getSummaryToPickDate(LocalDate date);
 
   /**
    * gets the number of keys (plants) in the map.
