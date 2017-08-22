@@ -7,7 +7,7 @@ import java.time.Period;
 /**
  * interface of the "planting a plant" act. 
  */
-public interface Planting extends Serializable{
+public interface Planting extends Serializable {
 
     /**
      * 
