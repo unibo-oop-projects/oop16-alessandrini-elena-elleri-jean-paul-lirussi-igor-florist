@@ -211,14 +211,12 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         }
 
     }
-    /**
-     * removes the plant at the position pos.
-     * @param pos
-     *              index of the plant to remove
-     */
-    public void resetPlantButton(final int pos) {
+
+    @Override
+    public void resetPlantButton(int pos) {
         plantsBtns[pos].setText("Empty Space");
         plantsBtns[pos].setIcon(null);
+        plantsBtns[pos].setBackground(Colors.getFreeStatusColor());
     }
 
     private ActionListener actionListener = new ActionListener() {

@@ -56,6 +56,7 @@ public class PlantsToPickTableImpl implements PlantsToPickTable {
         try {
             PlantingImpl plantingToRemove = this.plantingList.get(select);
             GreenhouseControllerImpl.getInstance().getPlantingManager().removePlanting((PlantImpl) plantingToRemove.getPlant(), plantingToRemove);
+            GreenhouseControllerImpl.getInstance().getGreenhouseView().resetPlantButton(this.select);
         } catch (NullPointerException e) { 
             System.out.println("Null Pointer Exception");
         }

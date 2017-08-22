@@ -19,4 +19,11 @@ public interface GreenhouseView {
      *              status of the plant
      */
     void setPlantable(boolean status);
+
+    /**
+     * 
+     * @param pos
+     *      of the {@link Plant}
+     */
+    void resetPlantButton(int pos);
 }

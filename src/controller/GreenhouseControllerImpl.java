@@ -141,12 +141,12 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         } else {
             try {
                 //System.out.println(this.plantingM.getAll().containsKey(p.getPlant()));
-                store(this.plantingM);
+                //store(this.plantingM);
                 this.view.createPlantButton(p, numPlantTot);
                 this.numPlantTot++;
-            } catch (IOException e) {
+            } /*catch (IOException e) {
                 this.view.showError(this.view, "File planting.dat not found");
-            } catch (IllegalStateException e) {
+            } */catch (IllegalStateException e) {
                 this.view.showError(this.view, "Illegal state exception");
             }
         }
@@ -155,10 +155,9 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
     @Override
     public void removePlant(final PlantingImpl p) {
         try {
-            this.plantingM.removePlanting(this.select.get(), p);
+            //this.plantingM.removePlanting(this.select.get(), p);
             store(this.plantingM);
             this.numPlantTot--;
-            //this.removePlantButton(pos);
         } catch (IOException e) {
             this.view.showError(this.view, "File planting.dat not found");
         } catch (IllegalStateException e) {

@@ -96,11 +96,21 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     @Override
     public void confirm() {
         switch(this.pos) {
-            case 0: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(rose, this.planting); break;
-            case 1: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(sunflower, this.planting); break;
-            case 2: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(tulip, this.planting); break;
-            case 3: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(lily, this.planting); break;
-            case 4: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(generic, this.planting); break;
+            case 0: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(rose, this.planting); 
+                    GreenhouseControllerImpl.getInstance().addAPlant(planting);
+                    break;
+            case 1: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(sunflower, this.planting); 
+                    GreenhouseControllerImpl.getInstance().addAPlant(planting);
+                    break;
+            case 2: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(tulip, this.planting); 
+                    GreenhouseControllerImpl.getInstance().addAPlant(planting);
+                    break;
+            case 3: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(lily, this.planting); 
+                    GreenhouseControllerImpl.getInstance().addAPlant(planting);
+                    break;
+            case 4: GreenhouseControllerImpl.getInstance().getPlantingManager().addPlanting(generic, this.planting); 
+                    GreenhouseControllerImpl.getInstance().addAPlant(planting);
+                    break;
             default: break;
         }
         this.view.close();
