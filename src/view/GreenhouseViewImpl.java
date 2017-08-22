@@ -6,6 +6,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDate;
 
 import javax.swing.AbstractButton;
 import javax.swing.ButtonGroup;
@@ -38,7 +39,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private static final long serialVersionUID = 6568500909251069681L;
     private static final int DIMENSION = 50;
     private static final int NUM_PLANTS = 40;
-    private JToggleButton[] plantsBtns = new JToggleButton[NUM_PLANTS]; //list of buttons representing the flowers in the greenhouse
+    private JToggleButton[] plantsBtns; //list of buttons representing the flowers in the greenhouse
     private JPanel[] plantsPanels = new JPanel[NUM_PLANTS]; //list of buttons representing the flowers in the greenhouse
 
     private ButtonGroup flowersBtnGroup = new ButtonGroup();
@@ -116,6 +117,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         //create scrollpane to add plants
         this.plants.setLayout(new GridLayout(NUM_PLANTS / 2, 2));
 
+        plantsBtns = new JToggleButton[NUM_PLANTS];
         for (int i = 0; i < NUM_PLANTS; i++) {
             plantsBtns[i] = new JToggleButton("");
             plantsBtns[i].setText("Empty Space");
@@ -217,6 +219,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         plantsBtns[pos].setText("Empty Space");
         plantsBtns[pos].setIcon(null);
         plantsBtns[pos].setBackground(Colors.getFreeStatusColor());
+        
     }
 
     private ActionListener actionListener = new ActionListener() {
@@ -233,6 +236,14 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
        */
       public void setPlantSelected(final PlantImpl plant) {
           this.select = plant;
+      }
+
+      public void updateView(){
+          for (PlantingImpl planting: GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now())){
+              createPlantButton(planting, GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now()).indexOf(planting));
+          }
+      }
+                
       }
 
 }
