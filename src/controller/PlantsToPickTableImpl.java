@@ -6,7 +6,6 @@ import java.util.List;
 
 import model.PlantImpl;
 import model.PlantingImpl;
-import model.Rose;
 import view.ToBePickedView;
 
 /**

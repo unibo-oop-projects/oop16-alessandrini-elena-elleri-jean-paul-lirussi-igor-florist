@@ -62,6 +62,7 @@ public class ToBePickedView extends JFrame implements View{
         pickPlant.addActionListener(l -> {
             this.controller.removePlanting();
             new GreenhouseViewImpl(this.greenhouseControllerImpl);
+            setVisible(false);
         });
         this.pickPnl.add(pickPlant);
         this.setLayout(new GridLayout(0, 1));

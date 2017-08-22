@@ -426,7 +426,6 @@ public class ModelTest {
     /**
      * Test 11. Finale. 
      * test Planting Manager.
-     * \(°□°)/ ︵ ┻━┻ 
      */
     @Test
     public void testFinale() {

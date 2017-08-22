@@ -47,16 +47,13 @@ public final class MainControllerImpl implements MainController {
 
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
-        //final Icon greenhouseIcon = IconsConfiguration.getIcons().getGreenhouseIcon().get();
         ImageIcon greenhouseIcon = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
         this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseIcon);
 
         ImageIcon employeeIcon = new ImageIcon(new ImageIcon("res/employees.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
-        //final Icon employeeIcon = IconsConfiguration.getIcons().getEmployeesIcon().get();
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
 
         ImageIcon infoIcon = new ImageIcon(new ImageIcon("res/info.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
-        //final Icon infoIcon = IconsConfiguration.getIcons().getInfoIcon().get();
         this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", infoIcon);
 
     }

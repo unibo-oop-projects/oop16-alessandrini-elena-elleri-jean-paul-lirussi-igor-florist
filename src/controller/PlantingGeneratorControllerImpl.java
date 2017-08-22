@@ -37,9 +37,9 @@ public class PlantingGeneratorControllerImpl implements PlantingGeneratorControl
     private PlantingImpl planting;
     private LocalDate from;
     private LocalDate to;
-    final int posFree;
-    int pos;
-    
+    private final int posFree;
+    private int pos;
+
     private Rose rose;
     private Sunflower sunflower;
     private Tulip tulip;

@@ -7,6 +7,7 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
+import java.util.Calendar;
 
 import javax.swing.AbstractButton;
 import javax.swing.ButtonGroup;
@@ -55,6 +56,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
     private EmployeeControllerImpl employeeController;
     private PlantingGeneratorView addPlantFrame;
     private PlantImpl select;
+    private JCalendar calendar;
     /**
      * builder.
      * @param ctrl
@@ -72,7 +74,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
         //jcalendar to choose date
         JPanel calendarPnl = new JPanel(new BorderLayout());
-        JCalendar calendar = new JCalendar();
+        this.calendar = new JCalendar();
         //calendar.setBackground(c1);
         calendarPnl.add(calendar, BorderLayout.CENTER);
         calendarPnl.setBackground(Colors.getBackgroundColor());
@@ -138,7 +140,7 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         this.plants.setBackground(Colors.getBackgroundColor());
 
         this.greenhouse.add(scrollPane);
-        this.greenhouse.setBorder(new TitledBorder("Greenhouse"));
+        this.greenhouse.setBorder(new TitledBorder("Today's Greenhouse"));
         this.greenhouse.setBackground(Colors.getBackgroundColor());
 
         this.setLayout(new BorderLayout());
@@ -240,8 +242,8 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
           this.select = plant;
       }
 
-      public void updateView(){
-          for (PlantingImpl planting: GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now())){
+      public void updateView() {
+          for (PlantingImpl planting: GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now())) {
               createPlantButton(planting, GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now()).indexOf(planting));
           }
       }
