@@ -19,7 +19,7 @@ public interface PlantsToPickTable {
     /**
      * This method remove the selected {@link planting}.
      */
-    void removePlating();
+    void removePlanting();
 
     /**
      * Simple getter of ToPickTable.

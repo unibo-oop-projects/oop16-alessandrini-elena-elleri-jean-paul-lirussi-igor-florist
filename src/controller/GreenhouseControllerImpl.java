@@ -134,11 +134,6 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         this.select = Optional.of(this.plantingM.getPlantsInMap().get(pos));
     }
 
-    /**
-     * This method shows an error if nothing is selected.
-     * 
-     */
-
     @Override
     public void addAPlant(PlantingImpl p) {
         if (this.isGreenhouseFull()) {

@@ -4,6 +4,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.List;
 
+import model.PlantImpl;
 import model.PlantingImpl;
 import view.ToBePickedView;
 
@@ -51,10 +52,10 @@ public class PlantsToPickTableImpl implements PlantsToPickTable {
     }
 
     @Override
-    public void removePlating() {
+    public void removePlanting() {
         try {
-        GreenhouseControllerImpl.getInstance()
-            .removePlant(this.plantingList.get(select));
+            PlantingImpl plantingToRemove = this.plantingList.get(select);
+            GreenhouseControllerImpl.getInstance().getPlantingManager().removePlanting((PlantImpl) plantingToRemove.getPlant(), plantingToRemove);
         } catch (NullPointerException e) { 
             System.out.println("Null Pointer Exception");
         }
