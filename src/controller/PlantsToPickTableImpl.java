@@ -4,15 +4,16 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.List;
 
+import model.PlantImpl;
 import model.PlantingImpl;
 import view.ToBePickedView;
 
 /**
  * 
- * This class implements {@link PlantsToPickTodayTable} interface.
+ * This class implements {@link PlantsToPickTable} interface.
  *
  */
-public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
+public class PlantsToPickTableImpl implements PlantsToPickTable {
 
     private final int numCol = 3;
     private final List<PlantingImpl> plantingList;
@@ -21,19 +22,18 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
     private Object[][] plantingTable;
 
     /**
-     * Builder for {@link PlantsToPickTodayTableImpl}.
+     * Builder for {@link PlantsToPickTableImpl}.
      * 
      * @param plantingList
      *      {@link PlantingImpl}
      */
-    public PlantsToPickTodayTableImpl(final List<PlantingImpl> plantingList) {
+    public PlantsToPickTableImpl(final List<PlantingImpl> plantingList) {
         this.plantingList = plantingList;
         try {
             plantingTable = new Object[plantingList.size()][numCol];
             for (int i = 0; i < plantingList.size(); i++) {
                 PlantingImpl p = plantingList.get(i);
                 plantingTable[i][0] = p.getPlant().getName();
-                //TODO bisogna riguardarci aggiungendo getPos() in PlantImpl
                 plantingTable[i][1] = p.getDates().
                         getSecond().
                         format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
@@ -52,10 +52,10 @@ public class PlantsToPickTodayTableImpl implements PlantsToPickTodayTable {
     }
 
     @Override
-    public void removePlating() {
+    public void removePlanting() {
         try {
-        GreenhouseControllerImpl.getInstance()
-            .removePlant(this.plantingList.get(select));
+            PlantingImpl plantingToRemove = this.plantingList.get(select);
+            GreenhouseControllerImpl.getInstance().getPlantingManager().removePlanting((PlantImpl) plantingToRemove.getPlant(), plantingToRemove);
         } catch (NullPointerException e) { 
             System.out.println("Null Pointer Exception");
         }

@@ -6,7 +6,7 @@ package controller;
  * to show all the plants that needs to be picked today.
  *
  */
-public interface PlantsToPickTodayTable {
+public interface PlantsToPickTable {
 
     /**
      * This method select a {@link planting} from it's position.
@@ -19,7 +19,7 @@ public interface PlantsToPickTodayTable {
     /**
      * This method remove the selected {@link planting}.
      */
-    void removePlating();
+    void removePlanting();
 
     /**
      * Simple getter of ToPickTable.

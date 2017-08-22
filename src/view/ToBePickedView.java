@@ -28,8 +28,8 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
 import controller.GreenhouseControllerImpl;
-import controller.PlantsToPickTodayTable;
-import controller.PlantsToPickTodayTableImpl;
+import controller.PlantsToPickTable;
+import controller.PlantsToPickTableImpl;
 import model.PlantImpl;
 
 //import controller.GreenhouseControllerImpl;
@@ -42,7 +42,7 @@ import model.PlantImpl;
 public class ToBePickedView extends JFrame implements View{
 
     private static final long serialVersionUID = 7529931410458800694L;
-    private PlantsToPickTodayTableImpl controller;
+    private PlantsToPickTableImpl controller;
     private static final String[] TABLE_COLUMNS = { "Name", "Picking Date"};
     private final JTable table;
     private final JPanel textPnl = new JPanel();
@@ -52,13 +52,13 @@ public class ToBePickedView extends JFrame implements View{
     /**
      * 
      */
-    public ToBePickedView(final Object[][] info, final PlantsToPickTodayTableImpl  controller) {
+    public ToBePickedView(final Object[][] info, final PlantsToPickTableImpl  controller) {
         this.controller = controller;
         
         this.pickPnl.setLayout(new BorderLayout());
         JButton pickPlant = new JButton("Pick");
         pickPlant.setBackground(Colors.getDarkGreen());
-        pickPlant.addActionListener(l -> this.controller.removePlating());
+        pickPlant.addActionListener(l -> this.controller.removePlanting());
         this.pickPnl.add(pickPlant);
         this.setLayout(new GridLayout(0, 1));
         this.tablePnl = new JPanel();

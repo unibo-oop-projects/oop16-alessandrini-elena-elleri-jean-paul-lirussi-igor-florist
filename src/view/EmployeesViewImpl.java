@@ -4,13 +4,10 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.Toolkit;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Stream;
 
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
@@ -19,12 +16,9 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
 
-import controller.EmployeeController;
 import controller.EmployeeControllerImpl;
 import controller.EmployeeInfo;
 /**
@@ -165,8 +159,6 @@ public class EmployeesViewImpl extends JPanel implements EmployeesView, View {
             final int row = this.table.convertRowIndexToModel(this.table.getSelectedRow());
             this.controller.selectEmployee(row);
         });
-        //this.table.getColumnModel().getColumn(1).setPreferredWidth(90);
-
         this.tablePnl.removeAll();
         JScrollPane tableScrollPane = new JScrollPane(this.table);
         tableScrollPane.setBackground(Colors.getBackgroundColor());

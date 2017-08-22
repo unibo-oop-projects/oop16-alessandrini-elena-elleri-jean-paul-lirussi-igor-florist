@@ -48,7 +48,6 @@ public final class IconsConfiguration {
      *      the {@link Image}
      */
     private Optional<Image> createImage(final String path) {
-        
         return Optional.ofNullable(new ImageIcon(this.getClass().getResource(path)).getImage());
     }
 

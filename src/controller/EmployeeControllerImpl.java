@@ -107,7 +107,6 @@ public final class EmployeeControllerImpl implements EmployeeController {
             return (Set<Employee>) in.readObject();
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("employee.dat cant't be loaded");
-            //this.view.showError(this.view, "employee.dat not found");
         }
         return set;
     }
@@ -179,11 +178,8 @@ public final class EmployeeControllerImpl implements EmployeeController {
     @Override
     public Object[][] getEmployeeTable() {
         final List<Employee> list = this.getAllEmployee();
-        //System.out.println("" + list.toString());
         final Object[][] table = new Object[list.size()][numCol];
-        //System.out.println(list.size());
-        //System.out.println(table.toString());
-
+        
         for (int i = 0; i < list.size(); i++) {
             final Employee e = list.get(i);
             System.out.println(list.get(i));
