@@ -58,7 +58,10 @@ public class ToBePickedView extends JFrame implements View{
         this.pickPnl.setLayout(new BorderLayout());
         JButton pickPlant = new JButton("Pick");
         pickPlant.setBackground(Colors.getDarkGreen());
-        pickPlant.addActionListener(l -> this.controller.removePlanting());
+        pickPlant.addActionListener(l -> {
+            this.controller.removePlanting();
+            setVisible(false);
+        });
         this.pickPnl.add(pickPlant);
         this.setLayout(new GridLayout(0, 1));
         this.tablePnl = new JPanel();

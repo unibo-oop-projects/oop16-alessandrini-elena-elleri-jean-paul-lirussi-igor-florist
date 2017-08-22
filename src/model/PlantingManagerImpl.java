@@ -127,7 +127,6 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
         return pickdate;
     }
 
-
     @Override
     public int getNumFlowersinthemap() {
         return map.size();

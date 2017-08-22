@@ -137,7 +137,8 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         } else {
             try {
                 //store(this.plantingM);
-                this.view.createPlantButton(p, numPlantTot);
+                this.view.updateView();
+                //this.view.createPlantButton(p, numPlantTot);
                 this.numPlantTot++;
             } /*catch (IOException e) {
                 this.view.showError(this.view, "File planting.dat not found");
@@ -152,6 +153,7 @@ public final class GreenhouseControllerImpl implements GreenhouseController {
         try {
             //store(this.plantingM);
             this.numPlantTot--;
+            this.view.updateView();
         } /* catch (IOException e) {
             this.view.showError(this.view, "File planting.dat not found");
         } */ catch (IllegalStateException e) {

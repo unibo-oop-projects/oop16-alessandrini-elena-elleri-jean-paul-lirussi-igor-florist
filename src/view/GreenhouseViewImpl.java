@@ -221,7 +221,6 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
         plantsBtns[pos].setText("Empty Space");
         plantsBtns[pos].setIcon(null);
         plantsBtns[pos].setBackground(Colors.getFreeStatusColor());
-        
     }
 
     private ActionListener actionListener = new ActionListener() {
@@ -246,7 +245,4 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
               createPlantButton(planting, GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now()).indexOf(planting));
           }
       }
-                
-      }
-
 }
