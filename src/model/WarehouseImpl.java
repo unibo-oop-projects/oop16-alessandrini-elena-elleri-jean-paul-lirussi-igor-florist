@@ -31,6 +31,7 @@ public class WarehouseImpl implements Warehouse {
         this.totalnumGenericPT = 0;
     }
 
+    //water
     @Override
     public void addWaterUsed(final int liters) {
        this.water += liters;
@@ -47,6 +48,7 @@ public class WarehouseImpl implements Warehouse {
         return true;
     }
 
+    //fertilizer
     @Override
     public void addFertilizerUsed(final int kg) {
         this.fertilizer += kg;
@@ -63,39 +65,36 @@ public class WarehouseImpl implements Warehouse {
         return true;
     }
 
-    @Override
-    public long getTotalPlantsPicked() {
-        this.updateTotNumFLowers();
-        return totalnumFlowers;
-    }
 
+    //add
     @Override
     public void addRosePicked(final int num) {
         this.totalnumRose += num;
-
+        this.updateTotNumFLowers();
     }
 
     @Override
     public void addTulipPicked(final int num) {
         this.totalnumTulip += num;
-
+        this.updateTotNumFLowers();
     }
 
     @Override
     public void addSunflowerPicked(final int num) {
         this.totalnumSunflower += num;
-
+        this.updateTotNumFLowers();
     }
 
     @Override
     public void addLilyPicked(final int num) {
         this.totalnumLily += num;
-
+        this.updateTotNumFLowers();
     }
 
     @Override
     public void addGenericPicked(final int num) {
         this.totalnumGenericPT += num;
+        this.updateTotNumFLowers();
     }
 
     //GETTER
@@ -124,9 +123,23 @@ public class WarehouseImpl implements Warehouse {
         return totalnumGenericPT;
     }
 
+    //get total
+    @Override
+    public long getTotalPlantsPicked() {
+        this.updateTotNumFLowers();
+        return totalnumFlowers;
+    }
+
     //private
     private boolean updateTotNumFLowers() {
         this.totalnumFlowers = this.totalnumRose + this.totalnumSunflower + this.totalnumTulip + this.totalnumLily + this.totalnumGenericPT;
         return true;
+    }
+
+    //tostring
+    @Override
+    public String toString() {
+        this.updateTotNumFLowers();
+        return ("Il magazzino conta: " + this.totalnumFlowers + " fiori raccolti, " + this.water + " l di acqua, " + this.fertilizer + " kg di fertilizzante usati.");
     }
 }

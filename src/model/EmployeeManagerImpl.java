@@ -62,4 +62,15 @@ public class EmployeeManagerImpl implements EmployeeManager, Serializable {
         return this.setdipendenti.size();
     }
 
+    @Override
+    public String toString() {
+        String result = "";
+        final Iterator<Employee> iterator = setdipendenti.iterator();
+        while (iterator.hasNext()) {
+            final Employee emp = iterator.next();
+            result = result.concat("٩(^‿^)۶ " + emp.getName() + " " + emp.getSurname() + " " + emp.getDuty() + "\n");
+        }
+        return result;
+    }
+
 }

@@ -153,13 +153,27 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     }
 
 
+    @Override
+    public String toString() {
+        String result = "";
+        for (final PlantImpl key : this.map.keySet()) {
+            result = result.concat("\n>PIANTA:" + key.getName());
+             final Set<PlantingImpl> setpiantate = this.map.get(key);
+             for (final Iterator<PlantingImpl> iteratore = setpiantate.iterator(); iteratore.hasNext();) {
+                 final PlantingImpl planting = iteratore.next();
+                 result = result.concat("piantata: " + planting.getDates().getFirst() + " - " + planting.getDates().getSecond());
+             }
+        }
+        return result;
+    }
+
     /**
      * prints all the map in extended format.
      * very useful.
      */
     public void printExtendedMap() {
         for (final PlantImpl key : this.map.keySet()) {
-            System.out.println("\n>>>PIANTA:" + key.getName());
+            System.out.println("\nஇڰۣ—ڿڰۣ—— PIANTA:" + key.getName());
              final Set<PlantingImpl> setpiantate = this.map.get(key);
              for (final Iterator<PlantingImpl> iteratore = setpiantate.iterator(); iteratore.hasNext();) {
                  final PlantingImpl planting = iteratore.next();
