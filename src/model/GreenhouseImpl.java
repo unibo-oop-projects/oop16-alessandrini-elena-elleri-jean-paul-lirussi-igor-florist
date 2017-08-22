@@ -1,6 +1,5 @@
 package model;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,12 +7,7 @@ import java.util.List;
 /**
  * implementation of greenhouse.
  */
-public class GreenhouseImpl implements Greenhouse, Serializable {
-
-    /**
-     * UID generated.
-     */
-    private static final long serialVersionUID = 8280087398791566092L;
+public class GreenhouseImpl implements Greenhouse {
 
     private int numFlowers;
     private int numRose;
@@ -106,6 +100,11 @@ public class GreenhouseImpl implements Greenhouse, Serializable {
             return 0;
         }
         if (listapiante.size() < SPACEAVAILABLE) {
+            for (int i = 0; i < listapiante.size(); i++) {
+                if (listapiante.get(i) == null) {
+                    return i;
+                }
+            }
             return listapiante.size();
         } else {
             return -1;

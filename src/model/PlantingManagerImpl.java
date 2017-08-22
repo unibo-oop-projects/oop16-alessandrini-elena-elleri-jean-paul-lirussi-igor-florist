@@ -56,6 +56,7 @@ public class PlantingManagerImpl implements PlantingManager, Serializable {
     public boolean removePlanting(final PlantImpl plant, final PlantingImpl planting) {
         if (map.containsKey(plant)) {
             return this.map.get(plant).remove(planting);
+            
         }
         throw new IllegalArgumentException("no plant find where remove the planting");
     }

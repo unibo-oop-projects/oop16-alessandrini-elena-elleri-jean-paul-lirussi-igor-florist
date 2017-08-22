@@ -43,7 +43,7 @@ public class ToBePickedView extends JFrame implements View{
 
     private static final long serialVersionUID = 7529931410458800694L;
     private PlantsToPickTableImpl controller;
-    private static final String[] TABLE_COLUMNS = { "Name", "Picking Date"};
+    private static final String[] TABLE_COLUMNS = { "Name", "Picking Date", "Position"};
     private final JTable table;
     private final JPanel textPnl = new JPanel();
     private final JPanel tablePnl;
@@ -54,7 +54,7 @@ public class ToBePickedView extends JFrame implements View{
      */
     public ToBePickedView(final Object[][] info, final PlantsToPickTableImpl  controller) {
         this.controller = controller;
-        
+
         this.pickPnl.setLayout(new BorderLayout());
         JButton pickPlant = new JButton("Pick");
         pickPlant.setBackground(Colors.getDarkGreen());
@@ -66,7 +66,7 @@ public class ToBePickedView extends JFrame implements View{
             /**
              * 
              */
-            private static final long serialVersionUID = 1L;
+            private static final long serialVersionUID = 1273984729834792L;
 
             @Override
             public boolean isCellEditable(final int row, final int column) {
@@ -75,16 +75,16 @@ public class ToBePickedView extends JFrame implements View{
         });
         this.table.getTableHeader().setReorderingAllowed(false);
         this.table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        
-        this.table.getSelectionModel().addListSelectionListener(s->{
+
+        this.table.getSelectionModel().addListSelectionListener(s-> {
             final int row = this.table.convertRowIndexToModel(this.table.getSelectedRow());
             this.controller.selectPlanting(row);
         });
-        
+
         this.tablePnl.add(this.table);
         JScrollPane scrollPane = new JScrollPane(tablePnl);
         scrollPane.setViewportView(this.table);
-        
+
         JPanel content = new JPanel();
         content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         this.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));

@@ -6,6 +6,7 @@ import java.util.List;
 
 import model.PlantImpl;
 import model.PlantingImpl;
+import model.Rose;
 import view.ToBePickedView;
 
 /**
@@ -37,6 +38,7 @@ public class PlantsToPickTableImpl implements PlantsToPickTable {
                 plantingTable[i][1] = p.getDates().
                         getSecond().
                         format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT));
+                plantingTable[i][2] = this.plantingList.indexOf(p);
             }
             this.view = new ToBePickedView(plantingTable, this);
             this.view.init();
@@ -48,15 +50,16 @@ public class PlantsToPickTableImpl implements PlantsToPickTable {
     @Override
     public void selectPlanting(final int pos) {
         this.select = pos;
-        //TODO setRemoveEnable(true);
     }
 
     @Override
     public void removePlanting() {
         try {
-            PlantingImpl plantingToRemove = this.plantingList.get(select);
-            GreenhouseControllerImpl.getInstance().getPlantingManager().removePlanting((PlantImpl) plantingToRemove.getPlant(), plantingToRemove);
-            GreenhouseControllerImpl.getInstance().getGreenhouseView().resetPlantButton(this.select);
+            int posToReset = select;
+            PlantingImpl posToPick = plantingList.get(posToReset);
+            GreenhouseControllerImpl.getInstance().removePlant(posToPick);
+            GreenhouseControllerImpl.getInstance().getPlantingManager().removePlanting((PlantImpl) posToPick.getPlant(), posToPick);
+            GreenhouseControllerImpl.getInstance().getGreenhouseView().resetPlantButton(posToReset);
         } catch (NullPointerException e) { 
             System.out.println("Null Pointer Exception");
         }

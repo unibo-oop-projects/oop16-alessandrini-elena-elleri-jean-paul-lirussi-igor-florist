@@ -1,12 +1,13 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 
 /**
  * interface of the "planting a plant" act. 
  */
-public interface Planting {
+public interface Planting extends Serializable{
 
     /**
      * 

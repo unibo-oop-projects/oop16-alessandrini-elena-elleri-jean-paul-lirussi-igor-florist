@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.List;
@@ -9,7 +10,7 @@ import java.util.Set;
 /**
  * the interface of the class which manages the plantings.
  */
-public interface PlantingManager {
+public interface PlantingManager extends Serializable {
 
     /**
      * gets the whole condition of the program.

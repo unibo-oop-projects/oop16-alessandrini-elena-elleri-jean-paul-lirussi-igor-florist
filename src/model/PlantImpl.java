@@ -7,6 +7,7 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.Serializable;
 //import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.Period;
@@ -16,7 +17,7 @@ import javax.imageio.ImageIO;
 /**
  * implements the plant.
  */
-public abstract class PlantImpl implements Plant {
+public abstract class PlantImpl implements Plant,Serializable {
 
     private static final long serialVersionUID = -675058626311300658L;
 
