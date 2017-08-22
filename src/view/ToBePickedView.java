@@ -48,6 +48,7 @@ public class ToBePickedView extends JFrame implements View{
     private final JPanel textPnl = new JPanel();
     private final JPanel tablePnl;
     private final JPanel pickPnl = new JPanel();
+    private GreenhouseControllerImpl greenhouseControllerImpl;
 
     /**
      * 
@@ -60,7 +61,7 @@ public class ToBePickedView extends JFrame implements View{
         pickPlant.setBackground(Colors.getDarkGreen());
         pickPlant.addActionListener(l -> {
             this.controller.removePlanting();
-            setVisible(false);
+            new GreenhouseViewImpl(this.greenhouseControllerImpl);
         });
         this.pickPnl.add(pickPlant);
         this.setLayout(new GridLayout(0, 1));
