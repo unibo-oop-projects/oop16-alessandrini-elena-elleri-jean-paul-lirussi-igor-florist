@@ -5,7 +5,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.time.LocalDate;
+import java.net.URL;
 import java.util.ArrayList;
 
 import javax.swing.ButtonGroup;
@@ -24,12 +24,6 @@ import com.toedter.calendar.JCalendar;
 import controller.DateUtility;
 import controller.EmployeeControllerImpl;
 import controller.PlantingGeneratorControllerImpl;
-import model.GenericPT;
-import model.Lily;
-import model.PlantImpl;
-import model.Rose;
-import model.Sunflower;
-import model.Tulip;
 /**
  * view used to add a plant to the greenhouse.
  */
@@ -44,9 +38,7 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
     private JTable employeeTable;
     private JPanel employeePnl;
     private PlantingGeneratorControllerImpl controller;
-    private EmployeeControllerImpl employeeController;
     private JScrollPane tableScroll;
-    private final JPanel content = new JPanel();
     private final ChoosingPanelImpl cPanel = new ChoosingPanelImpl();
     private final ArrayList<JToggleButton> selectBtn = new ArrayList<>();
     private final ButtonGroup flowersBtnGroup = new ButtonGroup(); 
@@ -65,7 +57,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
         selectType.setBorder(new TitledBorder("Select type of plant:"));
         selectType.setLayout(new GridLayout(1, NUM_FLOWER_TYPE));
 
-        ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, 
+        final URL sunflowerURL = getClass().getResource("/sunflower.png");
+        ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon(sunflowerURL).getImage().getScaledInstance(DIMENSION, DIMENSION, 
                 Image.SCALE_DEFAULT));
         JToggleButton sunflowerBtn = new JToggleButton();
         sunflowerBtn.setIcon(sunflowerIcn);
@@ -79,7 +72,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
             }
         });
 
-        ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
+        final URL roseURL = getClass().getResource("/rose.png");
+        ImageIcon roseIcn = new ImageIcon(new ImageIcon(roseURL).getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
         JToggleButton roseBtn = new JToggleButton();
         roseBtn.setIcon(roseIcn);
@@ -93,7 +87,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
             }
         });
 
-        ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
+        final URL lilyURL = getClass().getResource("/lily.png");
+        ImageIcon lilyIcn = new ImageIcon(new ImageIcon(lilyURL).getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
         JToggleButton lilyBtn = new JToggleButton();
         lilyBtn.setIcon(lilyIcn);
@@ -107,7 +102,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
             }
         });
 
-        ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
+        final URL tulipURL = getClass().getResource("/tulip.png");
+        ImageIcon tulipIcn = new ImageIcon(new ImageIcon(tulipURL).getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
         JToggleButton tulipBtn = new JToggleButton();
         tulipBtn.setIcon(tulipIcn);
@@ -121,7 +117,8 @@ public class PlantingGeneratorView extends JFrame implements EmployeesView, View
             }
         });
 
-        ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION,
+        final URL genericURL = getClass().getResource("/generic.png");
+        ImageIcon genericIcn = new ImageIcon(new ImageIcon(genericURL).getImage().getScaledInstance(DIMENSION, DIMENSION,
                 Image.SCALE_DEFAULT));
         JToggleButton genericBtn = new JToggleButton();
         genericBtn.setIcon(genericIcn);

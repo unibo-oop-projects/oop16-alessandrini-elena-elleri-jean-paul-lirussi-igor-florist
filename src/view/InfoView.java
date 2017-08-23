@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.net.URL;
 
 import javax.swing.Box;
 
@@ -16,6 +17,7 @@ import javax.swing.JPanel;
 public class InfoView extends JPanel implements View {
 
     private static final long serialVersionUID = -1849749696533486845L;
+    private static final int DIMENSION = 100;
     /**
      * 
      */
@@ -25,7 +27,8 @@ public class InfoView extends JPanel implements View {
         panel.setLayout(new GridLayout(10, 1));
 
         //set icon
-        ImageIcon imageIcon = new ImageIcon(new ImageIcon("res/the_blooming_florist.png").getImage().getScaledInstance(100, 100, Image.SCALE_DEFAULT));
+        final URL iconURL = getClass().getResource("/the_blooming_florist.png");
+        ImageIcon imageIcon = new ImageIcon(new ImageIcon(iconURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
         JLabel icon = new JLabel();
         icon.setIcon(imageIcon);
 

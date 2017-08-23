@@ -1,45 +1,31 @@
 package view;
 
-import static java.util.stream.Collectors.toList;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
+
 import java.awt.GridLayout;
-import java.awt.Image;
-import java.awt.List;
-import java.awt.Panel;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.stream.Stream;
+
 
 import javax.swing.BoxLayout;
-import javax.swing.ButtonGroup;
-import javax.swing.ImageIcon;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.JToggleButton;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 
 import controller.GreenhouseControllerImpl;
-import controller.PlantsToPickTable;
 import controller.PlantsToPickTableImpl;
-import model.PlantImpl;
 
-//import controller.GreenhouseControllerImpl;
-
-//import model.GreenhouseControllerImpl;
 /**
  * View used to easily access to a list of plants that have to
  * be picked today and allows to pick them.
  */
-public class ToBePickedView extends JFrame implements View{
+public class ToBePickedView extends JFrame implements View {
 
     private static final long serialVersionUID = 7529931410458800694L;
     private PlantsToPickTableImpl controller;
@@ -51,7 +37,10 @@ public class ToBePickedView extends JFrame implements View{
     private GreenhouseControllerImpl greenhouseControllerImpl;
 
     /**
-     * 
+     * @param info
+     *              object containing plants to pick today
+     * @param controller
+     *              controller
      */
     public ToBePickedView(final Object[][] info, final PlantsToPickTableImpl  controller) {
         this.controller = controller;
@@ -95,8 +84,7 @@ public class ToBePickedView extends JFrame implements View{
         this.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         content.setBorder(new TitledBorder("Plants to pick today"));
         content.setBackground(Colors.getBackgroundColor());
-        
-        JPanel textPnl = new JPanel();
+
         JLabel text = new JLabel("These are the plants that have to be picked today");
         textPnl.add(text);
         textPnl.setBackground(Colors.getBackgroundColor());

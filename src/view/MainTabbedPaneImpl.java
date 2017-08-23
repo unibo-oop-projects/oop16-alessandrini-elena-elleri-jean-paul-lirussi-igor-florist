@@ -2,7 +2,7 @@ package view;
 
 import java.awt.Component;
 import java.awt.Toolkit;
-
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,7 +39,8 @@ public class MainTabbedPaneImpl extends JFrame implements MainTabbedPane, View {
         this.setTitle("The Blooming Florist");
         this.setSize((int) (screenWidth / PROPORTION), (int) (screenHeight / PROPORTION));
         //set icon
-        ImageIcon genericIcn = new ImageIcon("res/the_blooming_florist.png");
+        final URL iconURL = getClass().getResource("/the_blooming_florist.png");
+        ImageIcon genericIcn = new ImageIcon(iconURL);
         this.setIconImage(genericIcn.getImage());
         this.setContentPane(tabbedPane);
         this.setBackground(Colors.getDarkGreen());
