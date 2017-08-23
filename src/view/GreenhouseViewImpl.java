@@ -6,6 +6,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 import java.time.LocalDate;
 import java.util.Calendar;
 
@@ -176,19 +177,24 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
 
         switch (name) {
         case "Rose":
-            final ImageIcon roseIcn = new ImageIcon(new ImageIcon("res/rose.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final URL roseURL = getClass().getResource("/rose.png");
+            final ImageIcon roseIcn = new ImageIcon(new ImageIcon(roseURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return roseIcn;
         case "Sunflower":
-            final ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon("res/sunflower.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final URL sunflowerURL = getClass().getResource("/sunflower.png");
+            final ImageIcon sunflowerIcn = new ImageIcon(new ImageIcon(sunflowerURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return sunflowerIcn;
         case "Tulip":
-            final ImageIcon tulipIcn = new ImageIcon(new ImageIcon("res/tulip.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final URL tulipURL = getClass().getResource("/tulip.png");
+            final ImageIcon tulipIcn = new ImageIcon(new ImageIcon(tulipURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return tulipIcn;
         case "Lily":
-            final ImageIcon lilyIcn = new ImageIcon(new ImageIcon("res/lily.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final URL lilyURL = getClass().getResource("/lily.png");
+            final ImageIcon lilyIcn = new ImageIcon(new ImageIcon(lilyURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return lilyIcn;
         default:
-            final ImageIcon genericIcn = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
+            final URL genericURL = getClass().getResource("/generic.png");
+            final ImageIcon genericIcn = new ImageIcon(new ImageIcon(genericURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
             return genericIcn;
         }
     }
@@ -241,7 +247,9 @@ public class GreenhouseViewImpl extends JPanel implements GreenhouseView, View {
       public void setPlantSelected(final PlantImpl plant) {
           this.select = plant;
       }
-
+      /**
+       * updates the greenhouse view.
+       */
       public void updateView() {
           for (PlantingImpl planting: GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now())) {
               createPlantButton(planting, GreenhouseControllerImpl.getInstance().getPlantingManager().getSummaryToPickDate(LocalDate.now()).indexOf(planting));

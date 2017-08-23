@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
@@ -33,6 +34,7 @@ public final class MainControllerImpl implements MainController {
                                                                  "employee.dat");
 
     private static final  MainController SINGLETON = new MainControllerImpl();
+    private static final int DIMENSION = 50;
     private MainTabbedPaneImpl frame;
 
     /**
@@ -47,13 +49,16 @@ public final class MainControllerImpl implements MainController {
 
         this.frame = new MainTabbedPaneImpl();
         final GreenhouseView greenhouseView = GreenhouseControllerImpl.getInstance().getGreenhouseView();
-        ImageIcon greenhouseIcon = new ImageIcon(new ImageIcon("res/generic.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
+        final URL greenURL = getClass().getResource("/generic.png");
+        ImageIcon greenhouseIcon = new ImageIcon(new ImageIcon(greenURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
         this.frame.addTab((JPanel) greenhouseView, "Greenhouse", greenhouseIcon);
 
-        ImageIcon employeeIcon = new ImageIcon(new ImageIcon("res/employees.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
+        final URL employeeURL = getClass().getResource("/employees.png");
+        ImageIcon employeeIcon = new ImageIcon(new ImageIcon(employeeURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
         this.frame.addTab(EmployeeControllerImpl.getInstance().getEmployeeView(), "Employees", employeeIcon);
 
-        ImageIcon infoIcon = new ImageIcon(new ImageIcon("res/info.png").getImage().getScaledInstance(50, 50, Image.SCALE_DEFAULT));
+        final URL infoURL = getClass().getResource("/info.png");
+        ImageIcon infoIcon = new ImageIcon(new ImageIcon(infoURL).getImage().getScaledInstance(DIMENSION, DIMENSION, Image.SCALE_DEFAULT));
         this.frame.addTab(InfoController.getInstance().getInfoView(), "Info", infoIcon);
 
     }
