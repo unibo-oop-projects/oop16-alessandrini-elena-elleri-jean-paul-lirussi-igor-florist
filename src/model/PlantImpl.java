@@ -17,7 +17,7 @@ import javax.imageio.ImageIO;
 /**
  * implements the plant.
  */
-public abstract class PlantImpl implements Plant,Serializable {
+public abstract class PlantImpl implements Plant, Serializable {
 
     private static final long serialVersionUID = -675058626311300658L;
 
