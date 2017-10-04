@@ -1,0 +1,182 @@
+Violated encapsulation: 0
+
+Poor design: 16
+src/controller/EmployeeControllerImpl.java:28:	This final field could be made static
+src/controller/PlantingGeneratorControllerImpl.java:32:	Avoid unused private fields such as 'selectedPlant'.
+src/controller/PlantsToPickTableImpl.java:18:	This final field could be made static
+src/controller/PlantsToPickTableImpl.java:20:	Perhaps 'view' could be replaced by a local variable.
+src/controller/TestApplication.java:7:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/view/Colors.java:8:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/view/GreenhouseViewImpl.java:47:	Avoid unused private fields such as 'plantsPanels'.
+src/view/GreenhouseViewImpl.java:50:	Avoid unused private fields such as 'scrollPnl'.
+src/view/GreenhouseViewImpl.java:57:	Avoid unused private fields such as 'employeeController'.
+src/view/GreenhouseViewImpl.java:57:	Perhaps 'employeeController' could be replaced by a local variable.
+src/view/GreenhouseViewImpl.java:58:	Avoid unused private fields such as 'addPlantFrame'.
+src/view/GreenhouseViewImpl.java:59:	Avoid unused private fields such as 'select'.
+src/view/GreenhouseViewImpl.java:59:	Perhaps 'select' could be replaced by a local variable.
+src/view/PlantingGeneratorView.java:45:	Perhaps 'confirm' could be replaced by a local variable.
+src/view/PlantingGeneratorView.java:71:	The String literal "NullPointerException selectType" appears 5 times in this file; the first occurrence is on line 71
+src/view/ToBePickedView.java:35:	Perhaps 'tablePnl' could be replaced by a local variable.
+
+Very bad code practices and potential bugs: 3
+src/view/EmployeesViewImpl.java:125:	Overridable method 'rebuildTable' called during object construction
+src/view/GreenhouseViewImpl.java:238:	Avoid unused local variables such as 'selected'.
+src/view/PlantingGeneratorView.java:166:	Overridable method 'rebuildTable' called during object construction
+
+Bad exception handling: 13
+src/controller/GreenhouseControllerImpl.java:104:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/controller/GreenhouseControllerImpl.java:115:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/controller/MainControllerImpl.java:100:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/controller/PlantsToPickTableImpl.java:44:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/controller/PlantsToPickTableImpl.java:62:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/controller/TestApplication.java:17:	A method/constructor shouldnt explicitly throw java.lang.Exception
+src/view/GreenhouseViewImpl.java:221:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/PlantingGeneratorView.java:70:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/PlantingGeneratorView.java:85:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/PlantingGeneratorView.java:100:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/PlantingGeneratorView.java:115:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/PlantingGeneratorView.java:130:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/PlantingGeneratorView.java:175:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+
+Portability issues: 0
+
+Bad naming: 1
+src/view/EmployeesViewImpl.java:37:	Unnecessary use of fully qualified name 'controller.EmployeeInfo' due to existing import 'controller.EmployeeInfo'
+
+Bad code practices: 7
+src/controller/EmployeeControllerImpl.java:103:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/controller/PlantingGeneratorController.java:5:	Avoid unused imports such as 'model.PlantImpl'
+src/controller/PlantingGeneratorControllerImpl.java:8:	Avoid unused imports such as 'com.google.common.base.CaseFormat'
+src/controller/PlantingGeneratorControllerImpl.java:10:	Avoid unused imports such as 'model.Daisy'
+src/view/GreenhouseViewImpl.java:11:	Avoid unused imports such as 'java.util.Calendar'
+src/view/GreenhouseViewImpl.java:23:	Avoid unused imports such as 'org.junit.experimental.theories.FromDataPoints'
+src/view/PlantingGeneratorView.java:43:	Avoid using implementation types like 'ArrayList'; use the interface instead
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 8
+src/controller/EmployeeControllerImpl.java:186:	Do not add empty strings
+src/controller/GreenhouseControllerImpl.java:43:	Avoid using redundant field initializer for 'numPlantTot'
+src/controller/GreenhouseControllerImpl.java:181:	Do not add empty strings
+src/view/GreenhouseViewImpl.java:182:	Consider simply returning the value vs storing it in local variable 'roseIcn'
+src/view/GreenhouseViewImpl.java:186:	Consider simply returning the value vs storing it in local variable 'sunflowerIcn'
+src/view/GreenhouseViewImpl.java:190:	Consider simply returning the value vs storing it in local variable 'tulipIcn'
+src/view/GreenhouseViewImpl.java:194:	Consider simply returning the value vs storing it in local variable 'lilyIcn'
+src/view/GreenhouseViewImpl.java:198:	Consider simply returning the value vs storing it in local variable 'genericIcn'
+
+Potentially dangerous side effects: 1
+src/controller/PlantsToPickTableImpl.java:69:	Returning 'plantingTable' may expose an internal array.
+
+Use final: 89
+src/controller/EmployeeControllerImpl.java:36:	Private field 'view' could be made final; it is only initialized in the declaration or constructor.
+src/controller/EmployeeControllerImpl.java:171:	Local variable 'e' could be declared final
+src/controller/GreenhouseControllerImpl.java:44:	Private field 'view' could be made final; it is only initialized in the declaration or constructor.
+src/controller/GreenhouseControllerImpl.java:173:	Local variable 'out' could be declared final
+src/controller/GreenhouseControllerImpl.java:175:	Local variable 'dates' could be declared final
+src/controller/GreenhouseControllerImpl.java:177:	Local variable 'e' could be declared final
+src/controller/GreenhouseControllerImpl.java:217:	Local variable 'p' could be declared final
+src/controller/GreenhouseControllerImpl.java:244:	Local variable 'list' could be declared final
+src/controller/MainControllerImpl.java:38:	Private field 'frame' could be made final; it is only initialized in the declaration or constructor.
+src/controller/MainControllerImpl.java:53:	Local variable 'greenhouseIcon' could be declared final
+src/controller/MainControllerImpl.java:57:	Local variable 'employeeIcon' could be declared final
+src/controller/MainControllerImpl.java:61:	Local variable 'infoIcon' could be declared final
+src/controller/MainControllerImpl.java:71:	Local variable 'directory' could be declared final
+src/controller/MainControllerImpl.java:76:	Local variable 'success' could be declared final
+src/controller/MainControllerImpl.java:93:	Local variable 's' could be declared final
+src/controller/MainControllerImpl.java:97:	Local variable 'input' could be declared final
+src/controller/PlantingGeneratorControllerImpl.java:38:	Private field 'from' could be made final; it is only initialized in the declaration or constructor.
+src/controller/PlantsToPickTableImpl.java:35:	Local variable 'p' could be declared final
+src/controller/PlantsToPickTableImpl.java:57:	Local variable 'posToReset' could be declared final
+src/controller/PlantsToPickTableImpl.java:58:	Local variable 'posToPick' could be declared final
+src/view/EmployeesViewImpl.java:34:	Private field 'cPanel' could be made final; it is only initialized in the declaration or constructor.
+src/view/EmployeesViewImpl.java:35:	Private field 'summary' could be made final; it is only initialized in the declaration or constructor.
+src/view/EmployeesViewImpl.java:36:	Private field 'controller' could be made final; it is only initialized in the declaration or constructor.
+src/view/EmployeesViewImpl.java:52:	Local variable 'addEmpl' could be declared final
+src/view/EmployeesViewImpl.java:56:	Local variable 'container' could be declared final
+src/view/EmployeesViewImpl.java:58:	Local variable 'leftPnl' could be declared final
+src/view/EmployeesViewImpl.java:60:	Local variable 'rightPnl' could be declared final
+src/view/EmployeesViewImpl.java:68:	Local variable 'data' could be declared final
+src/view/EmployeesViewImpl.java:76:	Local variable 'addPnl' could be declared final
+src/view/EmployeesViewImpl.java:77:	Local variable 'add' could be declared final
+src/view/EmployeesViewImpl.java:84:	Local variable 'resetPnl' could be declared final
+src/view/EmployeesViewImpl.java:85:	Local variable 'reset' could be declared final
+src/view/EmployeesViewImpl.java:99:	Local variable 'delEmpl' could be declared final
+src/view/EmployeesViewImpl.java:101:	Local variable 'deleteEmpl' could be declared final
+src/view/EmployeesViewImpl.java:102:	Local variable 'delete' could be declared final
+src/view/EmployeesViewImpl.java:163:	Local variable 'tableScrollPane' could be declared final
+src/view/GreenhouseViewImpl.java:46:	Private field 'plantsBtns' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:47:	Private field 'plantsPanels' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:49:	Private field 'flowersBtnGroup' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:50:	Private field 'scrollPnl' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:51:	Private field 'plants' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:53:	Private field 'cPanel' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:54:	Private field 'greenhouse' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:55:	Private field 'addPlant' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:56:	Private field 'controller' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:57:	Private field 'employeeController' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:60:	Private field 'calendar' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:72:	Local variable 'showGH' could be declared final
+src/view/GreenhouseViewImpl.java:77:	Local variable 'calendarPnl' could be declared final
+src/view/GreenhouseViewImpl.java:84:	Local variable 'updatePnl' could be declared final
+src/view/GreenhouseViewImpl.java:85:	Local variable 'update' could be declared final
+src/view/GreenhouseViewImpl.java:228:	Parameter 'pos' is not assigned and could be declared final
+src/view/GreenhouseViewImpl.java:234:	Private field 'actionListener' could be made final; it is only initialized in the declaration or constructor.
+src/view/GreenhouseViewImpl.java:237:	Local variable 'abstractButton' could be declared final
+src/view/GreenhouseViewImpl.java:238:	Local variable 'selected' could be declared final
+src/view/GreenhouseViewImpl.java:254:	Local variable 'planting' could be declared final
+src/view/InfoView.java:26:	Local variable 'panel' could be declared final
+src/view/InfoView.java:31:	Local variable 'imageIcon' could be declared final
+src/view/InfoView.java:32:	Local variable 'icon' could be declared final
+src/view/InfoView.java:36:	Local variable 'title' could be declared final
+src/view/InfoView.java:39:	Local variable 'text' could be declared final
+src/view/InfoView.java:41:	Local variable 'name' could be declared final
+src/view/InfoView.java:43:	Local variable 'name1' could be declared final
+src/view/InfoView.java:45:	Local variable 'name2' could be declared final
+src/view/MainTabbedPaneImpl.java:43:	Local variable 'genericIcn' could be declared final
+src/view/PlantingGeneratorView.java:39:	Private field 'employeePnl' could be made final; it is only initialized in the declaration or constructor.
+src/view/PlantingGeneratorView.java:54:	Local variable 'table' could be declared final
+src/view/PlantingGeneratorView.java:56:	Local variable 'selectType' could be declared final
+src/view/PlantingGeneratorView.java:61:	Local variable 'sunflowerIcn' could be declared final
+src/view/PlantingGeneratorView.java:63:	Local variable 'sunflowerBtn' could be declared final
+src/view/PlantingGeneratorView.java:76:	Local variable 'roseIcn' could be declared final
+src/view/PlantingGeneratorView.java:78:	Local variable 'roseBtn' could be declared final
+src/view/PlantingGeneratorView.java:91:	Local variable 'lilyIcn' could be declared final
+src/view/PlantingGeneratorView.java:93:	Local variable 'lilyBtn' could be declared final
+src/view/PlantingGeneratorView.java:106:	Local variable 'tulipIcn' could be declared final
+src/view/PlantingGeneratorView.java:108:	Local variable 'tulipBtn' could be declared final
+src/view/PlantingGeneratorView.java:121:	Local variable 'genericIcn' could be declared final
+src/view/PlantingGeneratorView.java:123:	Local variable 'genericBtn' could be declared final
+src/view/PlantingGeneratorView.java:145:	Local variable 'btn' could be declared final
+src/view/PlantingGeneratorView.java:152:	Local variable 'chooseDate' could be declared final
+src/view/PlantingGeneratorView.java:154:	Local variable 'calendar' could be declared final
+src/view/PlantingGeneratorView.java:160:	Local variable 'selectEmpl' could be declared final
+src/view/PlantingGeneratorView.java:169:	Local variable 'addplant' could be declared final
+src/view/PlantingGeneratorView.java:181:	Local variable 'cancel' could be declared final
+src/view/ToBePickedView.java:31:	Private field 'controller' could be made final; it is only initialized in the declaration or constructor.
+src/view/ToBePickedView.java:49:	Local variable 'pickPlant' could be declared final
+src/view/ToBePickedView.java:79:	Local variable 'scrollPane' could be declared final
+src/view/ToBePickedView.java:82:	Local variable 'content' could be declared final
+src/view/ToBePickedView.java:88:	Local variable 'text' could be declared final
+
+Complex code: 0
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 2
+src/view/EmployeesView.java:14:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/view/EmployeesViewImpl.java:49:	Consider using varargs for methods or constructors which take an array the last parameter.
+
+Other errors: 0
+
